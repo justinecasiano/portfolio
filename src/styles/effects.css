@@ -1,0 +1,265 @@
+/* Lightweight Frutiger Aero Glass Surface (reduced blur radius for 60fps hover responsiveness) */
+
+.aero-glass {
+  position: relative;
+  background: var(--bg-elevated);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  border: 1px solid var(--border-glass);
+  box-shadow:
+    var(--shadow-glass),
+    inset 0 1px 0 var(--specular-top);
+  transition:
+    border-color 0.16s ease-out,
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.16s ease-out;
+}
+
+/* Signature Aero curved specular highlight dome */
+.aero-gloss-cap::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 46%;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.16) 58%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.dark .aero-gloss-cap::before {
+  background: linear-gradient(
+    180deg,
+    rgba(176, 244, 255, 0.18) 0%,
+    rgba(176, 244, 255, 0.04) 58%,
+    rgba(176, 244, 255, 0) 100%
+  );
+}
+
+/* Crisp, Zero-Lag Frutiger Aero Optical Hover for White / Glass Buttons & Surfaces */
+.aero-interactive {
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color 0.15s ease-out,
+    border-color 0.15s ease-out,
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.15s ease-out;
+}
+
+.aero-interactive:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(218, 246, 255, 0.94) 55%,
+    rgba(202, 255, 245, 0.92) 100%
+  );
+  border-color: #00b0ff;
+  color: #0066c4;
+  box-shadow:
+    0 10px 22px -8px rgba(0, 176, 255, 0.34),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+  transform: translateY(-2px);
+}
+
+.dark .aero-interactive:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 56, 88, 0.92) 0%,
+    rgba(10, 44, 70, 0.9) 100%
+  );
+  border-color: #38e4ff;
+  color: #7df2ff;
+  box-shadow:
+    0 10px 24px -8px rgba(41, 248, 202, 0.3),
+    inset 0 1px 0 rgba(168, 244, 255, 0.38);
+  transform: translateY(-2px);
+}
+
+/* Editorial hairline row with zero-reflow luminous Aero sweep on hover */
+.aero-row-highlight {
+  position: relative;
+  transition: background-color 0.16s ease-out, border-color 0.16s ease-out;
+}
+
+.aero-row-highlight::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #00b0ff 0%, #00e6be 60%, #4ee638 100%);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aero-row-highlight:hover,
+.aero-row-highlight[data-active="true"] {
+  background: var(--hover-wash);
+  border-color: var(--border-hover);
+}
+
+.aero-row-highlight:hover::before,
+.aero-row-highlight[data-active="true"]::before {
+  transform: scaleY(1);
+}
+
+/* Authentic Frutiger Aero Glossy Gel Button */
+.aero-btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #00b0ff 0%, #00e6be 58%, #52e63a 112%);
+  color: #021e2e;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 12px 30px -8px rgba(0, 178, 255, 0.58),
+    0 4px 14px -4px rgba(0, 230, 190, 0.42),
+    inset 0 2px 0 rgba(255, 255, 255, 0.9);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.24s ease;
+}
+
+.aero-btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 46% 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.58),
+    rgba(255, 255, 255, 0.05)
+  );
+  pointer-events: none;
+}
+
+.aero-btn-primary::after {
+  content: "";
+  position: absolute;
+  top: -120%;
+  left: -40%;
+  width: 55%;
+  height: 320%;
+  transform: rotate(24deg) translateX(-140%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.72) 50%,
+    transparent 100%
+  );
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.aero-btn-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.06) saturate(1.1);
+  box-shadow:
+    0 18px 40px -6px rgba(0, 192, 255, 0.76),
+    0 8px 22px -4px rgba(0, 230, 190, 0.56),
+    inset 0 2px 0 rgba(255, 255, 255, 0.96);
+}
+
+.aero-btn-primary:hover::after {
+  transform: rotate(24deg) translateX(350%);
+}
+
+/* Blended Frutiger Aero Gradient Text */
+.aero-gradient-text {
+  background: linear-gradient(108deg, #0088ff 0%, #00ccbb 52%, #2dd43b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .aero-gradient-text {
+  background: linear-gradient(108deg, #42e4ff 0%, #29f8ca 52%, #7fff5c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Mathematically seamless sibling-track marquee loop (-100% exact width) */
+@keyframes aero-marquee-left {
+  from {
+    transform: translate3d(0%, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes aero-marquee-right {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.marquee-segment-left {
+  animation: aero-marquee-left 48s linear infinite;
+  will-change: transform;
+}
+
+.marquee-segment-right {
+  animation: aero-marquee-right 54s linear infinite;
+  will-change: transform;
+}
+
+.marquee-row:hover .marquee-segment-left,
+.marquee-row:hover .marquee-segment-right {
+  animation-play-state: paused;
+}
+
+@keyframes aero-pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+
+.aero-beacon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: aero-pulse-ring 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+@keyframes aero-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -20px, 0) scale(1.07);
+  }
+}
+
+.aero-mesh-float {
+  animation: aero-drift 18s ease-in-out infinite;
+}
+
+.aero-mesh-float-slow {
+  animation: aero-drift 25s ease-in-out infinite reverse;
+}

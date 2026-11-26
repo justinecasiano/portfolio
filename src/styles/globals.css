@@ -1,0 +1,192 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Sora", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Light Mode: Radiant Daylight Frutiger Aero */
+  --bg-canvas: #f2faff;
+  --bg-elevated: rgba(255, 255, 255, 0.72);
+  --bg-elevated-strong: rgba(255, 255, 255, 0.92);
+  --bg-subtle: rgba(214, 245, 255, 0.52);
+
+  /* Brighter, seamlessly blended Sky -> Aqua -> Sunlit Lime washes */
+  --mesh-sky: rgba(32, 200, 255, 0.44);
+  --mesh-aqua: rgba(0, 242, 198, 0.36);
+  --mesh-lime: rgba(118, 245, 66, 0.28);
+  --mesh-ice: rgba(98, 196, 255, 0.34);
+
+  /* Bright Aero Accents */
+  --accent-sky: #00b0ff;
+  --accent-sky-deep: #0080eb;
+  --accent-aqua: #00e6be;
+  --accent-lime: #4ee638;
+
+  /* Crisp WCAG AAA/AA Ink */
+  --text-primary: #061b2c;
+  --text-secondary: #22445e;
+  --text-muted: #4b6d88;
+
+  /* Hairlines & Unmistakable Tactile Highlights */
+  --hairline: rgba(0, 152, 232, 0.17);
+  --border-glass: rgba(0, 168, 255, 0.22);
+  --border-glass-strong: rgba(0, 178, 255, 0.38);
+  --border-hover: rgba(0, 182, 255, 0.92);
+  --hover-wash: linear-gradient(
+    115deg,
+    rgba(0, 184, 255, 0.16) 0%,
+    rgba(0, 238, 196, 0.14) 55%,
+    rgba(92, 235, 62, 0.11) 100%
+  );
+  --specular-top: rgba(255, 255, 255, 0.96);
+  --specular-spot: rgba(255, 255, 255, 0.85);
+  --specular-tint: rgba(0, 214, 255, 0.32);
+  --shadow-glass: 0 12px 34px -16px rgba(0, 138, 216, 0.18), 0 2px 8px -4px rgba(6, 27, 44, 0.05);
+  --shadow-hover: 0 18px 44px -10px rgba(0, 184, 255, 0.42), 0 6px 20px -4px rgba(0, 230, 190, 0.3);
+  --ring-focus: rgba(0, 176, 255, 0.5);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Dark Mode: Bright Bioluminescent Aero Glass */
+  --bg-canvas: #04121f;
+  --bg-elevated: rgba(9, 30, 49, 0.72);
+  --bg-elevated-strong: rgba(11, 36, 60, 0.92);
+  --bg-subtle: rgba(12, 46, 72, 0.55);
+
+  /* Vibrant Blended Submerged Washes */
+  --mesh-sky: rgba(24, 196, 255, 0.32);
+  --mesh-aqua: rgba(16, 245, 202, 0.26);
+  --mesh-lime: rgba(96, 245, 76, 0.18);
+  --mesh-ice: rgba(52, 148, 255, 0.24);
+
+  /* Luminous Electric Aero Accents */
+  --accent-sky: #34e0ff;
+  --accent-sky-deep: #14beff;
+  --accent-aqua: #29f8ca;
+  --accent-lime: #7fff5c;
+
+  /* Crisp WCAG AAA/AA Ink */
+  --text-primary: #f2faff;
+  --text-secondary: #a8cbe3;
+  --text-muted: #7098b6;
+
+  /* Hairlines & Unmistakable Tactile Highlights */
+  --hairline: rgba(52, 224, 255, 0.17);
+  --border-glass: rgba(52, 224, 255, 0.22);
+  --border-glass-strong: rgba(52, 224, 255, 0.38);
+  --border-hover: rgba(56, 242, 255, 0.92);
+  --hover-wash: linear-gradient(
+    115deg,
+    rgba(46, 224, 255, 0.18) 0%,
+    rgba(41, 248, 202, 0.15) 55%,
+    rgba(127, 255, 92, 0.1) 100%
+  );
+  --specular-top: rgba(168, 244, 255, 0.32);
+  --specular-spot: rgba(52, 224, 255, 0.3);
+  --specular-tint: rgba(41, 248, 202, 0.26);
+  --shadow-glass: 0 14px 36px -14px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(52, 224, 255, 0.1);
+  --shadow-hover: 0 20px 48px -10px rgba(41, 248, 202, 0.38), 0 8px 24px -4px rgba(52, 224, 255, 0.4);
+  --ring-focus: rgba(52, 224, 255, 0.55);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: rgba(0, 196, 255, 0.3);
+  color: var(--text-primary);
+}
+
+.dark ::selection {
+  background: rgba(41, 248, 202, 0.32);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(0, 176, 255, 0.42), rgba(0, 230, 190, 0.42));
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(0, 176, 255, 0.8), rgba(0, 230, 190, 0.8));
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html[data-reduced-motion="true"] {
+  scroll-behavior: auto;
+}
+
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Hide native OS pointer cleanly when Custom Glossy Aero Pointer is active */
+html.aero-pointer-active,
+html.aero-pointer-active * {
+  cursor: none !important;
+}
