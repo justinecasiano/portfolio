@@ -1,13 +1,11 @@
 import { memo } from "react";
 import { CheckCircle2, Clock } from "lucide-react";
 import type { WorkflowBlueprint, WorkflowNodeData } from "@/data/workflows";
-import type { AeroPaletteConfig } from "@/data/palettes";
 import { TechIcon } from "@/components/icons/TechIcon";
 import { cn } from "@/lib/utils";
 
 interface WorkflowCanvasProps {
   workflow: WorkflowBlueprint;
-  palette: AeroPaletteConfig;
   activeStepIndex: number;
   /** Quantized stage 0..8 driving progressive line-first -> node reveal smoothly at 60fps */
   revealStage: number;
@@ -55,7 +53,6 @@ function isNodeRevealed(
 
 export const WorkflowCanvas = memo(function WorkflowCanvas({
   workflow,
-  palette,
   activeStepIndex,
   revealStage,
   isSimulating,
@@ -105,9 +102,9 @@ export const WorkflowCanvas = memo(function WorkflowCanvas({
                 x2="100%"
                 y2="0%"
               >
-                <stop offset="0%" stopColor={palette.svg.stop1} />
-                <stop offset="52%" stopColor={palette.svg.stop2} />
-                <stop offset="100%" stopColor={palette.svg.stop3} />
+                <stop offset="0%" stopColor="#3b82f6" />
+                <stop offset="52%" stopColor="#a855f7" />
+                <stop offset="100%" stopColor="#2dd4bf" />
               </linearGradient>
             </defs>
 
@@ -146,7 +143,7 @@ export const WorkflowCanvas = memo(function WorkflowCanvas({
                     d={pathD}
                     pathLength={1}
                     fill="none"
-                    stroke={palette.svg.halo}
+                    stroke="#a855f7"
                     strokeWidth="10"
                     strokeLinecap="round"
                     strokeDasharray="1"
@@ -158,7 +155,7 @@ export const WorkflowCanvas = memo(function WorkflowCanvas({
                     }}
                   />
 
-                  {/* Crisp vibrant palette progressive line */}
+                  {/* Crisp vibrant Aurora Prism progressive line */}
                   <path
                     d={pathD}
                     pathLength={1}
@@ -179,11 +176,11 @@ export const WorkflowCanvas = memo(function WorkflowCanvas({
                   {!reducedMotion && drawProgress > 0.2 && (
                     <>
                       <g>
-                        <circle r="10" fill={palette.svg.stop2} opacity="0.28" />
+                        <circle r="10" fill="#a855f7" opacity="0.28" />
                         <circle
                           r="4.8"
                           fill="#ffffff"
-                          stroke={palette.svg.orbStroke}
+                          stroke="#818cf8"
                           strokeWidth="2"
                         />
                         <animateMotion
@@ -194,8 +191,8 @@ export const WorkflowCanvas = memo(function WorkflowCanvas({
                       </g>
                       {isConnected && (
                         <g>
-                          <circle r="7" fill={palette.svg.stop3} opacity="0.24" />
-                          <circle r="3.2" fill={palette.svg.orb2Tint} />
+                          <circle r="7" fill="#2dd4bf" opacity="0.26" />
+                          <circle r="3.2" fill="#e9d5ff" />
                           <animateMotion
                             dur={isSimulating ? "1.05s" : "2.1s"}
                             begin="1.05s"

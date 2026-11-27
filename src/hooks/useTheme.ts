@@ -21,6 +21,10 @@ export function useTheme(_reducedMotion?: boolean) {
     const root = document.documentElement;
     root.classList.remove('light', 'dark');
     root.classList.add(next);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', next === 'dark' ? '#0A0B1E' : '#F6F4FF');
+    }
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
@@ -32,7 +36,7 @@ export function useTheme(_reducedMotion?: boolean) {
     applyTheme(theme);
   }, [theme, applyTheme]);
 
-  // Direct single-frame theme switch (eliminates full-page ViewTransition WebGL/blur stall!)
+  // Direct single-frame theme switch (zero ViewTransition WebGL/blur stall)
   const toggleTheme = useCallback(() => {
     setTheme((prev) => {
       const next: ThemeMode = prev === 'light' ? 'dark' : 'light';

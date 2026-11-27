@@ -1,7 +1,4 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Check, Copy, Mail, Send } from 'lucide-react';
-import { toast } from 'sonner';
+import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { PROFILE } from '@/data/profile';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { StaticCodeTile } from '@/components/ui/StaticCodeTile';
@@ -29,19 +26,6 @@ export function ContactSection({
   copied,
   reducedMotion,
 }: ContactSectionProps) {
-  const [showQuickForm, setShowQuickForm] = useState(false);
-  const [name, setName] = useState('');
-  const [message, setMessage] = useState('');
-
-  const handleQuickSend = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name.trim() || !message.trim()) return;
-    toast.success(`Note prepared for ${PROFILE.name} (placeholder demo form).`);
-    setName('');
-    setMessage('');
-    setShowQuickForm(false);
-  };
-
   return (
     <section
       id="contact"
@@ -63,7 +47,7 @@ export function ContactSection({
             </span>
           </h2>
           <p className="mt-4 max-w-lg text-sm leading-relaxed text-(--text-secondary) sm:text-base">
-            Open to internships, full-stack web roles, AI engineering, and automation builds. Click to copy my email or drop a quick note.
+            Open to internships, full-stack web roles, AI engineering, and automation builds. Click below to copy my email or reach out on socials.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -75,69 +59,7 @@ export function ContactSection({
               {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
               <span>{copied ? 'Copied to Clipboard' : PROFILE.email}</span>
             </MagneticButton>
-
-            <MagneticButton
-              variant="glass"
-              reducedMotion={reducedMotion}
-              aria-expanded={showQuickForm}
-              onClick={() => setShowQuickForm((prev) => !prev)}
-            >
-              <Mail className="h-4 w-4 text-(--aero-1)" />
-              <span>{showQuickForm ? 'Close Note' : 'Quick Note'}</span>
-            </MagneticButton>
           </div>
-
-          <AnimatePresence>
-            {showQuickForm && (
-              <motion.form
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.22 }}
-                onSubmit={handleQuickSend}
-                className="overflow-hidden"
-              >
-                <div className="aero-glass mt-6 grid max-w-xl grid-cols-1 gap-3 rounded-3xl p-5">
-                  <label className="sr-only" htmlFor="contact-name">
-                    Your name or company
-                  </label>
-                  <input
-                    id="contact-name"
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Your name or company"
-                    className="rounded-xl border border-(--border-glass) bg-(--bg-elevated-strong) px-4 py-2.5 text-sm text-(--text-primary) placeholder:text-(--text-muted) focus:border-(--border-hover) focus:outline-none"
-                  />
-                  <label className="sr-only" htmlFor="contact-message">
-                    Your message
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    rows={3}
-                    required
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Role, project idea, or workflow you want automated..."
-                    className="resize-none rounded-xl border border-(--border-glass) bg-(--bg-elevated-strong) px-4 py-2.5 text-sm text-(--text-primary) placeholder:text-(--text-muted) focus:border-(--border-hover) focus:outline-none"
-                  />
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] text-(--text-muted)">
-                      Placeholder form · wire to Resend / Formspree
-                    </span>
-                    <button
-                      type="submit"
-                      className="aero-btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold cursor-pointer"
-                    >
-                      <Send className="h-3.5 w-3.5" />
-                      <span>Send</span>
-                    </button>
-                  </div>
-                </div>
-              </motion.form>
-            )}
-          </AnimatePresence>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
             {PROFILE.socials.map((s) => (

@@ -10,7 +10,6 @@ import {
   Zap,
 } from "lucide-react";
 import { WORKFLOWS } from "@/data/workflows";
-import type { AeroPaletteConfig } from "@/data/palettes";
 import { WorkflowCanvas } from "@/components/workflow/WorkflowCanvas";
 import { TechIcon } from "@/components/icons/TechIcon";
 import { cn } from "@/lib/utils";
@@ -18,7 +17,6 @@ import { cn } from "@/lib/utils";
 gsap.registerPlugin(ScrollTrigger);
 
 interface WorkflowStudioProps {
-  palette: AeroPaletteConfig;
   activeWorkflowIdx: number;
   setActiveWorkflowIdx: React.Dispatch<React.SetStateAction<number>>;
   activeStepIndex: number;
@@ -30,7 +28,6 @@ interface WorkflowStudioProps {
 }
 
 export function WorkflowStudio({
-  palette,
   activeWorkflowIdx,
   setActiveWorkflowIdx,
   activeStepIndex,
@@ -335,7 +332,6 @@ export function WorkflowStudio({
       <div className="mx-auto mt-5 w-full max-w-7xl px-5 sm:px-8">
         <WorkflowCanvas
           workflow={workflow}
-          palette={palette}
           activeStepIndex={activeStepIndex}
           revealStage={revealStage}
           isSimulating={isSimulating}

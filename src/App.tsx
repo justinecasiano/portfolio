@@ -12,8 +12,6 @@ import { Toaster, toast } from "sonner";
 import { PROFILE } from "@/data/profile";
 import { useReducedMotionPref } from "@/hooks/useReducedMotion";
 import { useTheme } from "@/hooks/useTheme";
-import { usePalette } from "@/hooks/usePalette";
-import { useBackdrop } from "@/hooks/useBackdrop";
 import { AmbientAeroMesh } from "@/components/layout/AmbientAeroMesh";
 import { Navbar } from "@/components/layout/Navbar";
 import { FooterTelemetry } from "@/components/layout/FooterTelemetry";
@@ -55,8 +53,6 @@ export function App() {
 
   const { reducedMotion, toggleReducedMotion } = useReducedMotionPref();
   const { theme, toggleTheme } = useTheme(reducedMotion);
-  const { paletteId, palette, setPaletteId } = usePalette(theme);
-  const { backdropId, setBackdropId } = useBackdrop();
 
   const [copied, setCopied] = useState(false);
   const [activeWorkflowIdx, setActiveWorkflowIdx] = useState(0);
@@ -213,29 +209,18 @@ export function App() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip">
-      <AmbientAeroMesh reducedMotion={reducedMotion} backdropId={backdropId} />
+      <AmbientAeroMesh reducedMotion={reducedMotion} />
 
-      {/* Locked-in Shard Mode 3D Frutiger Aero Code Tile */}
+      {/* Locked-in Shard Mode 3D Aurora Prism Code Tile */}
       {show3D && (
         <Suspense fallback={null}>
-          <AeroCodeTileScene
-            theme={theme}
-            paletteId={paletteId}
-            storyRef={storyRef}
-          />
+          <AeroCodeTileScene theme={theme} storyRef={storyRef} />
         </Suspense>
       )}
 
-      <AeroCursor reducedMotion={reducedMotion} palette={palette} />
+      <AeroCursor reducedMotion={reducedMotion} />
 
-      <Navbar
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        paletteId={paletteId}
-        onSelectPalette={setPaletteId}
-        backdropId={backdropId}
-        onSelectBackdrop={setBackdropId}
-      />
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
       <main className="relative z-10">
         <Hero
@@ -247,7 +232,6 @@ export function App() {
         <StackMarquee reducedMotion={reducedMotion} />
 
         <WorkflowStudio
-          palette={palette}
           activeWorkflowIdx={activeWorkflowIdx}
           setActiveWorkflowIdx={setActiveWorkflowIdx}
           activeStepIndex={activeStepIndex}
