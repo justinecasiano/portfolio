@@ -7,96 +7,693 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-:root {
+/* ============================================================================
+   1. SKY & MEADOW (DEFAULT) — Classic Frutiger Aero Sky · Aqua · Sunlit Lime
+   ============================================================================ */
+:root,
+:root[data-palette="aqua"] {
   color-scheme: light;
 
-  /* Light Mode: Radiant Daylight Frutiger Aero */
   --bg-canvas: #f2faff;
   --bg-elevated: rgba(255, 255, 255, 0.72);
   --bg-elevated-strong: rgba(255, 255, 255, 0.92);
   --bg-subtle: rgba(214, 245, 255, 0.52);
 
-  /* Brighter, seamlessly blended Sky -> Aqua -> Sunlit Lime washes */
   --mesh-sky: rgba(32, 200, 255, 0.44);
   --mesh-aqua: rgba(0, 242, 198, 0.36);
   --mesh-lime: rgba(118, 245, 66, 0.28);
   --mesh-ice: rgba(98, 196, 255, 0.34);
 
-  /* Bright Aero Accents */
-  --accent-sky: #00b0ff;
-  --accent-sky-deep: #0080eb;
-  --accent-aqua: #00e6be;
-  --accent-lime: #4ee638;
+  --aero-1: #00b0ff;
+  --aero-2: #00e6be;
+  --aero-3: #52e63a;
+  --aero-ink: #0080eb;
+  --aero-ink-2: #007a65;
+  --aero-btn-text: #021e2e;
+  --aero-glow-1: rgba(0, 178, 255, 0.56);
+  --aero-glow-2: rgba(0, 230, 190, 0.42);
+  --aero-soft: rgba(0, 176, 255, 0.14);
+  --aero-soft-2: rgba(0, 230, 190, 0.15);
+  --aero-badge-bg: rgba(68, 217, 54, 0.14);
+  --aero-badge-border: rgba(68, 217, 54, 0.42);
+  --aero-badge-text: #1b7a16;
+  --aero-hover-bg-1: rgba(255, 255, 255, 0.98);
+  --aero-hover-bg-2: rgba(218, 246, 255, 0.94);
+  --aero-hover-bg-3: rgba(202, 255, 245, 0.92);
+  --aero-hover-text: #0066c4;
+  --aero-orb-1: #d8f6ff;
+  --aero-orb-2: #7ae4ff;
+  --aero-orb-3: #26ebc4;
+  --aero-orb-text: #032133;
+  --aero-card-a: rgba(184, 236, 255, 0.9);
+  --aero-card-b: rgba(205, 255, 244, 0.85);
+  --aero-card-c: rgba(224, 255, 212, 0.86);
+  --aero-pill-bg: rgba(255, 255, 255, 0.88);
+  --aero-pill-dim: rgba(255, 255, 255, 0.45);
+  --aero-pill-hover-bg: #e8f8ff;
+  --aero-selection: rgba(0, 196, 255, 0.3);
 
-  /* Crisp WCAG AAA/AA Ink */
   --text-primary: #061b2c;
   --text-secondary: #22445e;
   --text-muted: #4b6d88;
 
-  /* Hairlines & Unmistakable Tactile Highlights */
   --hairline: rgba(0, 152, 232, 0.17);
   --border-glass: rgba(0, 168, 255, 0.22);
   --border-glass-strong: rgba(0, 178, 255, 0.38);
   --border-hover: rgba(0, 182, 255, 0.92);
-  --hover-wash: linear-gradient(
-    115deg,
-    rgba(0, 184, 255, 0.16) 0%,
-    rgba(0, 238, 196, 0.14) 55%,
-    rgba(92, 235, 62, 0.11) 100%
-  );
+  --hover-wash: linear-gradient(115deg, rgba(0, 184, 255, 0.16) 0%, rgba(0, 238, 196, 0.14) 55%, rgba(92, 235, 62, 0.11) 100%);
   --specular-top: rgba(255, 255, 255, 0.96);
-  --specular-spot: rgba(255, 255, 255, 0.85);
-  --specular-tint: rgba(0, 214, 255, 0.32);
   --shadow-glass: 0 12px 34px -16px rgba(0, 138, 216, 0.18), 0 2px 8px -4px rgba(6, 27, 44, 0.05);
   --shadow-hover: 0 18px 44px -10px rgba(0, 184, 255, 0.42), 0 6px 20px -4px rgba(0, 230, 190, 0.3);
   --ring-focus: rgba(0, 176, 255, 0.5);
 }
 
-.dark {
+.dark,
+.dark[data-palette="aqua"] {
   color-scheme: dark;
 
-  /* Dark Mode: Bright Bioluminescent Aero Glass */
   --bg-canvas: #04121f;
   --bg-elevated: rgba(9, 30, 49, 0.72);
   --bg-elevated-strong: rgba(11, 36, 60, 0.92);
   --bg-subtle: rgba(12, 46, 72, 0.55);
 
-  /* Vibrant Blended Submerged Washes */
   --mesh-sky: rgba(24, 196, 255, 0.32);
   --mesh-aqua: rgba(16, 245, 202, 0.26);
   --mesh-lime: rgba(96, 245, 76, 0.18);
   --mesh-ice: rgba(52, 148, 255, 0.24);
 
-  /* Luminous Electric Aero Accents */
-  --accent-sky: #34e0ff;
-  --accent-sky-deep: #14beff;
-  --accent-aqua: #29f8ca;
-  --accent-lime: #7fff5c;
+  --aero-1: #34e0ff;
+  --aero-2: #29f8ca;
+  --aero-3: #7fff5c;
+  --aero-ink: #42e4ff;
+  --aero-ink-2: #29f8ca;
+  --aero-btn-text: #021e2e;
+  --aero-glow-1: rgba(46, 224, 255, 0.46);
+  --aero-glow-2: rgba(41, 248, 202, 0.36);
+  --aero-soft: rgba(52, 224, 255, 0.18);
+  --aero-soft-2: rgba(41, 248, 202, 0.16);
+  --aero-badge-bg: rgba(127, 255, 92, 0.14);
+  --aero-badge-border: rgba(127, 255, 92, 0.42);
+  --aero-badge-text: #98ff7d;
+  --aero-hover-bg-1: rgba(16, 56, 88, 0.92);
+  --aero-hover-bg-2: rgba(10, 44, 70, 0.9);
+  --aero-hover-bg-3: rgba(10, 50, 64, 0.9);
+  --aero-hover-text: #7df2ff;
+  --aero-orb-1: #12486e;
+  --aero-orb-2: #082c48;
+  --aero-orb-3: #07403a;
+  --aero-orb-text: #66f2ff;
+  --aero-card-a: rgba(8, 52, 84, 0.92);
+  --aero-card-b: rgba(6, 60, 66, 0.86);
+  --aero-card-c: rgba(14, 58, 38, 0.88);
+  --aero-pill-bg: rgba(11, 35, 58, 0.9);
+  --aero-pill-dim: rgba(10, 30, 50, 0.45);
+  --aero-pill-hover-bg: #113959;
+  --aero-selection: rgba(41, 248, 202, 0.32);
 
-  /* Crisp WCAG AAA/AA Ink */
   --text-primary: #f2faff;
   --text-secondary: #a8cbe3;
   --text-muted: #7098b6;
 
-  /* Hairlines & Unmistakable Tactile Highlights */
   --hairline: rgba(52, 224, 255, 0.17);
   --border-glass: rgba(52, 224, 255, 0.22);
   --border-glass-strong: rgba(52, 224, 255, 0.38);
   --border-hover: rgba(56, 242, 255, 0.92);
-  --hover-wash: linear-gradient(
-    115deg,
-    rgba(46, 224, 255, 0.18) 0%,
-    rgba(41, 248, 202, 0.15) 55%,
-    rgba(127, 255, 92, 0.1) 100%
-  );
+  --hover-wash: linear-gradient(115deg, rgba(46, 224, 255, 0.18) 0%, rgba(41, 248, 202, 0.15) 55%, rgba(127, 255, 92, 0.1) 100%);
   --specular-top: rgba(168, 244, 255, 0.32);
-  --specular-spot: rgba(52, 224, 255, 0.3);
-  --specular-tint: rgba(41, 248, 202, 0.26);
   --shadow-glass: 0 14px 36px -14px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(52, 224, 255, 0.1);
   --shadow-hover: 0 20px 48px -10px rgba(41, 248, 202, 0.38), 0 8px 24px -4px rgba(52, 224, 255, 0.4);
   --ring-focus: rgba(52, 224, 255, 0.55);
 }
 
+/* ============================================================================
+   2. AURORA PRISM — Ice Sapphire · Glass Orchid · Glacier Mint
+   ============================================================================ */
+:root[data-palette="aurora"] {
+  --bg-canvas: #f6f4ff;
+  --bg-elevated: rgba(255, 255, 255, 0.74);
+  --bg-elevated-strong: rgba(255, 255, 255, 0.93);
+  --bg-subtle: rgba(232, 224, 255, 0.54);
+
+  --mesh-sky: rgba(99, 102, 241, 0.34);
+  --mesh-aqua: rgba(168, 85, 247, 0.3);
+  --mesh-lime: rgba(45, 212, 191, 0.3);
+  --mesh-ice: rgba(56, 189, 248, 0.28);
+
+  --aero-1: #3b82f6;
+  --aero-2: #a855f7;
+  --aero-3: #2dd4bf;
+  --aero-ink: #6d28d9;
+  --aero-ink-2: #0f766e;
+  --aero-btn-text: #ffffff;
+  --aero-glow-1: rgba(139, 92, 246, 0.52);
+  --aero-glow-2: rgba(45, 212, 191, 0.4);
+  --aero-soft: rgba(139, 92, 246, 0.14);
+  --aero-soft-2: rgba(45, 212, 191, 0.15);
+  --aero-badge-bg: rgba(20, 184, 166, 0.13);
+  --aero-badge-border: rgba(20, 184, 166, 0.4);
+  --aero-badge-text: #0f766e;
+  --aero-hover-bg-1: rgba(255, 255, 255, 0.98);
+  --aero-hover-bg-2: rgba(237, 233, 254, 0.94);
+  --aero-hover-bg-3: rgba(204, 251, 241, 0.92);
+  --aero-hover-text: #5b21b6;
+  --aero-orb-1: #e0e7ff;
+  --aero-orb-2: #c4b5fd;
+  --aero-orb-3: #5eead4;
+  --aero-orb-text: #1e1445;
+  --aero-card-a: rgba(219, 227, 255, 0.9);
+  --aero-card-b: rgba(237, 224, 255, 0.88);
+  --aero-card-c: rgba(204, 251, 241, 0.86);
+  --aero-pill-bg: rgba(255, 255, 255, 0.88);
+  --aero-pill-dim: rgba(255, 255, 255, 0.45);
+  --aero-pill-hover-bg: #f1ecff;
+  --aero-selection: rgba(168, 85, 247, 0.26);
+
+  --text-primary: #140f2d;
+  --text-secondary: #3c3461;
+  --text-muted: #665e8a;
+
+  --hairline: rgba(124, 58, 237, 0.16);
+  --border-glass: rgba(139, 92, 246, 0.22);
+  --border-glass-strong: rgba(139, 92, 246, 0.38);
+  --border-hover: rgba(168, 85, 247, 0.9);
+  --hover-wash: linear-gradient(115deg, rgba(59, 130, 246, 0.14) 0%, rgba(168, 85, 247, 0.14) 55%, rgba(45, 212, 191, 0.12) 100%);
+  --specular-top: rgba(255, 255, 255, 0.96);
+  --shadow-glass: 0 12px 34px -16px rgba(109, 40, 217, 0.18), 0 2px 8px -4px rgba(20, 15, 45, 0.06);
+  --shadow-hover: 0 18px 44px -10px rgba(139, 92, 246, 0.42), 0 6px 20px -4px rgba(45, 212, 191, 0.3);
+  --ring-focus: rgba(139, 92, 246, 0.5);
+}
+
+.dark[data-palette="aurora"] {
+  --bg-canvas: #0a0b1e;
+  --bg-elevated: rgba(20, 22, 50, 0.74);
+  --bg-elevated-strong: rgba(24, 26, 60, 0.93);
+  --bg-subtle: rgba(34, 30, 74, 0.58);
+
+  --mesh-sky: rgba(59, 130, 246, 0.28);
+  --mesh-aqua: rgba(168, 85, 247, 0.28);
+  --mesh-lime: rgba(45, 212, 191, 0.2);
+  --mesh-ice: rgba(99, 102, 241, 0.24);
+
+  --aero-1: #60a5fa;
+  --aero-2: #c084fc;
+  --aero-3: #5eead4;
+  --aero-ink: #c084fc;
+  --aero-ink-2: #5eead4;
+  --aero-btn-text: #0b0a1f;
+  --aero-glow-1: rgba(192, 132, 252, 0.46);
+  --aero-glow-2: rgba(94, 234, 212, 0.34);
+  --aero-soft: rgba(192, 132, 252, 0.18);
+  --aero-soft-2: rgba(94, 234, 212, 0.16);
+  --aero-badge-bg: rgba(94, 234, 212, 0.14);
+  --aero-badge-border: rgba(94, 234, 212, 0.4);
+  --aero-badge-text: #5eead4;
+  --aero-hover-bg-1: rgba(46, 36, 92, 0.92);
+  --aero-hover-bg-2: rgba(28, 34, 72, 0.9);
+  --aero-hover-bg-3: rgba(18, 48, 58, 0.9);
+  --aero-hover-text: #d8b4fe;
+  --aero-orb-1: #3b2d7a;
+  --aero-orb-2: #241c58;
+  --aero-orb-3: #134e4a;
+  --aero-orb-text: #d8b4fe;
+  --aero-card-a: rgba(28, 34, 82, 0.92);
+  --aero-card-b: rgba(46, 26, 78, 0.88);
+  --aero-card-c: rgba(16, 54, 58, 0.88);
+  --aero-pill-bg: rgba(24, 26, 60, 0.9);
+  --aero-pill-dim: rgba(20, 22, 50, 0.45);
+  --aero-pill-hover-bg: #2a2460;
+  --aero-selection: rgba(192, 132, 252, 0.32);
+
+  --text-primary: #f5f3ff;
+  --text-secondary: #c4bfe6;
+  --text-muted: #8b85b5;
+
+  --hairline: rgba(192, 132, 252, 0.18);
+  --border-glass: rgba(167, 139, 250, 0.24);
+  --border-glass-strong: rgba(167, 139, 250, 0.4);
+  --border-hover: rgba(192, 132, 252, 0.92);
+  --hover-wash: linear-gradient(115deg, rgba(96, 165, 250, 0.18) 0%, rgba(192, 132, 252, 0.16) 55%, rgba(94, 234, 212, 0.12) 100%);
+  --specular-top: rgba(221, 214, 254, 0.3);
+  --shadow-glass: 0 14px 36px -14px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(167, 139, 250, 0.12);
+  --shadow-hover: 0 20px 48px -10px rgba(192, 132, 252, 0.38), 0 8px 24px -4px rgba(94, 234, 212, 0.32);
+  --ring-focus: rgba(192, 132, 252, 0.55);
+}
+
+/* ============================================================================
+   3. SUNSET CITRUS — Sunburst Tangerine · Coral Rose · Golden Peach
+   ============================================================================ */
+:root[data-palette="coral"] {
+  --bg-canvas: #fff7f2;
+  --bg-elevated: rgba(255, 255, 255, 0.76);
+  --bg-elevated-strong: rgba(255, 255, 255, 0.94);
+  --bg-subtle: rgba(255, 232, 216, 0.56);
+
+  --mesh-sky: rgba(255, 118, 62, 0.36);
+  --mesh-aqua: rgba(255, 77, 141, 0.28);
+  --mesh-lime: rgba(255, 196, 56, 0.34);
+  --mesh-ice: rgba(255, 148, 92, 0.3);
+
+  --aero-1: #ff6b35;
+  --aero-2: #ff4d8d;
+  --aero-3: #ffb830;
+  --aero-ink: #c83e0b;
+  --aero-ink-2: #b45309;
+  --aero-btn-text: #ffffff;
+  --aero-glow-1: rgba(255, 107, 53, 0.5);
+  --aero-glow-2: rgba(255, 77, 141, 0.38);
+  --aero-soft: rgba(255, 107, 53, 0.14);
+  --aero-soft-2: rgba(255, 184, 48, 0.18);
+  --aero-badge-bg: rgba(245, 158, 11, 0.15);
+  --aero-badge-border: rgba(245, 158, 11, 0.42);
+  --aero-badge-text: #a14b06;
+  --aero-hover-bg-1: rgba(255, 255, 255, 0.98);
+  --aero-hover-bg-2: rgba(255, 236, 224, 0.94);
+  --aero-hover-bg-3: rgba(255, 240, 212, 0.92);
+  --aero-hover-text: #b83308;
+  --aero-orb-1: #ffedd5;
+  --aero-orb-2: #fda4af;
+  --aero-orb-3: #fcd34d;
+  --aero-orb-text: #3b1208;
+  --aero-card-a: rgba(255, 222, 206, 0.9);
+  --aero-card-b: rgba(255, 218, 234, 0.86);
+  --aero-card-c: rgba(255, 240, 200, 0.88);
+  --aero-pill-bg: rgba(255, 255, 255, 0.88);
+  --aero-pill-dim: rgba(255, 255, 255, 0.45);
+  --aero-pill-hover-bg: #fff0e6;
+  --aero-selection: rgba(255, 107, 53, 0.25);
+
+  --text-primary: #2a110b;
+  --text-secondary: #5c3329;
+  --text-muted: #8a5c50;
+
+  --hairline: rgba(234, 88, 12, 0.17);
+  --border-glass: rgba(255, 107, 53, 0.24);
+  --border-glass-strong: rgba(255, 107, 53, 0.4);
+  --border-hover: rgba(255, 92, 53, 0.92);
+  --hover-wash: linear-gradient(115deg, rgba(255, 107, 53, 0.15) 0%, rgba(255, 77, 141, 0.13) 55%, rgba(255, 184, 48, 0.13) 100%);
+  --specular-top: rgba(255, 255, 255, 0.96);
+  --shadow-glass: 0 12px 34px -16px rgba(234, 88, 12, 0.18), 0 2px 8px -4px rgba(42, 17, 11, 0.06);
+  --shadow-hover: 0 18px 44px -10px rgba(255, 107, 53, 0.42), 0 6px 20px -4px rgba(255, 77, 141, 0.3);
+  --ring-focus: rgba(255, 107, 53, 0.5);
+}
+
+.dark[data-palette="coral"] {
+  --bg-canvas: #190c0b;
+  --bg-elevated: rgba(42, 20, 18, 0.76);
+  --bg-elevated-strong: rgba(52, 24, 21, 0.93);
+  --bg-subtle: rgba(64, 28, 24, 0.58);
+
+  --mesh-sky: rgba(255, 107, 53, 0.28);
+  --mesh-aqua: rgba(255, 77, 141, 0.24);
+  --mesh-lime: rgba(255, 184, 48, 0.2);
+  --mesh-ice: rgba(251, 113, 133, 0.22);
+
+  --aero-1: #ff8652;
+  --aero-2: #ff6ba3;
+  --aero-3: #ffd15c;
+  --aero-ink: #ff9466;
+  --aero-ink-2: #fcd34d;
+  --aero-btn-text: #220b07;
+  --aero-glow-1: rgba(255, 134, 82, 0.45);
+  --aero-glow-2: rgba(255, 107, 163, 0.34);
+  --aero-soft: rgba(255, 134, 82, 0.18);
+  --aero-soft-2: rgba(255, 209, 92, 0.16);
+  --aero-badge-bg: rgba(252, 211, 77, 0.14);
+  --aero-badge-border: rgba(252, 211, 77, 0.42);
+  --aero-badge-text: #fde68a;
+  --aero-hover-bg-1: rgba(78, 32, 26, 0.92);
+  --aero-hover-bg-2: rgba(68, 24, 38, 0.9);
+  --aero-hover-bg-3: rgba(74, 44, 20, 0.9);
+  --aero-hover-text: #ffb494;
+  --aero-orb-1: #7c2d12;
+  --aero-orb-2: #5c192b;
+  --aero-orb-3: #713f12;
+  --aero-orb-text: #fed7aa;
+  --aero-card-a: rgba(78, 32, 22, 0.92);
+  --aero-card-b: rgba(72, 22, 42, 0.88);
+  --aero-card-c: rgba(74, 48, 18, 0.88);
+  --aero-pill-bg: rgba(48, 22, 20, 0.9);
+  --aero-pill-dim: rgba(42, 20, 18, 0.45);
+  --aero-pill-hover-bg: #54241e;
+  --aero-selection: rgba(255, 134, 82, 0.32);
+
+  --text-primary: #fff6f2;
+  --text-secondary: #e2bfb5;
+  --text-muted: #b0887e;
+
+  --hairline: rgba(255, 134, 82, 0.18);
+  --border-glass: rgba(255, 134, 82, 0.24);
+  --border-glass-strong: rgba(255, 134, 82, 0.4);
+  --border-hover: rgba(255, 152, 102, 0.92);
+  --hover-wash: linear-gradient(115deg, rgba(255, 134, 82, 0.18) 0%, rgba(255, 107, 163, 0.15) 55%, rgba(255, 209, 92, 0.12) 100%);
+  --specular-top: rgba(255, 214, 196, 0.28);
+  --shadow-glass: 0 14px 36px -14px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 134, 82, 0.12);
+  --shadow-hover: 0 20px 48px -10px rgba(255, 134, 82, 0.38), 0 8px 24px -4px rgba(255, 107, 163, 0.32);
+  --ring-focus: rgba(255, 134, 82, 0.55);
+}
+
+/* ============================================================================
+   4. BOTANICAL DEW — Eco-Aero Emerald · Spring Mist · Fresh Lime
+   ============================================================================ */
+:root[data-palette="emerald"] {
+  --bg-canvas: #f1fcf6;
+  --bg-elevated: rgba(255, 255, 255, 0.74);
+  --bg-elevated-strong: rgba(255, 255, 255, 0.93);
+  --bg-subtle: rgba(209, 250, 229, 0.54);
+
+  --mesh-sky: rgba(16, 185, 129, 0.38);
+  --mesh-aqua: rgba(34, 211, 238, 0.3);
+  --mesh-lime: rgba(132, 204, 22, 0.32);
+  --mesh-ice: rgba(52, 211, 153, 0.32);
+
+  --aero-1: #10b981;
+  --aero-2: #22d3ee;
+  --aero-3: #84cc16;
+  --aero-ink: #047857;
+  --aero-ink-2: #0e7490;
+  --aero-btn-text: #032217;
+  --aero-glow-1: rgba(16, 185, 129, 0.52);
+  --aero-glow-2: rgba(132, 204, 22, 0.38);
+  --aero-soft: rgba(16, 185, 129, 0.14);
+  --aero-soft-2: rgba(132, 204, 22, 0.15);
+  --aero-badge-bg: rgba(132, 204, 22, 0.15);
+  --aero-badge-border: rgba(132, 204, 22, 0.44);
+  --aero-badge-text: #3f6212;
+  --aero-hover-bg-1: rgba(255, 255, 255, 0.98);
+  --aero-hover-bg-2: rgba(209, 250, 229, 0.94);
+  --aero-hover-bg-3: rgba(236, 252, 203, 0.92);
+  --aero-hover-text: #065f46;
+  --aero-orb-1: #d1fae5;
+  --aero-orb-2: #6ee7b7;
+  --aero-orb-3: #a3e635;
+  --aero-orb-text: #052e16;
+  --aero-card-a: rgba(188, 248, 220, 0.9);
+  --aero-card-b: rgba(196, 245, 255, 0.86);
+  --aero-card-c: rgba(226, 250, 188, 0.88);
+  --aero-pill-bg: rgba(255, 255, 255, 0.88);
+  --aero-pill-dim: rgba(255, 255, 255, 0.45);
+  --aero-pill-hover-bg: #e6fdf2;
+  --aero-selection: rgba(16, 185, 129, 0.26);
+
+  --text-primary: #062118;
+  --text-secondary: #224d3d;
+  --text-muted: #4b7868;
+
+  --hairline: rgba(5, 150, 105, 0.17);
+  --border-glass: rgba(16, 185, 129, 0.23);
+  --border-glass-strong: rgba(16, 185, 129, 0.39);
+  --border-hover: rgba(16, 185, 129, 0.92);
+  --hover-wash: linear-gradient(115deg, rgba(16, 185, 129, 0.16) 0%, rgba(34, 211, 238, 0.13) 55%, rgba(132, 204, 22, 0.12) 100%);
+  --specular-top: rgba(255, 255, 255, 0.96);
+  --shadow-glass: 0 12px 34px -16px rgba(5, 150, 105, 0.18), 0 2px 8px -4px rgba(6, 33, 24, 0.05);
+  --shadow-hover: 0 18px 44px -10px rgba(16, 185, 129, 0.42), 0 6px 20px -4px rgba(132, 204, 22, 0.3);
+  --ring-focus: rgba(16, 185, 129, 0.5);
+}
+
+.dark[data-palette="emerald"] {
+  --bg-canvas: #051610;
+  --bg-elevated: rgba(10, 38, 28, 0.74);
+  --bg-elevated-strong: rgba(12, 46, 34, 0.93);
+  --bg-subtle: rgba(16, 58, 42, 0.58);
+
+  --mesh-sky: rgba(16, 185, 129, 0.3);
+  --mesh-aqua: rgba(34, 211, 238, 0.22);
+  --mesh-lime: rgba(163, 230, 53, 0.2);
+  --mesh-ice: rgba(52, 211, 153, 0.22);
+
+  --aero-1: #34d399;
+  --aero-2: #22d3ee;
+  --aero-3: #a3e635;
+  --aero-ink: #34d399;
+  --aero-ink-2: #a3e635;
+  --aero-btn-text: #041d14;
+  --aero-glow-1: rgba(52, 211, 153, 0.45);
+  --aero-glow-2: rgba(163, 230, 53, 0.34);
+  --aero-soft: rgba(52, 211, 153, 0.18);
+  --aero-soft-2: rgba(163, 230, 53, 0.15);
+  --aero-badge-bg: rgba(163, 230, 53, 0.14);
+  --aero-badge-border: rgba(163, 230, 53, 0.42);
+  --aero-badge-text: #bef264;
+  --aero-hover-bg-1: rgba(16, 68, 48, 0.92);
+  --aero-hover-bg-2: rgba(12, 54, 54, 0.9);
+  --aero-hover-bg-3: rgba(32, 62, 22, 0.9);
+  --aero-hover-text: #6ee7b7;
+  --aero-orb-1: #065f46;
+  --aero-orb-2: #0f4c5c;
+  --aero-orb-3: #365314;
+  --aero-orb-text: #6ee7b7;
+  --aero-card-a: rgba(10, 62, 44, 0.92);
+  --aero-card-b: rgba(10, 56, 66, 0.88);
+  --aero-card-c: rgba(30, 60, 20, 0.88);
+  --aero-pill-bg: rgba(12, 44, 32, 0.9);
+  --aero-pill-dim: rgba(10, 38, 28, 0.45);
+  --aero-pill-hover-bg: #124f38;
+  --aero-selection: rgba(52, 211, 153, 0.32);
+
+  --text-primary: #ecfdf5;
+  --text-secondary: #a8d9c4;
+  --text-muted: #6fa38d;
+
+  --hairline: rgba(52, 211, 153, 0.18);
+  --border-glass: rgba(52, 211, 153, 0.24);
+  --border-glass-strong: rgba(52, 211, 153, 0.4);
+  --border-hover: rgba(52, 211, 153, 0.92);
+  --hover-wash: linear-gradient(115deg, rgba(52, 211, 153, 0.18) 0%, rgba(34, 211, 238, 0.14) 55%, rgba(163, 230, 53, 0.12) 100%);
+  --specular-top: rgba(167, 243, 208, 0.3);
+  --shadow-glass: 0 14px 36px -14px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(52, 211, 153, 0.12);
+  --shadow-hover: 0 20px 48px -10px rgba(52, 211, 153, 0.38), 0 8px 24px -4px rgba(163, 230, 53, 0.3);
+  --ring-focus: rgba(52, 211, 153, 0.55);
+}
+
+/* ============================================================================
+   5. SAKURA GLASS — Cherry Blossom Pink · Soft Iris · Clear Sky
+   ============================================================================ */
+:root[data-palette="sakura"] {
+  --bg-canvas: #fff4f9;
+  --bg-elevated: rgba(255, 255, 255, 0.76);
+  --bg-elevated-strong: rgba(255, 255, 255, 0.94);
+  --bg-subtle: rgba(252, 224, 240, 0.56);
+
+  --mesh-sky: rgba(244, 63, 142, 0.3);
+  --mesh-aqua: rgba(139, 92, 246, 0.28);
+  --mesh-lime: rgba(56, 189, 248, 0.32);
+  --mesh-ice: rgba(244, 114, 182, 0.3);
+
+  --aero-1: #f43f8e;
+  --aero-2: #8b5cf6;
+  --aero-3: #38bdf8;
+  --aero-ink: #be185d;
+  --aero-ink-2: #0369a1;
+  --aero-btn-text: #ffffff;
+  --aero-glow-1: rgba(244, 63, 142, 0.48);
+  --aero-glow-2: rgba(56, 189, 248, 0.38);
+  --aero-soft: rgba(244, 63, 142, 0.13);
+  --aero-soft-2: rgba(56, 189, 248, 0.15);
+  --aero-badge-bg: rgba(14, 165, 233, 0.13);
+  --aero-badge-border: rgba(14, 165, 233, 0.4);
+  --aero-badge-text: #0369a1;
+  --aero-hover-bg-1: rgba(255, 255, 255, 0.98);
+  --aero-hover-bg-2: rgba(252, 231, 243, 0.94);
+  --aero-hover-bg-3: rgba(224, 242, 254, 0.92);
+  --aero-hover-text: #9d174d;
+  --aero-orb-1: #fce7f3;
+  --aero-orb-2: #f9a8d4;
+  --aero-orb-3: #7dd3fc;
+  --aero-orb-text: #3d0c28;
+  --aero-card-a: rgba(253, 216, 238, 0.9);
+  --aero-card-b: rgba(235, 224, 255, 0.86);
+  --aero-card-c: rgba(210, 238, 255, 0.88);
+  --aero-pill-bg: rgba(255, 255, 255, 0.88);
+  --aero-pill-dim: rgba(255, 255, 255, 0.45);
+  --aero-pill-hover-bg: #ffebf5;
+  --aero-selection: rgba(244, 63, 142, 0.24);
+
+  --text-primary: #290e21;
+  --text-secondary: #59314d;
+  --text-muted: #875a7a;
+
+  --hairline: rgba(219, 39, 119, 0.16);
+  --border-glass: rgba(244, 63, 142, 0.22);
+  --border-glass-strong: rgba(244, 63, 142, 0.38);
+  --border-hover: rgba(244, 63, 142, 0.9);
+  --hover-wash: linear-gradient(115deg, rgba(244, 63, 142, 0.14) 0%, rgba(139, 92, 246, 0.13) 55%, rgba(56, 189, 248, 0.12) 100%);
+  --specular-top: rgba(255, 255, 255, 0.96);
+  --shadow-glass: 0 12px 34px -16px rgba(219, 39, 119, 0.18), 0 2px 8px -4px rgba(41, 14, 33, 0.06);
+  --shadow-hover: 0 18px 44px -10px rgba(244, 63, 142, 0.4), 0 6px 20px -4px rgba(56, 189, 248, 0.32);
+  --ring-focus: rgba(244, 63, 142, 0.5);
+}
+
+.dark[data-palette="sakura"] {
+  --bg-canvas: #160a15;
+  --bg-elevated: rgba(38, 16, 36, 0.76);
+  --bg-elevated-strong: rgba(48, 20, 46, 0.93);
+  --bg-subtle: rgba(58, 24, 56, 0.58);
+
+  --mesh-sky: rgba(244, 63, 142, 0.26);
+  --mesh-aqua: rgba(139, 92, 246, 0.24);
+  --mesh-lime: rgba(56, 189, 248, 0.22);
+  --mesh-ice: rgba(244, 114, 182, 0.22);
+
+  --aero-1: #f472b6;
+  --aero-2: #a78bfa;
+  --aero-3: #38bdf8;
+  --aero-ink: #f472b6;
+  --aero-ink-2: #7dd3fc;
+  --aero-btn-text: #22081c;
+  --aero-glow-1: rgba(244, 114, 182, 0.45);
+  --aero-glow-2: rgba(56, 189, 248, 0.35);
+  --aero-soft: rgba(244, 114, 182, 0.18);
+  --aero-soft-2: rgba(56, 189, 248, 0.16);
+  --aero-badge-bg: rgba(56, 189, 248, 0.14);
+  --aero-badge-border: rgba(56, 189, 248, 0.42);
+  --aero-badge-text: #7dd3fc;
+  --aero-hover-bg-1: rgba(74, 24, 64, 0.92);
+  --aero-hover-bg-2: rgba(46, 26, 76, 0.9);
+  --aero-hover-bg-3: rgba(18, 46, 74, 0.9);
+  --aero-hover-text: #fbcfe8;
+  --aero-orb-1: #831843;
+  --aero-orb-2: #4c1d95;
+  --aero-orb-3: #0c4a6e;
+  --aero-orb-text: #fbcfe8;
+  --aero-card-a: rgba(72, 22, 60, 0.92);
+  --aero-card-b: rgba(46, 24, 74, 0.88);
+  --aero-card-c: rgba(14, 48, 76, 0.88);
+  --aero-pill-bg: rgba(46, 20, 44, 0.9);
+  --aero-pill-dim: rgba(38, 16, 36, 0.45);
+  --aero-pill-hover-bg: #54224e;
+  --aero-selection: rgba(244, 114, 182, 0.32);
+
+  --text-primary: #fdf2f8;
+  --text-secondary: #debcd4;
+  --text-muted: #a67f9b;
+
+  --hairline: rgba(244, 114, 182, 0.18);
+  --border-glass: rgba(244, 114, 182, 0.24);
+  --border-glass-strong: rgba(244, 114, 182, 0.4);
+  --border-hover: rgba(244, 114, 182, 0.92);
+  --hover-wash: linear-gradient(115deg, rgba(244, 114, 182, 0.18) 0%, rgba(167, 139, 250, 0.15) 55%, rgba(56, 189, 248, 0.12) 100%);
+  --specular-top: rgba(251, 207, 232, 0.28);
+  --shadow-glass: 0 14px 36px -14px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(244, 114, 182, 0.12);
+  --shadow-hover: 0 20px 48px -10px rgba(244, 114, 182, 0.38), 0 8px 24px -4px rgba(56, 189, 248, 0.32);
+  --ring-focus: rgba(244, 114, 182, 0.55);
+}
+
+/* ============================================================================
+   6. GLACIER SAPPHIRE — Electric Cobalt · Glacier Cyan · Crystal Indigo
+   ============================================================================ */
+:root[data-palette="cobalt"] {
+  --bg-canvas: #f2f6ff;
+  --bg-elevated: rgba(255, 255, 255, 0.74);
+  --bg-elevated-strong: rgba(255, 255, 255, 0.93);
+  --bg-subtle: rgba(219, 234, 254, 0.54);
+
+  --mesh-sky: rgba(37, 99, 235, 0.34);
+  --mesh-aqua: rgba(6, 182, 212, 0.3);
+  --mesh-lime: rgba(99, 102, 241, 0.28);
+  --mesh-ice: rgba(56, 189, 248, 0.32);
+
+  --aero-1: #2563eb;
+  --aero-2: #06b6d4;
+  --aero-3: #6366f1;
+  --aero-ink: #1d4ed8;
+  --aero-ink-2: #0e7490;
+  --aero-btn-text: #ffffff;
+  --aero-glow-1: rgba(37, 99, 235, 0.5);
+  --aero-glow-2: rgba(6, 182, 212, 0.38);
+  --aero-soft: rgba(37, 99, 235, 0.13);
+  --aero-soft-2: rgba(6, 182, 212, 0.15);
+  --aero-badge-bg: rgba(6, 182, 212, 0.13);
+  --aero-badge-border: rgba(6, 182, 212, 0.42);
+  --aero-badge-text: #0e7490;
+  --aero-hover-bg-1: rgba(255, 255, 255, 0.98);
+  --aero-hover-bg-2: rgba(219, 234, 254, 0.94);
+  --aero-hover-bg-3: rgba(207, 250, 254, 0.92);
+  --aero-hover-text: #1e40af;
+  --aero-orb-1: #dbeafe;
+  --aero-orb-2: #93c5fd;
+  --aero-orb-3: #67e8f9;
+  --aero-orb-text: #0f172a;
+  --aero-card-a: rgba(204, 224, 255, 0.9);
+  --aero-card-b: rgba(196, 244, 255, 0.86);
+  --aero-card-c: rgba(218, 224, 255, 0.88);
+  --aero-pill-bg: rgba(255, 255, 255, 0.88);
+  --aero-pill-dim: rgba(255, 255, 255, 0.45);
+  --aero-pill-hover-bg: #eaf2ff;
+  --aero-selection: rgba(37, 99, 235, 0.24);
+
+  --text-primary: #0a1630;
+  --text-secondary: #283f66;
+  --text-muted: #526b94;
+
+  --hairline: rgba(37, 99, 235, 0.16);
+  --border-glass: rgba(59, 130, 246, 0.22);
+  --border-glass-strong: rgba(59, 130, 246, 0.38);
+  --border-hover: rgba(37, 99, 235, 0.92);
+  --hover-wash: linear-gradient(115deg, rgba(37, 99, 235, 0.14) 0%, rgba(6, 182, 212, 0.14) 55%, rgba(99, 102, 241, 0.12) 100%);
+  --specular-top: rgba(255, 255, 255, 0.96);
+  --shadow-glass: 0 12px 34px -16px rgba(37, 99, 235, 0.18), 0 2px 8px -4px rgba(10, 22, 48, 0.06);
+  --shadow-hover: 0 18px 44px -10px rgba(37, 99, 235, 0.42), 0 6px 20px -4px rgba(6, 182, 212, 0.32);
+  --ring-focus: rgba(59, 130, 246, 0.5);
+}
+
+.dark[data-palette="cobalt"] {
+  --bg-canvas: #060e1e;
+  --bg-elevated: rgba(12, 26, 54, 0.76);
+  --bg-elevated-strong: rgba(15, 32, 66, 0.93);
+  --bg-subtle: rgba(18, 40, 80, 0.58);
+
+  --mesh-sky: rgba(59, 130, 246, 0.3);
+  --mesh-aqua: rgba(6, 182, 212, 0.24);
+  --mesh-lime: rgba(129, 140, 248, 0.22);
+  --mesh-ice: rgba(56, 189, 248, 0.24);
+
+  --aero-1: #60a5fa;
+  --aero-2: #22d3ee;
+  --aero-3: #818cf8;
+  --aero-ink: #60a5fa;
+  --aero-ink-2: #22d3ee;
+  --aero-btn-text: #041026;
+  --aero-glow-1: rgba(96, 165, 250, 0.45);
+  --aero-glow-2: rgba(34, 211, 238, 0.35);
+  --aero-soft: rgba(96, 165, 250, 0.18);
+  --aero-soft-2: rgba(34, 211, 238, 0.16);
+  --aero-badge-bg: rgba(34, 211, 238, 0.14);
+  --aero-badge-border: rgba(34, 211, 238, 0.42);
+  --aero-badge-text: #67e8f9;
+  --aero-hover-bg-1: rgba(22, 48, 96, 0.92);
+  --aero-hover-bg-2: rgba(12, 52, 74, 0.9);
+  --aero-hover-bg-3: rgba(30, 38, 92, 0.9);
+  --aero-hover-text: #93c5fd;
+  --aero-orb-1: #1e3a8a;
+  --aero-orb-2: #155e75;
+  --aero-orb-3: #312e81;
+  --aero-orb-text: #93c5fd;
+  --aero-card-a: rgba(16, 42, 88, 0.92);
+  --aero-card-b: rgba(10, 52, 74, 0.88);
+  --aero-card-c: rgba(28, 34, 84, 0.88);
+  --aero-pill-bg: rgba(15, 32, 66, 0.9);
+  --aero-pill-dim: rgba(12, 26, 54, 0.45);
+  --aero-pill-hover-bg: #173870;
+  --aero-selection: rgba(96, 165, 250, 0.32);
+
+  --text-primary: #eff6ff;
+  --text-secondary: #b4cbeb;
+  --text-muted: #7693bd;
+
+  --hairline: rgba(96, 165, 250, 0.18);
+  --border-glass: rgba(96, 165, 250, 0.24);
+  --border-glass-strong: rgba(96, 165, 250, 0.4);
+  --border-hover: rgba(96, 165, 250, 0.92);
+  --hover-wash: linear-gradient(115deg, rgba(96, 165, 250, 0.18) 0%, rgba(34, 211, 238, 0.15) 55%, rgba(129, 140, 248, 0.12) 100%);
+  --specular-top: rgba(191, 219, 254, 0.3);
+  --shadow-glass: 0 14px 36px -14px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(96, 165, 250, 0.12);
+  --shadow-hover: 0 20px 48px -10px rgba(96, 165, 250, 0.38), 0 8px 24px -4px rgba(34, 211, 238, 0.32);
+  --ring-focus: rgba(96, 165, 250, 0.55);
+}
+
+/* ============================================================================
+   BASE DOCUMENT STYLES
+   ============================================================================ */
 html {
   scroll-behavior: smooth;
   background-color: var(--bg-canvas);
@@ -130,13 +727,8 @@ pre,
 }
 
 ::selection {
-  background: rgba(0, 196, 255, 0.3);
+  background: var(--aero-selection);
   color: var(--text-primary);
-}
-
-.dark ::selection {
-  background: rgba(41, 248, 202, 0.32);
-  color: #ffffff;
 }
 
 ::-webkit-scrollbar {
@@ -149,22 +741,13 @@ pre,
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(0, 176, 255, 0.42), rgba(0, 230, 190, 0.42));
+  background: linear-gradient(180deg, var(--aero-1), var(--aero-2));
+  opacity: 0.65;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, rgba(0, 176, 255, 0.8), rgba(0, 230, 190, 0.8));
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-::view-transition-new(root) {
-  z-index: 9999;
+  background: linear-gradient(180deg, var(--aero-1), var(--aero-3));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -185,7 +768,6 @@ html[data-reduced-motion="true"] *::after {
   transition-duration: 0.01ms !important;
 }
 
-/* Hide native OS pointer cleanly when Custom Glossy Aero Pointer is active */
 html.aero-pointer-active,
 html.aero-pointer-active * {
   cursor: none !important;

@@ -54,10 +54,10 @@ export function MagneticButton({
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)]',
+        'inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--ring-focus)',
         variant === 'aero'
-          ? 'aero-btn-primary text-[#021d2d]'
-          : 'aero-glass aero-interactive text-[var(--text-primary)] hover:text-[#0077db] dark:hover:text-[#44e5ff]',
+          ? 'aero-btn-primary'
+          : 'aero-glass aero-interactive text-(--text-primary) hover:text-(--aero-hover-text)',
         className
       )}
       {...props}

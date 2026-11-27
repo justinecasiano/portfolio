@@ -76,12 +76,12 @@ export function Hero({ show3D, reducedMotion, onExploreWorkflows }: HeroProps) {
     >
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <div className="hero-fade font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
+          <div className="hero-fade font-mono text-[11px] uppercase tracking-[0.18em] text-(--text-muted)">
             Full-Stack · AI Engineering · Automation
           </div>
 
           <div ref={parallaxRef}>
-            <h1 className="hero-fade mt-5 min-h-[3.25em] font-display text-[clamp(2.25rem,4.1vw,3.95rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-[var(--text-primary)]">
+            <h1 className="hero-fade mt-5 min-h-[3.25em] font-display text-[clamp(2.25rem,4.1vw,3.95rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-(--text-primary)">
               I build{' '}
               <TypewriterWords
                 words={HERO_TYPED_PHRASES}
@@ -92,7 +92,7 @@ export function Hero({ show3D, reducedMotion, onExploreWorkflows }: HeroProps) {
             </h1>
           </div>
 
-          <p className="hero-fade mt-5 max-w-lg text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+          <p className="hero-fade mt-5 max-w-lg text-base leading-relaxed text-(--text-secondary) sm:text-lg">
             {PROFILE.subline}
           </p>
 
@@ -108,16 +108,19 @@ export function Hero({ show3D, reducedMotion, onExploreWorkflows }: HeroProps) {
 
             <a
               href="#projects"
-              className="group inline-flex items-center gap-2 border-b border-[var(--border-glass-strong)] pb-1 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[#00b0ff] hover:text-[#0080eb] dark:hover:border-[#34e0ff] dark:hover:text-[#42e4ff]"
+              className="group inline-flex items-center gap-2 border-b border-(--border-glass-strong) pb-1 text-sm font-semibold text-(--text-primary) transition-colors hover:border-(--aero-1) hover:text-(--aero-ink)"
             >
               <span>Selected Work</span>
               <ArrowDown className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-y-0.5" />
             </a>
           </div>
 
-          <div className="hero-fade mt-10 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-[var(--hairline)] pt-4 font-mono text-[11px] text-[var(--text-muted)]">
-            <span className="inline-flex items-center gap-2 text-[var(--text-secondary)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#38db3a] shadow-[0_0_8px_#38db3a]" />
+          <div className="hero-fade mt-10 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-(--hairline) pt-4 font-mono text-[11px] text-(--text-muted)">
+            <span className="inline-flex items-center gap-2 text-(--text-secondary)">
+              <span
+                className="h-1.5 w-1.5 rounded-full"
+                style={{ backgroundColor: 'var(--aero-3)', boxShadow: '0 0 8px var(--aero-3)' }}
+              />
               Open for Full-Stack, AI &amp; Automation Roles ·{" "}
               {PROFILE.location}
             </span>

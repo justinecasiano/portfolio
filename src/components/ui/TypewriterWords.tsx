@@ -104,7 +104,7 @@ export function TypewriterWords({
       <span
         aria-hidden="true"
         className={cn(
-          'ml-[0.06em] inline-block h-[0.82em] w-[3px] align-[-0.08em] rounded-full bg-gradient-to-b from-[#00b0ff] via-[#00e6be] to-[#52e63a] shadow-[0_0_10px_rgba(0,224,200,0.8)]',
+          'aero-caret ml-[0.06em] inline-block h-[0.82em] w-0.75 align-[-0.08em] rounded-full',
           phase === 'holding' ? 'aero-caret-blink' : 'opacity-100',
           caretClassName
         )}

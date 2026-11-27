@@ -3,6 +3,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Float, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 import type { ThemeMode } from "@/hooks/useTheme";
+import { AERO_PALETTES, type AeroPaletteId } from "@/data/palettes";
 
 export interface ScrollStoryState {
   progress: number;
@@ -13,6 +14,7 @@ export interface ScrollStoryState {
 
 export interface AeroCodeTileSceneProps {
   theme: ThemeMode;
+  paletteId: AeroPaletteId;
   storyRef: React.MutableRefObject<ScrollStoryState>;
 }
 
@@ -175,10 +177,12 @@ function drawCodeTexture(
   canvas: HTMLCanvasElement,
   snippet: CodeSnippet,
   isDark: boolean,
+  paletteId: AeroPaletteId,
 ) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
+  const pCode = AERO_PALETTES[paletteId].three.code;
   const w = 1024;
   const h = 660;
   ctx.save();
@@ -189,11 +193,11 @@ function drawCodeTexture(
 
   const bg = ctx.createLinearGradient(0, 0, w, h);
   if (isDark) {
-    bg.addColorStop(0, "rgba(6, 28, 48, 0.78)");
-    bg.addColorStop(1, "rgba(5, 36, 44, 0.72)");
+    bg.addColorStop(0, pCode.darkBg0);
+    bg.addColorStop(1, pCode.darkBg1);
   } else {
-    bg.addColorStop(0, "rgba(255, 255, 255, 0.84)");
-    bg.addColorStop(1, "rgba(222, 249, 255, 0.78)");
+    bg.addColorStop(0, "rgba(255, 255, 255, 0.85)");
+    bg.addColorStop(1, pCode.lightBg1);
   }
 
   const r = 46;
@@ -206,7 +210,7 @@ function drawCodeTexture(
   const gloss = ctx.createLinearGradient(0, 16, 0, h * 0.42);
   gloss.addColorStop(
     0,
-    isDark ? "rgba(160, 240, 255, 0.14)" : "rgba(255, 255, 255, 0.8)",
+    isDark ? "rgba(255, 255, 255, 0.12)" : "rgba(255, 255, 255, 0.82)",
   );
   gloss.addColorStop(1, "rgba(255, 255, 255, 0)");
   ctx.beginPath();
@@ -217,9 +221,7 @@ function drawCodeTexture(
   // Crisp inner hairline border
   ctx.beginPath();
   ctx.roundRect(16, 16, w - 32, h - 32, r);
-  ctx.strokeStyle = isDark
-    ? "rgba(82, 232, 255, 0.4)"
-    : "rgba(0, 152, 238, 0.36)";
+  ctx.strokeStyle = isDark ? pCode.darkBorder : pCode.lightBorder;
   ctx.lineWidth = 2.5;
   ctx.stroke();
 
@@ -227,17 +229,15 @@ function drawCodeTexture(
   ctx.beginPath();
   ctx.moveTo(52, 132);
   ctx.lineTo(w - 52, 132);
-  ctx.strokeStyle = isDark
-    ? "rgba(82, 232, 255, 0.24)"
-    : "rgba(0, 146, 224, 0.22)";
+  ctx.strokeStyle = isDark ? pCode.darkDivider : pCode.lightDivider;
   ctx.lineWidth = 2;
   ctx.stroke();
 
   // Window status dots
   const dots = [
-    { x: 74, c: "#00b0ff" },
-    { x: 108, c: "#00e6be" },
-    { x: 142, c: "#4ce638" },
+    { x: 74, c: pCode.dots[0] },
+    { x: 108, c: pCode.dots[1] },
+    { x: 142, c: pCode.dots[2] },
   ];
   dots.forEach((d) => {
     ctx.beginPath();
@@ -248,37 +248,19 @@ function drawCodeTexture(
 
   // Filename & language pill
   ctx.font = '600 28px "JetBrains Mono", Consolas, monospace';
-  ctx.fillStyle = isDark ? "#e0f6ff" : "#07243c";
+  ctx.fillStyle = isDark ? pCode.darkSyntax.plain : pCode.lightSyntax.plain;
   ctx.fillText(snippet.file, 178, 90);
 
   ctx.font = '600 24px "JetBrains Mono", Consolas, monospace';
   const badgeW = ctx.measureText(snippet.lang).width + 38;
   ctx.beginPath();
   ctx.roundRect(w - 58 - badgeW, 54, badgeW, 48, 24);
-  ctx.fillStyle = isDark
-    ? "rgba(0, 220, 255, 0.18)"
-    : "rgba(0, 168, 255, 0.14)";
+  ctx.fillStyle = isDark ? pCode.darkBadgeBg : pCode.lightBadgeBg;
   ctx.fill();
-  ctx.fillStyle = isDark ? "#6cf0ff" : "#0068d0";
+  ctx.fillStyle = isDark ? pCode.darkBadgeText : pCode.lightBadgeText;
   ctx.fillText(snippet.lang, w - 58 - badgeW + 19, 87);
 
-  const palette = isDark
-    ? {
-        kw: "#58dcff",
-        fn: "#46f5d0",
-        str: "#90ff70",
-        plain: "#eaf8ff",
-        comment: "#7aa6c4",
-        out: "#30f8ce",
-      }
-    : {
-        kw: "#005ed0",
-        fn: "#007a94",
-        str: "#067a56",
-        plain: "#072034",
-        comment: "#486e8a",
-        out: "#006e52",
-      };
+  const syntax = isDark ? pCode.darkSyntax : pCode.lightSyntax;
 
   let y = 226;
   const lineGap = 96;
@@ -286,8 +268,8 @@ function drawCodeTexture(
   snippet.lines.forEach((line, idx) => {
     ctx.font = '500 26px "JetBrains Mono", Consolas, monospace';
     ctx.fillStyle = isDark
-      ? "rgba(130, 178, 206, 0.45)"
-      : "rgba(60, 102, 134, 0.45)";
+      ? "rgba(220, 232, 246, 0.36)"
+      : "rgba(35, 58, 80, 0.38)";
     ctx.fillText(String(idx + 1), 60, y);
 
     let x = 110;
@@ -299,15 +281,13 @@ function drawCodeTexture(
     if (idx === snippet.lines.length - 1) {
       ctx.beginPath();
       ctx.roundRect(100, y - 40, w - 156, 62, 16);
-      ctx.fillStyle = isDark
-        ? "rgba(0, 230, 190, 0.16)"
-        : "rgba(0, 210, 170, 0.16)";
+      ctx.fillStyle = isDark ? pCode.darkOutBg : pCode.lightOutBg;
       ctx.fill();
       x = 122;
     }
 
     line.tokens.forEach((tok) => {
-      ctx.fillStyle = palette[tok.kind];
+      ctx.fillStyle = syntax[tok.kind];
       ctx.fillText(tok.text, x, y);
       x += ctx.measureText(tok.text).width;
     });
@@ -367,16 +347,18 @@ function SmoothAeroStudioDome() {
   );
 }
 
-const LIGHT_SLAB = new THREE.Color("#28beff");
-const DARK_SLAB = new THREE.Color("#5ce6ff");
-const LIGHT_RIM = new THREE.Color("#008cff");
-const DARK_RIM = new THREE.Color("#2ee6ff");
-const LIGHT_DROP_1 = new THREE.Color("#00b4ff");
-const DARK_DROP_1 = new THREE.Color("#46e8ff");
-const LIGHT_DROP_2 = new THREE.Color("#00d4aa");
-const DARK_DROP_2 = new THREE.Color("#46f2cc");
+const SHARD_BAR_LAYOUT = [
+  { y: 0.4, w: 1.15, x: -0.5 },
+  { y: 0.14, w: 1.72, x: -0.22 },
+  { y: -0.12, w: 1.38, x: -0.38 },
+  { y: -0.38, w: 0.94, x: -0.6 },
+];
 
-function FrutigerAeroShardTile({ theme, storyRef }: AeroCodeTileSceneProps) {
+function FrutigerAeroShardTile({
+  theme,
+  paletteId,
+  storyRef,
+}: AeroCodeTileSceneProps) {
   const rootRef = useRef<THREE.Group>(null);
   const codePlaneRef = useRef<THREE.Mesh>(null);
   const shardGroovesGroupRef = useRef<THREE.Group>(null);
@@ -389,9 +371,34 @@ function FrutigerAeroShardTile({ theme, storyRef }: AeroCodeTileSceneProps) {
   const shardBarMatsRef = useRef<(THREE.MeshStandardMaterial | null)[]>([]);
   const dropletMainMatRef = useRef<THREE.MeshPhysicalMaterial>(null);
   const dropletSmallMatRef = useRef<THREE.MeshPhysicalMaterial>(null);
+  const pointLightARef = useRef<THREE.PointLight>(null);
+  const pointLightBRef = useRef<THREE.PointLight>(null);
 
   const isDarkRef = useRef(theme === "dark");
   isDarkRef.current = theme === "dark";
+
+  // Pre-allocate Three.js target colors per palette so useFrame does ZERO allocations
+  const targetColors = useMemo(() => {
+    const p = AERO_PALETTES[paletteId].three;
+    return {
+      lightSlab: new THREE.Color(p.lightSlab),
+      darkSlab: new THREE.Color(p.darkSlab),
+      lightRim: new THREE.Color(p.lightRim),
+      darkRim: new THREE.Color(p.darkRim),
+      lightDrop1: new THREE.Color(p.lightDrop1),
+      darkDrop1: new THREE.Color(p.darkDrop1),
+      lightDrop2: new THREE.Color(p.lightDrop2),
+      darkDrop2: new THREE.Color(p.darkDrop2),
+      jewel: new THREE.Color(p.jewel),
+      lightA: new THREE.Color(p.lightA),
+      lightB: new THREE.Color(p.lightB),
+      barsLight: p.barsLight.map((c) => new THREE.Color(c)),
+      barsDark: p.barsDark.map((c) => new THREE.Color(c)),
+    };
+  }, [paletteId]);
+
+  const targetColorsRef = useRef(targetColors);
+  targetColorsRef.current = targetColors;
 
   const pointerRef = useRef({ x: 0, y: 0 });
   const { viewport, size, gl } = useThree();
@@ -400,41 +407,6 @@ function FrutigerAeroShardTile({ theme, storyRef }: AeroCodeTileSceneProps) {
   const inContactRef = useRef(false);
   const [snippetStep, setSnippetStep] = useState(0);
   const [fontsLoaded, setFontsLoaded] = useState(false);
-
-  // Abstract code-line grooves shown when the tile shrinks into the far-right Shard!
-  const shardBars = useMemo(
-    () => [
-      {
-        y: 0.4,
-        w: 1.15,
-        x: -0.5,
-        light: new THREE.Color("#0068e0"),
-        dark: new THREE.Color("#3ce2ff"),
-      },
-      {
-        y: 0.14,
-        w: 1.72,
-        x: -0.22,
-        light: new THREE.Color("#008eb8"),
-        dark: new THREE.Color("#28eaf2"),
-      },
-      {
-        y: -0.12,
-        w: 1.38,
-        x: -0.38,
-        light: new THREE.Color("#00a688"),
-        dark: new THREE.Color("#29f8ca"),
-      },
-      {
-        y: -0.38,
-        w: 0.94,
-        x: -0.6,
-        light: new THREE.Color("#1ea826"),
-        dark: new THREE.Color("#78ff5c"),
-      },
-    ],
-    [],
-  );
 
   // 2K HiDPI offscreen texture (2048x1320) with maximum GPU anisotropic filtering for razor-sharp tilted text!
   const { canvasEl, codeTexture } = useMemo(() => {
@@ -479,9 +451,17 @@ function FrutigerAeroShardTile({ theme, storyRef }: AeroCodeTileSceneProps) {
   useEffect(() => {
     const list = inContactZone ? CONTACT_SNIPPETS : HERO_SNIPPETS;
     const active = list[snippetStep % list.length];
-    drawCodeTexture(canvasEl, active, theme === "dark");
+    drawCodeTexture(canvasEl, active, theme === "dark", paletteId);
     codeTexture.needsUpdate = true;
-  }, [canvasEl, codeTexture, theme, inContactZone, snippetStep, fontsLoaded]);
+  }, [
+    canvasEl,
+    codeTexture,
+    theme,
+    paletteId,
+    inContactZone,
+    snippetStep,
+    fontsLoaded,
+  ]);
 
   useEffect(() => {
     const fine = window.matchMedia?.("(pointer: fine)").matches;
@@ -579,13 +559,22 @@ function FrutigerAeroShardTile({ theme, storyRef }: AeroCodeTileSceneProps) {
       rootRef.current.visible = targetScale > 0.015 && visibleMult > 0.015;
     }
 
+    const tc = targetColorsRef.current;
+
+    if (pointLightARef.current) {
+      pointLightARef.current.color.lerp(tc.lightA, 0.12);
+    }
+    if (pointLightBRef.current) {
+      pointLightBRef.current.color.lerp(tc.lightB, 0.12);
+    }
+
     const slabOpacity =
       (isDark ? 0.44 : 0.7) *
       (isNarrow ? fullP : THREE.MathUtils.lerp(0.95, 1, fullP)) *
       visibleMult;
     if (slabMatRef.current) {
-      slabMatRef.current.color.lerp(isDark ? DARK_SLAB : LIGHT_SLAB, 0.12);
-      slabMatRef.current.sheenColor.lerp(isDark ? DARK_RIM : LIGHT_RIM, 0.12);
+      slabMatRef.current.color.lerp(isDark ? tc.darkSlab : tc.lightSlab, 0.12);
+      slabMatRef.current.sheenColor.lerp(isDark ? tc.darkRim : tc.lightRim, 0.12);
       slabMatRef.current.opacity = THREE.MathUtils.lerp(
         slabMatRef.current.opacity,
         slabOpacity,
@@ -609,6 +598,8 @@ function FrutigerAeroShardTile({ theme, storyRef }: AeroCodeTileSceneProps) {
       shardGroovesGroupRef.current.visible = barsOp > 0.02 && !isNarrow;
 
       if (shardJewelMatRef.current) {
+        shardJewelMatRef.current.color.lerp(tc.jewel, 0.12);
+        shardJewelMatRef.current.emissive.lerp(tc.jewel, 0.12);
         shardJewelMatRef.current.opacity = THREE.MathUtils.lerp(
           shardJewelMatRef.current.opacity,
           barsOp,
@@ -619,7 +610,7 @@ function FrutigerAeroShardTile({ theme, storyRef }: AeroCodeTileSceneProps) {
       for (let i = 0; i < shardBarMatsRef.current.length; i++) {
         const mat = shardBarMatsRef.current[i];
         if (mat) {
-          const targetColor = isDark ? shardBars[i].dark : shardBars[i].light;
+          const targetColor = isDark ? tc.barsDark[i] : tc.barsLight[i];
           mat.color.lerp(targetColor, 0.12);
           mat.emissive.lerp(targetColor, 0.12);
           mat.opacity = THREE.MathUtils.lerp(mat.opacity, barsOp * 0.92, 0.14);
@@ -635,10 +626,9 @@ function FrutigerAeroShardTile({ theme, storyRef }: AeroCodeTileSceneProps) {
           ? 0.84
           : 0.92) * visibleMult;
     if (dropletMainRef.current && dropletMainMatRef.current) {
-      dropletMainMatRef.current.color.lerp(
-        isDark ? DARK_DROP_1 : LIGHT_DROP_1,
-        0.12,
-      );
+      const d1 = isDark ? tc.darkDrop1 : tc.lightDrop1;
+      dropletMainMatRef.current.color.lerp(d1, 0.12);
+      dropletMainMatRef.current.emissive.lerp(d1, 0.12);
       dropletMainMatRef.current.opacity = THREE.MathUtils.lerp(
         dropletMainMatRef.current.opacity,
         dropletBaseOp,
@@ -648,10 +638,9 @@ function FrutigerAeroShardTile({ theme, storyRef }: AeroCodeTileSceneProps) {
     }
 
     if (dropletSmallRef.current && dropletSmallMatRef.current) {
-      dropletSmallMatRef.current.color.lerp(
-        isDark ? DARK_DROP_2 : LIGHT_DROP_2,
-        0.12,
-      );
+      const d2 = isDark ? tc.darkDrop2 : tc.lightDrop2;
+      dropletSmallMatRef.current.color.lerp(d2, 0.12);
+      dropletSmallMatRef.current.emissive.lerp(d2, 0.12);
       dropletSmallMatRef.current.opacity = THREE.MathUtils.lerp(
         dropletSmallMatRef.current.opacity,
         dropletBaseOp,
@@ -666,8 +655,8 @@ function FrutigerAeroShardTile({ theme, storyRef }: AeroCodeTileSceneProps) {
     <>
       <ambientLight intensity={0.85} />
       <directionalLight position={[5, 6, 6]} intensity={2.0} color="#ffffff" />
-      <pointLight position={[-4, 2, 4]} intensity={1.5} color="#00c8ff" />
-      <pointLight position={[3, -3, 2]} intensity={1.3} color="#00e6be" />
+      <pointLight ref={pointLightARef} position={[-4, 2, 4]} intensity={1.5} color="#00c8ff" />
+      <pointLight ref={pointLightBRef} position={[3, -3, 2]} intensity={1.3} color="#00e6be" />
 
       <Environment resolution={256} frames={1}>
         <SmoothAeroStudioDome />
@@ -708,7 +697,7 @@ function FrutigerAeroShardTile({ theme, storyRef }: AeroCodeTileSceneProps) {
             />
           </mesh>
 
-          {/* Abstract Minimalist Code Bars + Aero Lime Jewel (crossfades in when shrunk into the Shard!) */}
+          {/* Abstract Minimalist Code Bars + Aero Jewel (crossfades in when shrunk into the Shard!) */}
           <group ref={shardGroovesGroupRef} visible={false}>
             <mesh position={[1.04, 0.6, 0.082]}>
               <sphereGeometry args={[0.095, 22, 22]} />
@@ -721,15 +710,15 @@ function FrutigerAeroShardTile({ theme, storyRef }: AeroCodeTileSceneProps) {
                 opacity={0}
               />
             </mesh>
-            {shardBars.map((bar, idx) => (
+            {SHARD_BAR_LAYOUT.map((bar, idx) => (
               <mesh key={idx} position={[bar.x, bar.y, 0.078]}>
                 <boxGeometry args={[bar.w, 0.085, 0.022]} />
                 <meshStandardMaterial
                   ref={(el) => {
                     shardBarMatsRef.current[idx] = el;
                   }}
-                  color={bar.light}
-                  emissive={bar.light}
+                  color="#0068e0"
+                  emissive="#0068e0"
                   emissiveIntensity={0.6}
                   transparent
                   opacity={0}
@@ -797,13 +786,14 @@ class SceneErrorBoundary extends React.Component<
 
 export default function AeroCodeTileScene({
   theme,
+  paletteId,
   storyRef,
 }: AeroCodeTileSceneProps) {
   return (
     <SceneErrorBoundary>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[3] h-screen w-screen"
+        className="pointer-events-none fixed inset-0 z-3 h-screen w-screen"
       >
         <Canvas
           className="pointer-events-none h-full w-full"
@@ -815,7 +805,11 @@ export default function AeroCodeTileScene({
             powerPreference: "high-performance",
           }}
         >
-          <FrutigerAeroShardTile theme={theme} storyRef={storyRef} />
+          <FrutigerAeroShardTile
+            theme={theme}
+            paletteId={paletteId}
+            storyRef={storyRef}
+          />
         </Canvas>
       </div>
     </SceneErrorBoundary>

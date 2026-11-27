@@ -21,10 +21,6 @@ export function useTheme(_reducedMotion?: boolean) {
     const root = document.documentElement;
     root.classList.remove('light', 'dark');
     root.classList.add(next);
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) {
-      meta.setAttribute('content', next === 'dark' ? '#04121F' : '#F2FAFF');
-    }
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {

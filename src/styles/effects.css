@@ -1,4 +1,4 @@
-/* Lightweight Frutiger Aero Glass Surface (reduced blur radius for 60fps hover responsiveness) */
+/* Palette-Aware Frutiger Aero Glass Primitives (Zero-Lag 60fps) */
 
 .aero-glass {
   position: relative;
@@ -35,13 +35,13 @@
 .dark .aero-gloss-cap::before {
   background: linear-gradient(
     180deg,
-    rgba(176, 244, 255, 0.18) 0%,
-    rgba(176, 244, 255, 0.04) 58%,
-    rgba(176, 244, 255, 0) 100%
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.03) 58%,
+    rgba(255, 255, 255, 0) 100%
   );
 }
 
-/* Crisp, Zero-Lag Frutiger Aero Optical Hover for White / Glass Buttons & Surfaces */
+/* Zero-Lag Frutiger Aero Optical Hover */
 .aero-interactive {
   position: relative;
   overflow: hidden;
@@ -55,33 +55,19 @@
 .aero-interactive:hover {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.98) 0%,
-    rgba(218, 246, 255, 0.94) 55%,
-    rgba(202, 255, 245, 0.92) 100%
+    var(--aero-hover-bg-1) 0%,
+    var(--aero-hover-bg-2) 55%,
+    var(--aero-hover-bg-3) 100%
   );
-  border-color: #00b0ff;
-  color: #0066c4;
+  border-color: var(--aero-1);
+  color: var(--aero-hover-text);
   box-shadow:
-    0 10px 22px -8px rgba(0, 176, 255, 0.34),
-    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+    0 10px 22px -8px var(--aero-glow-1),
+    inset 0 1.5px 0 var(--specular-top);
   transform: translateY(-2px);
 }
 
-.dark .aero-interactive:hover {
-  background: linear-gradient(
-    180deg,
-    rgba(16, 56, 88, 0.92) 0%,
-    rgba(10, 44, 70, 0.9) 100%
-  );
-  border-color: #38e4ff;
-  color: #7df2ff;
-  box-shadow:
-    0 10px 24px -8px rgba(41, 248, 202, 0.3),
-    inset 0 1px 0 rgba(168, 244, 255, 0.38);
-  transform: translateY(-2px);
-}
-
-/* Editorial hairline row with zero-reflow luminous Aero sweep on hover */
+/* Editorial hairline row with zero-reflow luminous Aero sweep */
 .aero-row-highlight {
   position: relative;
   transition: background-color 0.16s ease-out, border-color 0.16s ease-out;
@@ -94,10 +80,10 @@
   top: 0;
   bottom: 0;
   width: 3px;
-  background: linear-gradient(180deg, #00b0ff 0%, #00e6be 60%, #4ee638 100%);
+  background: linear-gradient(180deg, var(--aero-1) 0%, var(--aero-2) 60%, var(--aero-3) 100%);
   transform: scaleY(0);
   transform-origin: center;
-  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .aero-row-highlight:hover,
@@ -115,14 +101,14 @@
 .aero-btn-primary {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(120deg, #00b0ff 0%, #00e6be 58%, #52e63a 112%);
-  color: #021e2e;
+  background: linear-gradient(120deg, var(--aero-1) 0%, var(--aero-2) 58%, var(--aero-3) 112%);
+  color: var(--aero-btn-text);
   font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   box-shadow:
-    0 12px 30px -8px rgba(0, 178, 255, 0.58),
-    0 4px 14px -4px rgba(0, 230, 190, 0.42),
-    inset 0 2px 0 rgba(255, 255, 255, 0.9);
+    0 12px 30px -8px var(--aero-glow-1),
+    0 4px 14px -4px var(--aero-glow-2),
+    inset 0 2px 0 rgba(255, 255, 255, 0.85);
   transition:
     transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
@@ -136,8 +122,8 @@
   border-radius: inherit;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.58),
-    rgba(255, 255, 255, 0.05)
+    rgba(255, 255, 255, 0.52),
+    rgba(255, 255, 255, 0.04)
   );
   pointer-events: none;
 }
@@ -153,7 +139,7 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.72) 50%,
+    rgba(255, 255, 255, 0.7) 50%,
     transparent 100%
   );
   transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
@@ -162,30 +148,116 @@
 
 .aero-btn-primary:hover {
   transform: translateY(-2px) scale(1.02);
-  filter: brightness(1.06) saturate(1.1);
+  filter: brightness(1.06) saturate(1.08);
   box-shadow:
-    0 18px 40px -6px rgba(0, 192, 255, 0.76),
-    0 8px 22px -4px rgba(0, 230, 190, 0.56),
-    inset 0 2px 0 rgba(255, 255, 255, 0.96);
+    0 18px 40px -6px var(--aero-glow-1),
+    0 8px 22px -4px var(--aero-glow-2),
+    inset 0 2px 0 rgba(255, 255, 255, 0.94);
 }
 
 .aero-btn-primary:hover::after {
   transform: rotate(24deg) translateX(350%);
 }
 
+/* Active Gel Pill Background (Tabs & Filters) */
+.aero-pill-active {
+  background: linear-gradient(90deg, var(--aero-1) 0%, var(--aero-2) 55%, var(--aero-3) 100%);
+  box-shadow:
+    0 6px 16px -4px var(--aero-glow-1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
 /* Blended Frutiger Aero Gradient Text */
 .aero-gradient-text {
-  background: linear-gradient(108deg, #0088ff 0%, #00ccbb 52%, #2dd43b 100%);
+  background: linear-gradient(108deg, var(--aero-ink) 0%, var(--aero-1) 48%, var(--aero-2) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .dark .aero-gradient-text {
-  background: linear-gradient(108deg, #42e4ff 0%, #29f8ca 52%, #7fff5c 100%);
+  background: linear-gradient(108deg, var(--aero-1) 0%, var(--aero-2) 54%, var(--aero-3) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Palette-aware horizontal gradient line & bar */
+.aero-bar-gradient {
+  background: linear-gradient(90deg, var(--aero-1) 0%, var(--aero-2) 55%, var(--aero-3) 100%);
+}
+
+.aero-ledger-line {
+  background: linear-gradient(90deg, var(--aero-1) 0%, var(--aero-2) 45%, transparent 100%);
+  opacity: 0.45;
+}
+
+/* Palette-aware Gel Orb button (Theme Switcher) */
+.aero-orb-btn {
+  background: linear-gradient(180deg, var(--aero-orb-1) 0%, var(--aero-orb-2) 52%, var(--aero-orb-3) 100%);
+  color: var(--aero-orb-text);
+  box-shadow:
+    0 6px 18px -4px var(--aero-glow-1),
+    inset 0 2px 2px rgba(255, 255, 255, 0.88);
+}
+
+.dark .aero-orb-btn {
+  box-shadow:
+    0 6px 18px -4px var(--aero-glow-1),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.25);
+}
+
+/* Palette-aware Typewriter Caret */
+.aero-caret {
+  background: linear-gradient(180deg, var(--aero-1) 0%, var(--aero-2) 55%, var(--aero-3) 100%);
+  box-shadow: 0 0 10px var(--aero-glow-2);
+}
+
+@keyframes aero-caret-blink-kf {
+  0%,
+  48% {
+    opacity: 1;
+  }
+  52%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.aero-caret-blink {
+  animation: aero-caret-blink-kf 1s ease-in-out infinite;
+}
+
+/* Palette-aware Marquee Stack Pill */
+.aero-stack-pill {
+  border-color: var(--border-glass-strong);
+  background: var(--aero-pill-bg);
+  color: var(--text-primary);
+  box-shadow:
+    0 4px 14px -8px var(--aero-glow-1),
+    inset 0 1px 0 var(--specular-top);
+}
+
+.aero-stack-pill-dim {
+  border-color: var(--border-glass);
+  background: var(--aero-pill-dim);
+  color: var(--text-muted);
+}
+
+.aero-stack-pill:hover,
+.aero-stack-pill-dim:hover {
+  opacity: 1;
+  border-color: var(--aero-1);
+  background: var(--aero-pill-hover-bg);
+  color: var(--aero-hover-text);
+  transform: scale(1.05);
+}
+
+/* Palette-aware Impact / Status Badge */
+.aero-badge-impact {
+  border: 1px solid var(--aero-badge-border);
+  background: var(--aero-badge-bg);
+  color: var(--aero-badge-text);
 }
 
 /* Mathematically seamless sibling-track marquee loop (-100% exact width) */
@@ -218,7 +290,9 @@
 }
 
 .marquee-row:hover .marquee-segment-left,
-.marquee-row:hover .marquee-segment-right {
+.marquee-row:hover .marquee-segment-right,
+[data-marquee-paused="true"] .marquee-segment-left,
+[data-marquee-paused="true"] .marquee-segment-right {
   animation-play-state: paused;
 }
 
@@ -258,8 +332,4 @@
 
 .aero-mesh-float {
   animation: aero-drift 18s ease-in-out infinite;
-}
-
-.aero-mesh-float-slow {
-  animation: aero-drift 25s ease-in-out infinite reverse;
 }

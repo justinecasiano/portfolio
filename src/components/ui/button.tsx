@@ -3,17 +3,17 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)] disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--ring-focus) disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none',
   {
     variants: {
       variant: {
         aero: 'aero-btn-primary text-[#032030]',
         glass:
-          'aero-glass aero-interactive text-[var(--text-primary)] hover:text-[#007ee6] dark:hover:text-[#2edbff]',
+          'aero-glass aero-interactive text-(--text-primary) hover:text-[#007ee6] dark:hover:text-[#2edbff]',
         ghost:
-          'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]',
+          'text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--bg-subtle)',
         outline:
-          'border border-[var(--border-glass-strong)] bg-transparent text-[var(--text-primary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-subtle)] hover:shadow-[var(--shadow-hover)]',
+          'border border-(--border-glass-strong) bg-transparent text-(--text-primary) hover:border-(--border-hover) hover:bg-(--bg-subtle) hover:shadow-(--shadow-hover)',
       },
       size: {
         sm: 'h-8 px-3.5 text-xs',

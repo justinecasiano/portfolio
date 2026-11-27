@@ -26,7 +26,7 @@ export function TechIcon({ id, className }: TechIconProps) {
   return (
     <span
       className={cn(
-        'inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center',
+        'inline-flex h-4.5 w-4.5 shrink-0 items-center justify-center',
         className
       )}
     >

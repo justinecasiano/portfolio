@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="light">
+<html lang="en" class="light" data-palette="aqua">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -31,11 +31,15 @@
         try {
           var saved = localStorage.getItem('justine-theme');
           var theme = saved === 'dark' ? 'dark' : 'light';
+          var savedPalette = localStorage.getItem('justine-palette');
+          var validPalettes = { aqua: ['#F2FAFF', '#04121F'], aurora: ['#F6F4FF', '#0A0B1E'], coral: ['#FFF7F2', '#190C0B'], emerald: ['#F1FCF6', '#051610'], sakura: ['#FFF4F9', '#160A15'], cobalt: ['#F2F6FF', '#060E1E'] };
+          var palette = savedPalette && validPalettes[savedPalette] ? savedPalette : 'aqua';
           var root = document.documentElement;
           root.classList.remove('light', 'dark');
           root.classList.add(theme);
+          root.setAttribute('data-palette', palette);
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#04121F' : '#F2FAFF');
+          if (meta) meta.setAttribute('content', validPalettes[palette][theme === 'dark' ? 1 : 0]);
         } catch (e) {}
       })();
     </script>

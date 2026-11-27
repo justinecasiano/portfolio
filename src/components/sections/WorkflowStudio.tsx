@@ -10,6 +10,7 @@ import {
   Zap,
 } from "lucide-react";
 import { WORKFLOWS } from "@/data/workflows";
+import type { AeroPaletteConfig } from "@/data/palettes";
 import { WorkflowCanvas } from "@/components/workflow/WorkflowCanvas";
 import { TechIcon } from "@/components/icons/TechIcon";
 import { cn } from "@/lib/utils";
@@ -17,6 +18,7 @@ import { cn } from "@/lib/utils";
 gsap.registerPlugin(ScrollTrigger);
 
 interface WorkflowStudioProps {
+  palette: AeroPaletteConfig;
   activeWorkflowIdx: number;
   setActiveWorkflowIdx: React.Dispatch<React.SetStateAction<number>>;
   activeStepIndex: number;
@@ -28,6 +30,7 @@ interface WorkflowStudioProps {
 }
 
 export function WorkflowStudio({
+  palette,
   activeWorkflowIdx,
   setActiveWorkflowIdx,
   activeStepIndex,
@@ -187,18 +190,18 @@ export function WorkflowStudio({
     <section
       id="workflows"
       ref={sectionRef}
-      className="relative z-10 flex flex-col justify-center border-t border-[var(--hairline)] py-12 lg:min-h-[calc(100vh-64px)] lg:py-8"
+      className="relative z-10 flex flex-col justify-center border-t border-(--hairline) py-12 lg:min-h-[calc(100vh-64px)] lg:py-8"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#0088ff] dark:text-[#42e4ff]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-(--aero-ink)">
               Automation Architecture
             </span>
-            <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+            <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-(--text-primary) sm:text-3xl">
               How my AI workflows actually run.
             </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-1.5 text-sm leading-relaxed text-(--text-secondary)">
               Scroll to draw each pipeline step-by-step across all {WORKFLOWS.length} workflows, click any node to inspect its role, or run a live trace.
             </p>
           </div>
@@ -232,11 +235,11 @@ export function WorkflowStudio({
                       workflow.nodes.length,
                   )
                 }
-                className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--text-secondary)] transition-colors hover:bg-[#00b0ff]/16 hover:text-[var(--text-primary)] cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-(--text-secondary) transition-colors hover:bg-(--aero-soft) hover:text-(--text-primary) cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
-              <span className="px-2 font-mono text-[11px] font-semibold text-[var(--text-secondary)]">
+              <span className="px-2 font-mono text-[11px] font-semibold text-(--text-secondary)">
                 {activeStepIndex + 1}/{workflow.nodes.length}
               </span>
               <button
@@ -247,7 +250,7 @@ export function WorkflowStudio({
                     (activeStepIndex + 1) % workflow.nodes.length,
                   )
                 }
-                className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--text-secondary)] transition-colors hover:bg-[#00b0ff]/16 hover:text-[var(--text-primary)] cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-(--text-secondary) transition-colors hover:bg-(--aero-soft) hover:text-(--text-primary) cursor-pointer"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -256,7 +259,7 @@ export function WorkflowStudio({
         </div>
 
         {/* Workflow Selector Tabs + SVG Tool Badges */}
-        <div className="mt-6 flex flex-col justify-between gap-4 border-t border-[var(--hairline)] pt-4 lg:flex-row lg:items-center">
+        <div className="mt-6 flex flex-col justify-between gap-4 border-t border-(--hairline) pt-4 lg:flex-row lg:items-center">
           <div
             role="tablist"
             aria-label="Workflow blueprints"
@@ -274,8 +277,8 @@ export function WorkflowStudio({
                   className={cn(
                     "relative rounded-full px-4 py-2 text-xs font-semibold transition-colors cursor-pointer",
                     active
-                      ? "text-[#021e2e]"
-                      : "text-[var(--text-secondary)] hover:bg-[#00b0ff]/12 hover:text-[#0068c8] dark:hover:text-[#6ef0ff]",
+                      ? "text-(--aero-btn-text)"
+                      : "text-(--text-secondary) hover:bg-(--aero-soft) hover:text-(--aero-ink)",
                   )}
                 >
                   {active && (
@@ -286,7 +289,7 @@ export function WorkflowStudio({
                         stiffness: 420,
                         damping: 32,
                       }}
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#00b0ff] via-[#00e6be] to-[#52e63a] shadow-[0_6px_18px_-4px_rgba(0,180,255,0.6),inset_0_1px_0_rgba(255,255,255,0.85)]"
+                      className="aero-pill-active absolute inset-0 rounded-full"
                     />
                   )}
                   <span className="relative z-10 inline-flex items-center gap-1.5">
@@ -302,13 +305,13 @@ export function WorkflowStudio({
             {workflow.tools.map((t) => (
               <span
                 key={t.name}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-glass)] bg-[var(--bg-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-(--border-glass) bg-(--bg-elevated) px-2.5 py-1 text-[11px] font-medium text-(--text-secondary)"
               >
                 <TechIcon id={t.icon} className="h-3.5 w-3.5" />
                 <span>{t.name}</span>
               </span>
             ))}
-            <span className="font-mono text-xs font-semibold text-[#0080eb] dark:text-[#29f8ca]">
+            <span className="font-mono text-xs font-semibold text-(--aero-ink-2)">
               {workflow.headlineMetric}
             </span>
           </div>
@@ -316,13 +319,13 @@ export function WorkflowStudio({
 
         {/* Smooth 60fps Ref-Driven Walkthrough Progress Bar */}
         <div className="mt-3.5 hidden items-center gap-3 lg:flex">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-(--text-muted)">
             Workflow {activeWorkflowIdx + 1} of {WORKFLOWS.length}
           </span>
-          <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-[var(--hairline)]">
+          <div className="h-0.75 flex-1 overflow-hidden rounded-full bg-(--hairline)">
             <div
               ref={progressBarRef}
-              className="h-full w-[8%] rounded-full bg-gradient-to-r from-[#00b0ff] via-[#00e6be] to-[#52e63a]"
+              className="aero-bar-gradient h-full w-[8%] rounded-full"
             />
           </div>
         </div>
@@ -332,6 +335,7 @@ export function WorkflowStudio({
       <div className="mx-auto mt-5 w-full max-w-7xl px-5 sm:px-8">
         <WorkflowCanvas
           workflow={workflow}
+          palette={palette}
           activeStepIndex={activeStepIndex}
           revealStage={revealStage}
           isSimulating={isSimulating}
@@ -342,7 +346,7 @@ export function WorkflowStudio({
 
       {/* Live Execution Trace Ribbon + Active Node Inspector */}
       <div className="mx-auto mt-5 w-full max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--hairline)] pb-3.5 font-mono text-[11px] text-[var(--text-muted)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-(--hairline) pb-3.5 font-mono text-[11px] text-(--text-muted)">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             {workflow.nodes.map((n, idx) => {
               const reached = idx <= activeStepIndex;
@@ -355,10 +359,10 @@ export function WorkflowStudio({
                   className={cn(
                     "inline-flex items-center gap-1 transition-colors cursor-pointer",
                     current
-                      ? "font-semibold text-[#0080eb] dark:text-[#42e4ff]"
+                      ? "font-semibold text-(--aero-ink)"
                       : reached
-                        ? "text-[var(--text-primary)]"
-                        : "text-[var(--text-muted)] hover:text-[var(--text-secondary)]",
+                        ? "text-(--text-primary)"
+                        : "text-(--text-muted) hover:text-(--text-secondary)",
                   )}
                 >
                   <span>
@@ -373,7 +377,7 @@ export function WorkflowStudio({
               );
             })}
           </div>
-          <span className="text-[#0080eb] dark:text-[#29f8ca]">
+          <span className="text-(--aero-ink-2)">
             Elapsed: {cumulativeMs}ms
           </span>
         </div>
@@ -389,29 +393,29 @@ export function WorkflowStudio({
           >
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
               <div className="flex items-start gap-3.5">
-                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-glass-strong)] bg-[var(--bg-elevated-strong)] shadow-sm">
+                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-(--border-glass-strong) bg-(--bg-elevated-strong) shadow-sm">
                   <TechIcon id={activeNode.icon} className="h-5 w-5" />
                 </span>
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-semibold text-[#0080eb] dark:text-[#42e4ff]">
+                    <span className="font-mono text-xs font-semibold text-(--aero-ink)">
                       STEP {activeNode.step}
                     </span>
-                    <h3 className="font-display text-base font-semibold text-[var(--text-primary)]">
+                    <h3 className="font-display text-base font-semibold text-(--text-primary)">
                       {activeNode.title}
                     </h3>
-                    <span className="font-mono text-xs text-[var(--text-muted)]">
+                    <span className="font-mono text-xs text-(--text-muted)">
                       · {activeNode.tool} ({activeNode.latencyMs}ms)
                     </span>
                   </div>
-                  <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+                  <p className="mt-1 max-w-2xl text-sm leading-relaxed text-(--text-secondary)">
                     {activeNode.purpose}
                   </p>
                 </div>
               </div>
 
               <div className="flex shrink-0 flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#44d936]/40 bg-[#44d936]/14 px-3 py-1 text-xs font-semibold text-[#1b7a16] dark:border-[#7fff5c]/40 dark:text-[#98ff7d]">
+                <span className="aero-badge-impact inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold">
                   <Zap className="h-3.5 w-3.5" />
                   {activeNode.impact}
                 </span>

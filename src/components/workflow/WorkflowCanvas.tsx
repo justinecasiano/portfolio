@@ -1,11 +1,13 @@
 import { memo } from "react";
 import { CheckCircle2, Clock } from "lucide-react";
 import type { WorkflowBlueprint, WorkflowNodeData } from "@/data/workflows";
+import type { AeroPaletteConfig } from "@/data/palettes";
 import { TechIcon } from "@/components/icons/TechIcon";
 import { cn } from "@/lib/utils";
 
 interface WorkflowCanvasProps {
   workflow: WorkflowBlueprint;
+  palette: AeroPaletteConfig;
   activeStepIndex: number;
   /** Quantized stage 0..8 driving progressive line-first -> node reveal smoothly at 60fps */
   revealStage: number;
@@ -53,6 +55,7 @@ function isNodeRevealed(
 
 export const WorkflowCanvas = memo(function WorkflowCanvas({
   workflow,
+  palette,
   activeStepIndex,
   revealStage,
   isSimulating,
@@ -66,7 +69,7 @@ export const WorkflowCanvas = memo(function WorkflowCanvas({
   return (
     <div className="relative">
       {/* Wide, Spacious Frosted Aero Canvas (GPU-light, zero SVG Gaussian blur lag!) */}
-      <div className="relative hidden overflow-hidden rounded-3xl border border-[var(--border-glass)] bg-[var(--bg-elevated)]/54 px-6 py-6 shadow-[var(--shadow-glass),inset_0_1px_0_var(--specular-top)] backdrop-blur-xl sm:px-8 sm:py-7 md:block">
+      <div className="relative hidden overflow-hidden rounded-3xl border border-(--border-glass) bg-(--bg-elevated)/54 px-6 py-6 shadow-[var(--shadow-glass),inset_0_1px_0_var(--specular-top)] backdrop-blur-xl sm:px-8 sm:py-7 md:block">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-60"
@@ -76,18 +79,18 @@ export const WorkflowCanvas = memo(function WorkflowCanvas({
           }}
         />
 
-        <div className="relative z-10 mb-3 flex items-center justify-between font-mono text-[11px] text-[var(--text-muted)]">
+        <div className="relative z-10 mb-3 flex items-center justify-between font-mono text-[11px] text-(--text-muted)">
           <span>
             Workflow {workflow.code} · {workflow.nodes.length} steps
           </span>
-          <span className="text-[#0088ff] dark:text-[#42e4ff]">
+          <span className="text-(--aero-ink)">
             {isSimulating
               ? "● Executing live trace"
               : "Scroll to reveal step by step · Click any node"}
           </span>
         </div>
 
-        <div className="relative z-10 h-[390px] w-full xl:h-[430px]">
+        <div className="relative z-10 h-97.5 w-full xl:h-107.5">
           <svg
             viewBox="0 0 1200 430"
             preserveAspectRatio="none"
@@ -102,9 +105,9 @@ export const WorkflowCanvas = memo(function WorkflowCanvas({
                 x2="100%"
                 y2="0%"
               >
-                <stop offset="0%" stopColor="#00b0ff" />
-                <stop offset="52%" stopColor="#00e6be" />
-                <stop offset="100%" stopColor="#52e63a" />
+                <stop offset="0%" stopColor={palette.svg.stop1} />
+                <stop offset="52%" stopColor={palette.svg.stop2} />
+                <stop offset="100%" stopColor={palette.svg.stop3} />
               </linearGradient>
             </defs>
 
@@ -132,18 +135,18 @@ export const WorkflowCanvas = memo(function WorkflowCanvas({
                   <path
                     d={pathD}
                     fill="none"
-                    stroke="currentColor"
+                    stroke="var(--border-glass-strong)"
                     strokeWidth="1.8"
                     strokeDasharray="5 6"
-                    className="text-[#00a8ff]/18 dark:text-[#34e0ff]/16"
+                    opacity="0.45"
                   />
 
-                  {/* Zero-lag soft outer luminous halo stroke (replaces expensive feGaussianBlur!) */}
+                  {/* Zero-lag soft outer luminous halo stroke */}
                   <path
                     d={pathD}
                     pathLength={1}
                     fill="none"
-                    stroke="#00e6be"
+                    stroke={palette.svg.halo}
                     strokeWidth="10"
                     strokeLinecap="round"
                     strokeDasharray="1"
@@ -155,7 +158,7 @@ export const WorkflowCanvas = memo(function WorkflowCanvas({
                     }}
                   />
 
-                  {/* Crisp vibrant Sky -> Aqua -> Lime progressive line */}
+                  {/* Crisp vibrant palette progressive line */}
                   <path
                     d={pathD}
                     pathLength={1}
@@ -172,15 +175,15 @@ export const WorkflowCanvas = memo(function WorkflowCanvas({
                     }}
                   />
 
-                  {/* Fast, smooth traveling luminous light orbs (dual-circle glow, zero filter overhead!) */}
+                  {/* Fast, smooth traveling luminous light orbs */}
                   {!reducedMotion && drawProgress > 0.2 && (
                     <>
                       <g>
-                        <circle r="10" fill="#00e6be" opacity="0.28" />
+                        <circle r="10" fill={palette.svg.stop2} opacity="0.28" />
                         <circle
                           r="4.8"
                           fill="#ffffff"
-                          stroke="#00d8ff"
+                          stroke={palette.svg.orbStroke}
                           strokeWidth="2"
                         />
                         <animateMotion
@@ -191,8 +194,8 @@ export const WorkflowCanvas = memo(function WorkflowCanvas({
                       </g>
                       {isConnected && (
                         <g>
-                          <circle r="7" fill="#52e63a" opacity="0.22" />
-                          <circle r="3.2" fill="#d8ffff" />
+                          <circle r="7" fill={palette.svg.stop3} opacity="0.24" />
+                          <circle r="3.2" fill={palette.svg.orb2Tint} />
                           <animateMotion
                             dur={isSimulating ? "1.05s" : "2.1s"}
                             begin="1.05s"
@@ -218,12 +221,16 @@ export const WorkflowCanvas = memo(function WorkflowCanvas({
                         width="72"
                         height="22"
                         rx="11"
-                        className="fill-white/95 stroke-[#00b0ff]/45 dark:fill-[#072036]/95 dark:stroke-[#34e0ff]/55"
+                        style={{
+                          fill: "var(--bg-elevated-strong)",
+                          stroke: "var(--border-glass-strong)",
+                        }}
                       />
                       <text
                         textAnchor="middle"
                         y="3"
-                        className="fill-[#0073cc] font-mono text-[10px] font-semibold dark:fill-[#68f0ff]"
+                        className="font-mono text-[10px] font-semibold"
+                        style={{ fill: "var(--aero-ink)" }}
                       >
                         {edge.label}
                       </text>
@@ -248,45 +255,60 @@ export const WorkflowCanvas = memo(function WorkflowCanvas({
                 style={{
                   left: `${node.x}%`,
                   top: `${node.y}%`,
+                  ...(isActive
+                    ? {
+                        borderColor: "var(--aero-1)",
+                        boxShadow:
+                          "0 14px 30px -8px var(--aero-glow-1), 0 0 0 2px var(--aero-glow-2)",
+                      }
+                    : isDone
+                      ? {
+                          borderColor: "var(--aero-2)",
+                          boxShadow: "0 8px 20px -10px var(--aero-glow-2)",
+                        }
+                      : {}),
                 }}
                 className={cn(
-                  'group absolute w-[186px] -translate-x-1/2 -translate-y-1/2 rounded-2xl border p-4 text-left transition-[transform,border-color,background-color,opacity] duration-180 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)] hover:opacity-100 hover:-translate-y-[calc(50%+4px)] hover:scale-[1.03]',
+                  'group absolute w-46.5 -translate-x-1/2 -translate-y-1/2 rounded-2xl border p-4 text-left transition-[transform,border-color,background-color,opacity] duration-180 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--ring-focus) hover:opacity-100 hover:-translate-y-[calc(50%+4px)] hover:scale-[1.03]',
                   revealed ? 'opacity-100 scale-100' : 'opacity-25 scale-95',
                   isActive
-                    ? 'z-20 border-[#00b4ff] bg-white/95 shadow-[0_14px_30px_-8px_rgba(0,188,255,0.52),0_0_0_2px_rgba(0,230,190,0.42)] dark:border-[#34e0ff] dark:bg-[#0c2742]/96'
+                    ? 'z-20 bg-(--bg-elevated-strong)'
                     : isDone
-                      ? 'z-10 border-[#00e6be]/65 bg-white/90 shadow-[0_8px_20px_-10px_rgba(0,230,190,0.38)] hover:border-[#00b0ff] dark:bg-[#0b2339]/90'
+                      ? 'z-10 bg-(--bg-elevated-strong) hover:border-(--aero-1)'
                       : revealed
-                        ? 'z-10 border-[var(--border-glass-strong)] bg-white/90 shadow-[var(--shadow-glass)] hover:border-[var(--border-hover)] dark:bg-[#0b2339]/90'
-                        : 'z-10 border-dashed border-[var(--border-glass-strong)] bg-white/55 hover:border-solid hover:border-[var(--border-hover)] dark:bg-[#0b2339]/55'
+                        ? 'z-10 border-(--border-glass-strong) bg-(--bg-elevated-strong) shadow-(--shadow-glass) hover:border-(--border-hover)'
+                        : 'z-10 border-dashed border-(--border-glass-strong) bg-(--bg-elevated) hover:border-solid hover:border-(--border-hover)'
                 )}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--border-glass)] bg-[var(--bg-elevated-strong)] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
-                    <TechIcon id={node.icon} className="h-[18px] w-[18px]" />
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-(--border-glass) bg-(--bg-elevated-strong) shadow-[inset_0_1px_0_var(--specular-top)]">
+                    <TechIcon id={node.icon} className="h-4.5 w-4.5" />
                   </span>
                   <div className="flex items-center gap-1.5 font-mono text-[10px]">
                     {isDone ? (
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#30cc38] dark:text-[#7fff5c]" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-(--aero-badge-text)" />
                     ) : isActive ? (
-                      <span className="relative flex h-2 w-2 rounded-full bg-[#00e6be] text-[#00e6be] aero-beacon" />
+                      <span
+                        className="relative flex h-2 w-2 rounded-full aero-beacon"
+                        style={{ backgroundColor: "var(--aero-2)", color: "var(--aero-2)" }}
+                      />
                     ) : null}
-                    <span className="font-semibold text-[var(--text-muted)]">
+                    <span className="font-semibold text-(--text-muted)">
                       {node.step}
                     </span>
                   </div>
                 </div>
 
-                <p className="mt-3 font-display text-[13px] font-semibold leading-tight text-[var(--text-primary)]">
+                <p className="mt-3 font-display text-[13px] font-semibold leading-tight text-(--text-primary)">
                   {node.title}
                 </p>
-                <p className="mt-1 truncate text-[11px] text-[var(--text-secondary)]">
+                <p className="mt-1 truncate text-[11px] text-(--text-secondary)">
                   {node.subtitle}
                 </p>
 
-                <div className="mt-3 flex items-center justify-between border-t border-[var(--hairline)] pt-2 font-mono text-[10px] text-[var(--text-muted)]">
-                  <span className="max-w-[100px] truncate">{node.tool}</span>
-                  <span className="inline-flex items-center gap-0.5 text-[#0080eb] dark:text-[#42e4ff]">
+                <div className="mt-3 flex items-center justify-between border-t border-(--hairline) pt-2 font-mono text-[10px] text-(--text-muted)">
+                  <span className="max-w-25 truncate">{node.tool}</span>
+                  <span className="inline-flex items-center gap-0.5 text-(--aero-ink)">
                     <Clock className="h-2.5 w-2.5" />
                     {node.latencyMs}ms
                   </span>
@@ -298,7 +320,7 @@ export const WorkflowCanvas = memo(function WorkflowCanvas({
       </div>
 
       {/* Mobile Clean Vertical Flowchart */}
-      <div className="flex flex-col divide-y divide-[var(--hairline)] rounded-2xl border border-[var(--hairline)] bg-[var(--bg-elevated)]/65 md:hidden">
+      <div className="flex flex-col divide-y divide-(--hairline) rounded-2xl border border-(--hairline) bg-(--bg-elevated)/65 md:hidden">
         {workflow.nodes.map((node, index) => {
           const isActive = index === activeStepIndex;
           const isDone = index < activeStepIndex;
@@ -310,23 +332,23 @@ export const WorkflowCanvas = memo(function WorkflowCanvas({
               data-active={isActive}
               className="aero-row-highlight flex items-center gap-3.5 px-4 py-4 text-left cursor-pointer"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border-glass-strong)] bg-[var(--bg-elevated-strong)]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-(--border-glass-strong) bg-(--bg-elevated-strong)">
                 <TechIcon id={node.icon} className="h-5 w-5" />
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between font-mono text-[10px]">
-                  <span className="font-semibold text-[#0080eb] dark:text-[#42e4ff]">
+                  <span className="font-semibold text-(--aero-ink)">
                     {node.step} · {node.tool}
                   </span>
-                  <span className="text-[var(--text-muted)]">
+                  <span className="text-(--text-muted)">
                     {isDone ? "✓ " : ""}
                     {node.latencyMs}ms
                   </span>
                 </div>
-                <p className="mt-0.5 font-display text-sm font-semibold text-[var(--text-primary)]">
+                <p className="mt-0.5 font-display text-sm font-semibold text-(--text-primary)">
                   {node.title}
                 </p>
-                <p className="text-xs text-[var(--text-secondary)]">
+                <p className="text-xs text-(--text-secondary)">
                   {node.subtitle}
                 </p>
               </div>

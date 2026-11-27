@@ -11,7 +11,7 @@ const badgeVariants = cva(
         aqua: 'border-[#00dfb8]/35 bg-[#00dfb8]/12 text-[#007d68] dark:border-[#26f5c8]/35 dark:bg-[#26f5c8]/12 dark:text-[#5ffad8]',
         lime: 'border-[#44d936]/35 bg-[#44d936]/12 text-[#1f7d18] dark:border-[#7cff59]/35 dark:bg-[#7cff59]/12 dark:text-[#98ff7d]',
         glass:
-          'border-[var(--border-glass)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] backdrop-blur-md',
+          'border-(--border-glass) bg-(--bg-elevated) text-(--text-secondary) backdrop-blur-md',
       },
     },
     defaultVariants: {

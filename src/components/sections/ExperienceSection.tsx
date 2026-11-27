@@ -48,19 +48,19 @@ export function ExperienceSection({ reducedMotion }: { reducedMotion: boolean })
     <section
       id="experience"
       ref={sectionRef}
-      className="relative z-10 border-t border-[var(--hairline)] py-20 sm:py-28"
+      className="relative z-10 border-t border-(--hairline) py-20 sm:py-28"
     >
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12">
         {/* Left: Crisp Human Bio (No generic KPI boxes!) */}
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#0088ff] dark:text-[#42e4ff]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-(--aero-ink)">
               Background
             </span>
-            <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
+            <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-(--text-primary)">
               College student, real shipping habits.
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-4 text-sm leading-relaxed text-(--text-secondary)">
               {PROFILE.aboutShort}
             </p>
           </div>
@@ -70,28 +70,28 @@ export function ExperienceSection({ reducedMotion }: { reducedMotion: boolean })
         <div className="ledger-list lg:col-span-8">
           {EXPERIENCE.map((item) => (
             <div key={item.id} className="relative">
-              <div className="ledger-line h-[1px] w-full bg-gradient-to-r from-[#00b0ff]/45 via-[#00e6be]/30 to-transparent" />
+              <div className="ledger-line aero-ledger-line h-px w-full" />
               <div className="ledger-row aero-row-highlight grid grid-cols-1 gap-3 px-4 py-6 sm:grid-cols-12 sm:px-5">
                 <div className="sm:col-span-4">
-                  <p className="font-mono text-xs font-semibold text-[#0080eb] dark:text-[#42e4ff]">
+                  <p className="font-mono text-xs font-semibold text-(--aero-ink)">
                     {item.period}
                   </p>
-                  <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                  <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-(--text-muted)">
                     {item.type}
                   </p>
                 </div>
 
                 <div className="sm:col-span-8">
-                  <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
+                  <h3 className="font-display text-lg font-semibold text-(--text-primary)">
                     {item.role}
                   </h3>
-                  <p className="text-sm font-medium text-[var(--text-secondary)]">
+                  <p className="text-sm font-medium text-(--text-secondary)">
                     {item.org}
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  <p className="mt-2 text-sm leading-relaxed text-(--text-secondary)">
                     {item.summary}
                   </p>
-                  <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-[#007a65] dark:text-[#5ffad8]">
+                  <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-(--aero-ink-2)">
                     {item.highlights.map((h) => (
                       <span key={h}>↗ {h}</span>
                     ))}
@@ -100,7 +100,7 @@ export function ExperienceSection({ reducedMotion }: { reducedMotion: boolean })
               </div>
             </div>
           ))}
-          <div className="ledger-line h-[1px] w-full bg-gradient-to-r from-[#00b0ff]/45 via-[#00e6be]/30 to-transparent" />
+          <div className="ledger-line aero-ledger-line h-px w-full" />
         </div>
       </div>
     </section>

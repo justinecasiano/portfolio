@@ -41,15 +41,15 @@ export function StackMarquee({ reducedMotion }: { reducedMotion: boolean }) {
       id="stack"
       ref={sectionRef}
       data-marquee-paused={!inView ? 'true' : 'false'}
-      className="relative z-10 border-t border-[var(--hairline)] py-16 sm:py-24"
+      className="relative z-10 border-t border-(--hairline) py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#0088ff] dark:text-[#42e4ff]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-(--aero-ink)">
               Stack &amp; Tooling
             </span>
-            <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+            <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-(--text-primary) sm:text-3xl">
               Tools I build and automate with.
             </h2>
           </div>
@@ -57,7 +57,7 @@ export function StackMarquee({ reducedMotion }: { reducedMotion: boolean }) {
           <div
             role="tablist"
             aria-label="Filter stack by role"
-            className="inline-flex flex-wrap items-center gap-1 border-b border-[var(--hairline)] pb-1"
+            className="inline-flex flex-wrap items-center gap-1 border-b border-(--hairline) pb-1"
           >
             {STACK_FILTERS.map((tab) => {
               const active = filter === tab.id;
@@ -71,15 +71,15 @@ export function StackMarquee({ reducedMotion }: { reducedMotion: boolean }) {
                   className={cn(
                     "relative rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
                     active
-                      ? "text-[#021e2e]"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
+                      ? "text-(--aero-btn-text)"
+                      : "text-(--text-secondary) hover:text-(--text-primary)",
                   )}
                 >
                   {active && (
                     <motion.span
                       layoutId="stack-filter-pill"
                       transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#00b0ff] via-[#00e6be] to-[#52e63a] shadow-[0_6px_16px_-4px_rgba(0,180,255,0.55),inset_0_1px_0_rgba(255,255,255,0.85)]"
+                      className="aero-pill-active absolute inset-0 rounded-full"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
@@ -164,7 +164,7 @@ export function StackMarquee({ reducedMotion }: { reducedMotion: boolean }) {
       {/* Isolated readout bar so hovering pills causes ZERO marquee re-renders! */}
       <div className="mx-auto mt-3 flex max-w-6xl items-center justify-between px-5 sm:px-8">
         <StackReadout registerSetter={(fn) => (readoutRef.current = fn)} />
-        <span className="hidden font-mono text-[11px] text-[var(--text-muted)] sm:inline">
+        <span className="hidden font-mono text-[11px] text-(--text-muted) sm:inline">
           {filter === "all"
             ? `${STACK_ITEMS.length} technologies`
             : `${STACK_ITEMS.filter((s) => s.category === filter).length} selected`}
@@ -186,13 +186,13 @@ function StackReadout({
   }, [registerSetter]);
 
   return (
-    <div className="inline-flex min-h-[26px] items-center gap-2.5 font-mono text-xs text-[var(--text-muted)]">
+    <div className="inline-flex min-h-6.5 items-center gap-2.5 font-mono text-xs text-(--text-muted)">
       {hoveredItem ? (
         <>
-          <TechIcon id={hoveredItem.icon} className="h-[16px] w-[16px]" />
-          <span className="font-semibold text-[var(--text-primary)]">{hoveredItem.name}</span>
+          <TechIcon id={hoveredItem.icon} className="h-4 w-4" />
+          <span className="font-semibold text-(--text-primary)">{hoveredItem.name}</span>
           <span>—</span>
-          <span className="text-[var(--text-secondary)]">{hoveredItem.note}</span>
+          <span className="text-(--text-secondary)">{hoveredItem.note}</span>
         </>
       ) : (
         <span>Hover any icon to inspect · Marquee pauses on hover</span>
@@ -220,16 +220,14 @@ const StackBadge = memo(function StackBadge({
       className={cn(
         'group flex items-center gap-2.5 rounded-full border px-4 py-2.5 text-sm font-medium select-none cursor-default transition-[transform,border-color,background-color,color,opacity] duration-150 ease-out',
         highlighted
-          ? 'border-[var(--border-glass-strong)] bg-white/88 text-[var(--text-primary)] shadow-[0_4px_14px_-8px_rgba(0,176,255,0.22),inset_0_1px_0_rgba(255,255,255,0.96)] opacity-100 dark:bg-[#0b233a]/90 dark:shadow-[0_4px_16px_-8px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(150,238,255,0.2)]'
-          : 'border-[var(--border-glass)] bg-white/45 text-[var(--text-muted)] opacity-30 scale-[0.97] dark:bg-[#0a1e32]/45',
-        filteredActive &&
-          'border-[#00c4ff] bg-white text-[var(--text-primary)] dark:bg-[#0e304d]',
-        'hover:scale-[1.05] hover:opacity-100 hover:border-[#00b0ff] hover:bg-[#e8f8ff] hover:text-[#0066c4] dark:hover:border-[#38e4ff] dark:hover:bg-[#113959] dark:hover:text-[#7df2ff]'
+          ? 'aero-stack-pill opacity-100'
+          : 'aero-stack-pill-dim opacity-30 scale-[0.97]',
+        filteredActive && 'border-(--aero-1)!'
       )}
     >
       <TechIcon
         id={item.icon}
-        className="h-[18px] w-[18px] transition-transform duration-150 group-hover:scale-110"
+        className="h-4.5 w-4.5 transition-transform duration-150 group-hover:scale-110"
       />
       <span className="whitespace-nowrap font-medium">{item.name}</span>
     </div>
