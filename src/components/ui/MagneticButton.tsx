@@ -17,6 +17,7 @@ export function MagneticButton({
   strength = 0.26,
   cursorLabel,
   reducedMotion = false,
+  type = 'button',
   ...props
 }: MagneticButtonProps) {
   const ref = useRef<HTMLButtonElement>(null);
@@ -50,6 +51,7 @@ export function MagneticButton({
   return (
     <button
       ref={ref}
+      type={type}
       data-cursor={cursorLabel}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}

@@ -4,18 +4,18 @@ export type ProjectCategory = 'all' | 'fullstack' | 'ai' | 'automation';
 
 export interface ProjectItem {
   id: string;
-  index: string;
   title: string;
+  kind: 'Case Study' | 'Architecture Sample';
   tagline: string;
   categories: Exclude<ProjectCategory, 'all'>[];
   year: string;
-  metric: string;
+  focusLabel: string;
   stack: { name: string; icon: TechIconId }[];
   accent: 'sky' | 'aqua' | 'lime';
   problem: string;
   architecture: string;
   outcome: string;
-  liveUrl: string;
+  liveUrl?: string;
   repoUrl: string;
   previewNodes: string[];
 }
@@ -30,12 +30,12 @@ export const PROJECT_FILTERS: { id: ProjectCategory; label: string }[] = [
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'flowpulse',
-    index: '01',
     title: 'FlowPulse',
-    tagline: 'Real-time webhook observability, dead-letter replay, and latency tracing for multi-step AI pipelines.',
+    kind: 'Architecture Sample',
+    tagline: 'Webhook observability, dead-letter replay, and latency tracing for multi-step AI pipelines.',
     categories: ['fullstack', 'automation'],
     year: '2026',
-    metric: '99.4% retry recovery',
+    focusLabel: 'Webhook Replay',
     stack: [
       { name: 'Next.js', icon: 'nextjs' },
       { name: 'TypeScript', icon: 'ts' },
@@ -45,23 +45,22 @@ export const PROJECTS: ProjectItem[] = [
     ],
     accent: 'sky',
     problem:
-      'Teams chaining n8n and custom LLM webhooks had zero visibility when third-party APIs rate-limited silently mid-run.',
+      'Teams chaining n8n and custom LLM webhooks had little visibility when upstream APIs rate-limited silently mid-run.',
     architecture:
-      'Event proxy on FastAPI + Redis Streams feeding a Next.js live diff inspector with idempotent 1-click replay and Slack alerts.',
+      'FastAPI event proxy backed by Redis Streams feeding a Next.js payload diff inspector with idempotent replay and Slack alerts.',
     outcome:
-      'Cut broken-pipeline debugging from 45 minutes to under 2 minutes and auto-recovered 99.4% of transient failures.',
-    liveUrl: 'https://example.com/flowpulse',
+      'Isolates failed webhook runs in one queue view so operators can inspect payloads and replay events safely without duplicating writes.',
     repoUrl: 'https://github.com/justinecasiano/flowpulse',
-    previewNodes: ['Webhook Proxy', 'Redis Queue', 'Diff View', '1-Click Replay'],
+    previewNodes: ['Webhook Proxy', 'Redis Queue', 'Diff View', 'Replay'],
   },
   {
     id: 'aerodocs-ai',
-    index: '02',
     title: 'AeroDocs AI',
-    tagline: 'Citation-grounded RAG knowledge assistant with chunk confidence and hallucination guardrails.',
+    kind: 'Architecture Sample',
+    tagline: 'Citation-grounded RAG knowledge assistant with chunk confidence and source verification.',
     categories: ['ai', 'fullstack'],
     year: '2026',
-    metric: '1.3s median answer',
+    focusLabel: 'Grounded RAG',
     stack: [
       { name: 'React', icon: 'react' },
       { name: 'FastAPI', icon: 'fastapi' },
@@ -71,23 +70,22 @@ export const PROJECTS: ProjectItem[] = [
     ],
     accent: 'aqua',
     problem:
-      'Internal engineering wikis were scattered across PDFs and Markdown repos, slowing down onboarding with repeat questions.',
+      'Engineering docs scattered across PDFs and Markdown repositories made onboarding slow and led to repeated support questions.',
     architecture:
-      'Hybrid BM25 + pgvector semantic retrieval wrapped in a LangGraph citation verifier, streamed cleanly to a React frontend.',
+      'Hybrid BM25 and pgvector semantic retrieval wrapped in a LangGraph citation verifier, streamed cleanly to a React reader.',
     outcome:
-      'Returned verifiable inline citations in 1.3s median latency and cut repeat onboarding support pings by 61%.',
-    liveUrl: 'https://example.com/aerodocs',
+      'Pairs every generated answer with verifiable source chunks and confidence indicators before displaying the reply.',
     repoUrl: 'https://github.com/justinecasiano/aerodocs-ai',
     previewNodes: ['Doc Ingest', 'pgvector', 'Guardrail', 'Cited Stream'],
   },
   {
     id: 'opspilot',
-    index: '03',
     title: 'OpsPilot Agent',
-    tagline: 'Autonomous invoice extraction, PO validation, and Slack human-in-the-loop approval bot.',
+    kind: 'Architecture Sample',
+    tagline: 'Invoice extraction, purchase-order validation, and Slack human-in-the-loop approvals.',
     categories: ['automation', 'ai'],
     year: '2025',
-    metric: '−80% manual entry',
+    focusLabel: 'Ops Approval Bot',
     stack: [
       { name: 'n8n', icon: 'n8n' },
       { name: 'OpenAI API', icon: 'openai' },
@@ -97,23 +95,22 @@ export const PROJECTS: ProjectItem[] = [
     ],
     accent: 'lime',
     problem:
-      'Operations staff manually transcribed dozens of vendor PDF invoices into tracking sheets every single week.',
+      'Operations teams manually transcribed vendor PDF invoices into tracking sheets each week, inviting entry mismatches.',
     architecture:
-      'Inbox trigger → structured vision extraction → PO tolerance validator → interactive Slack Approve/Reject actions.',
+      'Inbox webhook trigger feeds structured document extraction, purchase-order tolerance checks, and interactive Slack approval cards.',
     outcome:
-      'Eliminated 80% of manual ledger entry and dropped monthly reconciliation discrepancies to near zero.',
-    liveUrl: 'https://example.com/opspilot',
+      'Keeps a human reviewer in control of edge cases while turning routine invoice verification into a single-click Slack decision.',
     repoUrl: 'https://github.com/justinecasiano/opspilot-agent',
     previewNodes: ['Inbox Hook', 'Vision Parse', 'PO Check', 'Slack Action'],
   },
   {
     id: 'syncdesk',
-    index: '04',
     title: 'SyncDesk Portal',
-    tagline: 'Minimalist student & client project workspace with realtime milestones and automated digests.',
+    kind: 'Architecture Sample',
+    tagline: 'Student and client project workspace with realtime milestones and scheduled digests.',
     categories: ['fullstack'],
     year: '2025',
-    metric: '320+ active users',
+    focusLabel: 'Realtime Workspace',
     stack: [
       { name: 'React', icon: 'react' },
       { name: 'TypeScript', icon: 'ts' },
@@ -123,12 +120,11 @@ export const PROJECTS: ProjectItem[] = [
     ],
     accent: 'sky',
     problem:
-      'Freelance collaborators and student teams juggled messy chat threads and stale docs just to track weekly milestones.',
+      'Freelance collaborators and student project groups juggled scattered chat threads and outdated docs to track milestones.',
     architecture:
-      'Role-scoped Supabase Realtime workspace with optimistic UI updates, row-level security, and automated status webhooks.',
+      'Role-scoped Supabase Realtime workspace with optimistic UI state, row-level security policies, and automated status digests.',
     outcome:
-      'Used by 320+ campus developers and client collaborators with 99.9% uptime and sub-100ms route transitions.',
-    liveUrl: 'https://example.com/syncdesk',
+      'Gives small teams one shared board for deliverables, status updates, and client handoffs without extra project-management overhead.',
     repoUrl: 'https://github.com/justinecasiano/syncdesk',
     previewNodes: ['Realtime DB', 'RLS Auth', 'Webhooks', 'Weekly Digest'],
   },

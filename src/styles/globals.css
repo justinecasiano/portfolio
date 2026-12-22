@@ -144,6 +144,23 @@ html {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--aero-1);
+  outline-offset: 3px;
+}
+
+button,
+a,
+[role="tab"],
+[role="button"] {
+  touch-action: manipulation;
 }
 
 body {
@@ -161,6 +178,11 @@ h4,
 .font-display {
   font-family: var(--font-display);
   letter-spacing: -0.03em;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
 }
 
 code,

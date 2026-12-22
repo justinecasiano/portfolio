@@ -234,6 +234,7 @@ export function App() {
   }, [toggleReducedMotion]);
 
   const handleCopyEmail = useCallback(() => {
+    if (!PROFILE.email) return;
     navigator.clipboard?.writeText(PROFILE.email).catch(() => {});
     setCopied(true);
     toast.success(`Copied ${PROFILE.email} to clipboard`);
@@ -252,6 +253,13 @@ export function App() {
   return (
     <MotionConfig reducedMotion={reducedMotion || isResizing ? "always" : "user"}>
       <div className="relative min-h-screen overflow-x-clip">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-(--bg-elevated-strong) focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-(--text-primary)"
+        >
+          Skip to content
+        </a>
+
         <AmbientAeroMesh reducedMotion={reducedMotion} />
 
         {/* Locked-in Shard Mode 3D Aurora Prism Code Tile */}
@@ -269,7 +277,7 @@ export function App() {
 
         <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
-        <main className="relative z-10">
+        <main id="main" className="relative z-10">
           <Hero
             show3D={show3D}
             reducedMotion={reducedMotion}

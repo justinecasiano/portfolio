@@ -11,38 +11,41 @@ export interface ExperienceEntry {
 export const EXPERIENCE: ExperienceEntry[] = [
   {
     id: 'exp-1',
-    period: '2026 — Present',
-    role: 'AI Automation & Full-Stack Developer',
-    org: 'Independent / Freelance Clients',
-    type: 'Contract',
-    summary: 'Designing production n8n/Make workflows, FastAPI webhook backends, and React dashboards for small SaaS & agency teams.',
-    highlights: ['Built 12+ automated lead & ops pipelines', 'Reduced manual reporting by 10+ hrs/week'],
+    period: '2025 — Present',
+    role: 'Freelance Full-Stack & AI Automation Developer',
+    org: 'Independent Client Work',
+    type: 'Freelance',
+    summary:
+      'Building custom web applications, mobile interfaces, FastAPI webhook backends, and n8n/Make automation workflows for small teams.',
+    highlights: [
+      'End-to-end websites, web apps, and mobile clients',
+      'Event-driven AI triage and ops automation pipelines',
+    ],
   },
   {
     id: 'exp-2',
-    period: '2025 — 2026',
-    role: 'Software Engineering Intern (Placeholder)',
-    org: 'CloudScale Digital Studio',
-    type: 'Internship',
-    summary: 'Shipped TypeScript frontend modules, integrated LLM-powered document search, and automated QA smoke tests.',
-    highlights: ['Cut page LCP by 38% via code splitting', 'Deployed Playwright + CI regression suite'],
+    period: '2024 — Present',
+    role: 'Undergraduate Thesis & Academic Systems',
+    org: 'Computer Science / IT Program',
+    type: 'Thesis & School',
+    summary:
+      'Developing an undergraduate capstone focused on applied AI systems alongside full-stack course projects and architecture labs.',
+    highlights: [
+      'Applied AI undergraduate thesis track',
+      'Full-stack React, TypeScript, and Python systems',
+    ],
   },
   {
     id: 'exp-3',
     period: '2024 — Present',
-    role: 'Technical Lead — Web & AI Systems',
-    org: 'University Developer Society',
-    type: 'Leadership',
-    summary: 'Leading campus hackathons, mentoring junior developers on full-stack React/Node patterns, and shipping student portals.',
-    highlights: ['Led 14-student dev team across 3 launches', 'Hosted workshops on AI workflows & APIs'],
-  },
-  {
-    id: 'exp-4',
-    period: '2023 — 2027 (Expected)',
-    role: 'BS Computer Science / Information Technology',
-    org: 'University (Placeholder)',
-    type: 'Education',
-    summary: 'Focusing on software architecture, distributed web systems, machine learning foundations, and applied automation.',
-    highlights: ['Dean’s Lister · Applied AI Capstone Track'],
+    role: 'Competition & Hackathon Builds',
+    org: 'Student Tech Competitions',
+    type: 'Recognition',
+    summary:
+      'Collaborating under tight competition timelines to design, pitch, and ship working software prototypes recognized by judges.',
+    highlights: [
+      'Award-winning student software competition entries',
+      'Rapid prototyping across web, mobile, and AI tooling',
+    ],
   },
 ];

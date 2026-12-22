@@ -52,19 +52,25 @@
     color 0.15s ease-out;
 }
 
-.aero-interactive:hover {
-  background: linear-gradient(
-    180deg,
-    var(--aero-hover-bg-1) 0%,
-    var(--aero-hover-bg-2) 55%,
-    var(--aero-hover-bg-3) 100%
-  );
-  border-color: var(--aero-1);
-  color: var(--aero-hover-text);
-  box-shadow:
-    0 10px 22px -8px var(--aero-glow-1),
-    inset 0 1.5px 0 var(--specular-top);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .aero-interactive:hover {
+    background: linear-gradient(
+      180deg,
+      var(--aero-hover-bg-1) 0%,
+      var(--aero-hover-bg-2) 55%,
+      var(--aero-hover-bg-3) 100%
+    );
+    border-color: var(--aero-1);
+    color: var(--aero-hover-text);
+    box-shadow:
+      0 10px 22px -8px var(--aero-glow-1),
+      inset 0 1.5px 0 var(--specular-top);
+    transform: translateY(-2px);
+  }
+}
+
+.aero-interactive:active {
+  transform: scale(0.98);
 }
 
 /* Editorial hairline row with zero-reflow luminous Aero sweep */
@@ -86,15 +92,24 @@
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.aero-row-highlight:hover,
 .aero-row-highlight[data-active="true"] {
   background: var(--hover-wash);
   border-color: var(--border-hover);
 }
 
-.aero-row-highlight:hover::before,
 .aero-row-highlight[data-active="true"]::before {
   transform: scaleY(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .aero-row-highlight:hover {
+    background: var(--hover-wash);
+    border-color: var(--border-hover);
+  }
+
+  .aero-row-highlight:hover::before {
+    transform: scaleY(1);
+  }
 }
 
 /* Authentic Frutiger Aero Glossy Gel Button */
@@ -146,17 +161,23 @@
   pointer-events: none;
 }
 
-.aero-btn-primary:hover {
-  transform: translateY(-2px) scale(1.02);
-  filter: brightness(1.06) saturate(1.08);
-  box-shadow:
-    0 18px 40px -6px var(--aero-glow-1),
-    0 8px 22px -4px var(--aero-glow-2),
-    inset 0 2px 0 rgba(255, 255, 255, 0.94);
+@media (hover: hover) and (pointer: fine) {
+  .aero-btn-primary:hover {
+    transform: translateY(-2px) scale(1.02);
+    filter: brightness(1.06) saturate(1.08);
+    box-shadow:
+      0 18px 40px -6px var(--aero-glow-1),
+      0 8px 22px -4px var(--aero-glow-2),
+      inset 0 2px 0 rgba(255, 255, 255, 0.94);
+  }
+
+  .aero-btn-primary:hover::after {
+    transform: rotate(24deg) translateX(350%);
+  }
 }
 
-.aero-btn-primary:hover::after {
-  transform: rotate(24deg) translateX(350%);
+.aero-btn-primary:active {
+  transform: scale(0.97);
 }
 
 /* Active Gel Pill Background (Tabs & Filters) */
@@ -244,13 +265,23 @@
   color: var(--text-muted);
 }
 
-.aero-stack-pill:hover,
-.aero-stack-pill-dim:hover {
+@media (hover: hover) and (pointer: fine) {
+  .aero-stack-pill:hover,
+  .aero-stack-pill-dim:hover {
+    opacity: 1;
+    border-color: var(--aero-1);
+    background: var(--aero-pill-hover-bg);
+    color: var(--aero-hover-text);
+    transform: scale(1.05);
+  }
+}
+
+.aero-stack-pill:focus-visible,
+.aero-stack-pill-dim:focus-visible {
   opacity: 1;
   border-color: var(--aero-1);
   background: var(--aero-pill-hover-bg);
   color: var(--aero-hover-text);
-  transform: scale(1.05);
 }
 
 /* Palette-aware Impact / Status Badge */
@@ -289,11 +320,28 @@
   will-change: transform;
 }
 
-.marquee-row:hover .marquee-segment-left,
-.marquee-row:hover .marquee-segment-right,
+@media (hover: hover) and (pointer: fine) {
+  .marquee-row:hover .marquee-segment-left,
+  .marquee-row:hover .marquee-segment-right {
+    animation-play-state: paused;
+  }
+}
+
+.marquee-row:focus-within .marquee-segment-left,
+.marquee-row:focus-within .marquee-segment-right,
 [data-marquee-paused="true"] .marquee-segment-left,
 [data-marquee-paused="true"] .marquee-segment-right {
   animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-segment-left,
+  .marquee-segment-right,
+  .aero-beacon::after,
+  .aero-mesh-float,
+  .aero-caret-blink {
+    animation: none !important;
+  }
 }
 
 @keyframes aero-pulse-ring {

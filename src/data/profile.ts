@@ -6,7 +6,7 @@ export interface ProfileData {
   headline: string;
   subline: string;
   aboutShort: string;
-  email: string;
+  email: string | null;
   resumeUrl: string;
   socials: {
     id: 'github' | 'linkedin' | 'x';
@@ -26,12 +26,12 @@ export const PROFILE: ProfileData = {
     'AI Automation Specialist',
     'Web Developer',
   ],
-  headline: 'I build web software and AI systems that run on their own.',
+  headline: 'Full-stack web software and AI automation.',
   subline:
-    'College developer shipping clean full-stack interfaces, applied LLM tools, and resilient automation pipelines.',
+    'Computer science student in Manila building full-stack interfaces, LLM retrieval tools, and event-driven automation workflows.',
   aboutShort:
-    'Currently studying CS/IT while shipping real full-stack applications and AI automation workflows. I care about interfaces that feel crisp and effortless—backed by event-driven systems that eliminate repetitive work.',
-  email: 'justine.casiano@example.com',
+    'Studying computer science while building full-stack web apps, mobile projects, and AI automation pipelines for freelance clients, student teams, and my undergraduate thesis.',
+  email: null,
   resumeUrl: '#contact',
   socials: [
     { id: 'github', label: 'GitHub', href: 'https://github.com/justinecasiano', handle: '@justinecasiano' },

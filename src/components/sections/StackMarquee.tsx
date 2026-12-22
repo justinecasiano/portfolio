@@ -46,11 +46,8 @@ export function StackMarquee({ reducedMotion }: { reducedMotion: boolean }) {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-(--aero-ink)">
-              Stack &amp; Tooling
-            </span>
-            <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-(--text-primary) sm:text-3xl">
-              Tools I build and automate with.
+            <h2 className="font-display text-2xl font-semibold tracking-tight text-(--text-primary) sm:text-3xl">
+              Tools I build and automate with
             </h2>
           </div>
 
@@ -69,7 +66,7 @@ export function StackMarquee({ reducedMotion }: { reducedMotion: boolean }) {
                   aria-selected={active}
                   onClick={() => setFilter(tab.id)}
                   className={cn(
-                    "relative rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
+                    "relative min-h-10 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer",
                     active
                       ? "text-(--aero-btn-text)"
                       : "text-(--text-secondary) hover:text-(--text-primary)",
@@ -214,11 +211,14 @@ const StackBadge = memo(function StackBadge({
   onHover: (item: StackItem | null) => void;
 }) {
   return (
-    <div
+    <button
+      type="button"
       onMouseEnter={() => onHover(item)}
       onMouseLeave={() => onHover(null)}
+      onFocus={() => onHover(item)}
+      onBlur={() => onHover(null)}
       className={cn(
-        'group flex items-center gap-2.5 rounded-full border px-4 py-2.5 text-sm font-medium select-none cursor-default transition-[transform,border-color,background-color,color,opacity] duration-150 ease-out',
+        'group flex items-center gap-2.5 rounded-full border px-4 py-2.5 text-sm font-medium select-none cursor-pointer transition-[transform,border-color,background-color,color,opacity] duration-150 ease-out',
         highlighted
           ? 'aero-stack-pill opacity-100'
           : 'aero-stack-pill-dim opacity-30 scale-[0.97]',
@@ -230,6 +230,6 @@ const StackBadge = memo(function StackBadge({
         className="h-4.5 w-4.5 transition-transform duration-150 group-hover:scale-110"
       />
       <span className="whitespace-nowrap font-medium">{item.name}</span>
-    </div>
+    </button>
   );
 });
