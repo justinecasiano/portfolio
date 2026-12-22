@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ChevronLeft,
   ChevronRight,
@@ -11,6 +13,8 @@ import { WORKFLOWS } from "@/data/workflows";
 import { WorkflowCanvas } from "@/components/workflow/WorkflowCanvas";
 import { TechIcon } from "@/components/icons/TechIcon";
 import { cn } from "@/lib/utils";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface WorkflowStudioProps {
   activeWorkflowIdx: number;
@@ -38,14 +42,47 @@ export function WorkflowStudio({
   const sectionRef = useRef<HTMLElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
 
-  // Reveal full diagram naturally when scrolling into view (keeps native scroll rhythm — no scroll-jacking pin)
-  const [revealStage, setRevealStage] = useState(8);
+  const safeIdx = Math.min(activeWorkflowIdx, WORKFLOWS.length - 1);
+  const workflow = WORKFLOWS[safeIdx] ?? WORKFLOWS[0];
+  const maxStage = workflow.nodes.length * 2;
 
+  const [revealStage, setRevealStage] = useState(() =>
+    reducedMotion ? maxStage : 0,
+  );
   const timerRef = useRef<number | null>(null);
+  const userInteractedRef = useRef(false);
 
-  const workflow = WORKFLOWS[activeWorkflowIdx] ?? WORKFLOWS[0];
   const activeNode =
     workflow.nodes[Math.min(activeStepIndex, workflow.nodes.length - 1)];
+
+  // Smooth progressive scroll-triggered reveal as the user scrolls into the workflow canvas
+  useEffect(() => {
+    if (reducedMotion) {
+      setRevealStage(maxStage);
+      return;
+    }
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const trigger = ScrollTrigger.create({
+      trigger: el,
+      start: "top 75%",
+      end: "center 42%",
+      scrub: 0.25,
+      onUpdate: (self) => {
+        if (userInteractedRef.current) return;
+        const stage = Math.round(self.progress * maxStage);
+        setRevealStage((prev) => Math.max(prev, stage));
+        const nextIdx = Math.min(
+          workflow.nodes.length - 1,
+          Math.floor(self.progress * workflow.nodes.length),
+        );
+        setActiveStepIndex(nextIdx);
+      },
+    });
+
+    return () => trigger.kill();
+  }, [reducedMotion, maxStage, workflow.nodes.length, setActiveStepIndex]);
 
   const stopSimulation = useCallback(() => {
     if (timerRef.current !== null) {
@@ -56,22 +93,25 @@ export function WorkflowStudio({
   }, [setIsSimulating]);
 
   const runSimulation = useCallback(() => {
+    userInteractedRef.current = true;
     stopSimulation();
     setIsSimulating(true);
     setActiveStepIndex(0);
     setRevealStage(1);
 
     let step = 0;
+    const totalNodes = (WORKFLOWS[safeIdx] ?? WORKFLOWS[0]).nodes.length;
+    const stageCap = totalNodes * 2;
     timerRef.current = window.setInterval(() => {
       step += 1;
-      if (step >= WORKFLOWS[activeWorkflowIdx].nodes.length) {
+      if (step >= totalNodes) {
         stopSimulation();
         return;
       }
       setActiveStepIndex(step);
-      setRevealStage(Math.min(8, step * 2 + 1));
+      setRevealStage(Math.min(stageCap, step * 2 + 1));
     }, 850);
-  }, [stopSimulation, setIsSimulating, setActiveStepIndex, activeWorkflowIdx]);
+  }, [stopSimulation, setIsSimulating, setActiveStepIndex, safeIdx]);
 
   useEffect(() => {
     if (externalRunSignal > 0) runSimulation();
@@ -83,37 +123,32 @@ export function WorkflowStudio({
     };
   }, []);
 
-  // Sync progress indicator cleanly using GPU-composited scaleX (zero scroll-jacking pin!)
   useEffect(() => {
     if (progressBarRef.current) {
-      const ratio = (activeWorkflowIdx + 1) / WORKFLOWS.length;
+      const ratio = (activeStepIndex + 1) / workflow.nodes.length;
       progressBarRef.current.style.transform = `scaleX(${ratio})`;
     }
-  }, [activeWorkflowIdx]);
+  }, [activeStepIndex, workflow.nodes.length]);
 
-  // Instant, zero-lag tab switch
   const handleSelectWorkflow = useCallback(
     (idx: number) => {
       stopSimulation();
       setActiveWorkflowIdx(idx);
       setActiveStepIndex(0);
-      setRevealStage(8);
+      setRevealStage((WORKFLOWS[idx] ?? WORKFLOWS[0]).nodes.length * 2);
     },
     [stopSimulation, setActiveWorkflowIdx, setActiveStepIndex],
   );
 
   const handleSelectNode = useCallback(
     (idx: number) => {
+      userInteractedRef.current = true;
       stopSimulation();
       setActiveStepIndex(idx);
-      setRevealStage((prev) => Math.max(prev, Math.min(8, idx * 2 + 1)));
+      setRevealStage((prev) => Math.max(prev, Math.min(maxStage, idx * 2 + 1)));
     },
-    [stopSimulation, setActiveStepIndex],
+    [stopSimulation, setActiveStepIndex, maxStage],
   );
-
-  const cumulativeMs = workflow.nodes
-    .slice(0, activeStepIndex + 1)
-    .reduce((sum, n) => sum + n.latencyMs, 0);
 
   return (
     <section
@@ -123,12 +158,12 @@ export function WorkflowStudio({
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
+          <div className="max-w-xl">
             <h2 className="font-display text-2xl font-semibold tracking-tight text-(--text-primary) sm:text-3xl">
-              How my AI workflows run
+              How my AI automation runs
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-(--text-secondary)">
-              Interactive architecture walkthroughs across {WORKFLOWS.length} automation blueprints. Click any step to inspect its role or run a scripted sample trace.
+              {workflow.summary} Click any step to inspect.
             </p>
           </div>
 
@@ -141,15 +176,27 @@ export function WorkflowStudio({
               {isSimulating ? (
                 <>
                   <RotateCcw className="h-3.5 w-3.5 animate-spin" />
-                  <span>Running sample trace…</span>
+                  <span>Stepping through flow…</span>
                 </>
               ) : (
                 <>
                   <Play className="h-3.5 w-3.5 fill-current" />
-                  <span>Run sample trace</span>
+                  <span>Run walkthrough</span>
                 </>
               )}
             </button>
+
+            {workflow.repoUrl && (
+              <a
+                href={workflow.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="aero-glass aero-interactive inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-xs font-semibold text-(--text-primary)"
+              >
+                <TechIcon id="github" className="h-3.5 w-3.5" />
+                <span>GitHub</span>
+              </a>
+            )}
 
             <div className="aero-glass inline-flex items-center rounded-full p-1">
               <button
@@ -184,15 +231,15 @@ export function WorkflowStudio({
           </div>
         </div>
 
-        {/* Workflow Selector Tabs + Tool List */}
+        {/* Active Workflow Pill + Real Tools + Headline Impact */}
         <div className="mt-6 flex flex-col justify-between gap-4 border-t border-(--hairline) pt-4 lg:flex-row lg:items-center">
           <div
             role="tablist"
-            aria-label="Workflow blueprints"
+            aria-label="AI automation workflows"
             className="flex flex-wrap items-center gap-1.5"
           >
             {WORKFLOWS.map((wf, idx) => {
-              const active = idx === activeWorkflowIdx;
+              const active = idx === safeIdx;
               return (
                 <button
                   key={wf.id}
@@ -242,22 +289,22 @@ export function WorkflowStudio({
           </div>
         </div>
 
-        {/* Smooth GPU-composited progress indicator */}
+        {/* Architecture telemetry strip */}
         <div className="mt-3.5 hidden items-center gap-3 lg:flex">
           <span className="font-mono text-xs tabular-nums text-(--text-muted)">
-            Blueprint {activeWorkflowIdx + 1} of {WORKFLOWS.length} · Simulated sample trace
+            {workflow.nodeSummary}
           </span>
           <div className="h-0.75 flex-1 overflow-hidden rounded-full bg-(--hairline)">
             <div
               ref={progressBarRef}
-              style={{ transform: `scaleX(${1 / WORKFLOWS.length})` }}
+              style={{ transform: `scaleX(${1 / workflow.nodes.length})` }}
               className="aero-bar-gradient h-full w-full origin-left rounded-full transition-transform duration-300"
             />
           </div>
         </div>
       </div>
 
-      {/* Wide, Spacious Progressive Flowchart Stage */}
+      {/* Wide Frosted Aero Flowchart Canvas */}
       <div className="mx-auto mt-5 w-full max-w-7xl px-5 sm:px-8">
         <WorkflowCanvas
           workflow={workflow}
@@ -270,44 +317,8 @@ export function WorkflowStudio({
         />
       </div>
 
-      {/* Live Execution Trace Ribbon + Active Node Inspector */}
-      <div className="mx-auto mt-5 w-full max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-(--hairline) pb-3.5 font-mono text-[11px] text-(--text-muted)">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            {workflow.nodes.map((n, idx) => {
-              const reached = idx <= activeStepIndex;
-              const current = idx === activeStepIndex;
-              return (
-                <button
-                  key={n.id}
-                  type="button"
-                  onClick={() => handleSelectNode(idx)}
-                  className={cn(
-                    "inline-flex items-center gap-1 transition-colors cursor-pointer",
-                    current
-                      ? "font-semibold text-(--aero-ink)"
-                      : reached
-                        ? "text-(--text-primary)"
-                        : "text-(--text-muted) hover:text-(--text-secondary)",
-                  )}
-                >
-                  <span>
-                    {idx < activeStepIndex ? "✓" : current ? "●" : "○"}
-                  </span>
-                  <span>{n.step}</span>
-                  <span>{n.title}</span>
-                  {idx < workflow.nodes.length - 1 && (
-                    <span className="mx-1 opacity-40">→</span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-          <span className="tabular-nums text-(--aero-ink-2)">
-            Sample trace: {cumulativeMs}ms
-          </span>
-        </div>
-
+      {/* Active Node Inspector */}
+      <div className="mx-auto mt-4 w-full max-w-7xl px-5 sm:px-8">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeNode.id}
@@ -315,7 +326,7 @@ export function WorkflowStudio({
             animate={{ opacity: 1, y: 0 }}
             exit={reducedMotion ? undefined : { opacity: 0, y: -5 }}
             transition={{ duration: 0.16 }}
-            className="pt-4"
+            className="border-t border-(--hairline) pt-4"
           >
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
               <div className="flex items-start gap-3.5">
@@ -331,7 +342,7 @@ export function WorkflowStudio({
                       {activeNode.title}
                     </h3>
                     <span className="font-mono text-xs text-(--text-muted)">
-                      · {activeNode.tool} ({activeNode.latencyMs}ms)
+                      · {activeNode.tool}
                     </span>
                   </div>
                   <p className="mt-1 max-w-2xl text-sm leading-relaxed text-(--text-secondary)">

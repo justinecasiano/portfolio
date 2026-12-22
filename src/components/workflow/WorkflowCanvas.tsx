@@ -15,12 +15,12 @@ interface WorkflowCanvasProps {
   onSelectNode: (index: number) => void;
 }
 
-// Wide 1200x430 coordinate space matching our wide max-w-7xl canvas
+// Wide 1200x480 coordinate space fitting 3 stacked output branches cleanly with zero horizontal scrolling
 function buildBezierPath(from: WorkflowNodeData, to: WorkflowNodeData) {
   const x1 = (from.x / 100) * 1200 + 92;
-  const y1 = (from.y / 100) * 430;
+  const y1 = (from.y / 100) * 480;
   const x2 = (to.x / 100) * 1200 - 92;
-  const y2 = (to.y / 100) * 430;
+  const y2 = (to.y / 100) * 480;
   const dx = Math.max((x2 - x1) * 0.52, 60);
   return `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
 }
@@ -96,15 +96,15 @@ export const WorkflowCanvas = memo(function WorkflowCanvas({
           </span>
           <span className="text-(--aero-ink)">
             {isSimulating
-              ? "● Executing live trace"
-              : "Scroll to reveal step by step · Click any node"}
+              ? "● Stepping through workflow"
+              : "Click any step to inspect · Run walkthrough to trace"}
           </span>
         </div>
 
-        <div className="relative z-10 h-97.5 w-full xl:h-107.5">
+        <div className="relative z-10 h-112 w-full xl:h-120">
           <svg
             ref={svgRef}
-            viewBox="0 0 1200 430"
+            viewBox="0 0 1200 480"
             preserveAspectRatio="none"
             className="pointer-events-none absolute inset-0 h-full w-full"
             aria-hidden="true"
@@ -139,7 +139,7 @@ export const WorkflowCanvas = memo(function WorkflowCanvas({
               const midX =
                 ((fromEntry.node.x + toEntry.node.x) / 2 / 100) * 1200;
               const midY =
-                ((fromEntry.node.y + toEntry.node.y) / 2 / 100) * 430 - 12;
+                ((fromEntry.node.y + toEntry.node.y) / 2 / 100) * 480 - 12;
 
               return (
                 <g key={edge.id}>
@@ -281,7 +281,7 @@ export const WorkflowCanvas = memo(function WorkflowCanvas({
                       : {}),
                 }}
                 className={cn(
-                  'group absolute w-46.5 -translate-x-1/2 -translate-y-1/2 rounded-2xl border p-4 text-left transition-[transform,border-color,background-color,opacity] duration-180 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--ring-focus) hover:opacity-100 hover:-translate-y-[calc(50%+4px)] hover:scale-[1.03]',
+                  'group absolute w-46.5 -translate-x-1/2 -translate-y-1/2 rounded-2xl border p-3.5 text-left transition-[transform,border-color,background-color,opacity] duration-180 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--ring-focus) hover:opacity-100 hover:-translate-y-[calc(50%+4px)] hover:scale-[1.03]',
                   revealed ? 'opacity-100 scale-100' : 'opacity-25 scale-95',
                   isActive
                     ? 'z-20 bg-(--bg-elevated-strong)'
@@ -311,15 +311,15 @@ export const WorkflowCanvas = memo(function WorkflowCanvas({
                   </div>
                 </div>
 
-                <p className="mt-3 font-display text-[13px] font-semibold leading-tight text-(--text-primary)">
+                <p className="mt-2.5 font-display text-[13px] font-semibold leading-tight text-(--text-primary)">
                   {node.title}
                 </p>
                 <p className="mt-1 truncate text-[11px] text-(--text-secondary)">
                   {node.subtitle}
                 </p>
 
-                <div className="mt-3 flex items-center justify-between border-t border-(--hairline) pt-2 font-mono text-[10px] text-(--text-muted)">
-                  <span className="max-w-25 truncate">{node.tool}</span>
+                <div className="mt-2.5 flex items-center justify-between border-t border-(--hairline) pt-2 font-mono text-[10px] text-(--text-muted)">
+                  <span className="max-w-28 truncate">{node.tool}</span>
                   <span className="inline-flex items-center gap-0.5 text-(--aero-ink)">
                     <Clock className="h-2.5 w-2.5" />
                     {node.latencyMs}ms

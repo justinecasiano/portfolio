@@ -6,12 +6,14 @@ export type { TechIconId };
 
 const INVERT_IN_DARK = new Set<TechIconId>([
   'nextjs',
-  'langgraph',
-  'openai',
+  'express',
+  'flask',
+  'shadcn',
   'three',
+  'vercel',
+  'unity',
   'github',
-  'x',
-  'zendesk',
+  'aws',
 ]);
 
 interface TechIconProps {

@@ -9,7 +9,7 @@ export interface ProfileData {
   email: string | null;
   resumeUrl: string;
   socials: {
-    id: 'github' | 'linkedin' | 'x';
+    id: 'github' | 'linkedin';
     label: string;
     href: string;
     handle: string;
@@ -18,24 +18,33 @@ export interface ProfileData {
 
 export const PROFILE: ProfileData = {
   name: 'Justine Casiano',
-  location: 'Manila, PH',
+  location: 'Taguig, PH',
   timezone: 'Asia/Manila',
   roles: [
-    'Full-Stack Software Developer',
-    'AI Engineer',
-    'AI Automation Specialist',
-    'Web Developer',
+    'AI Automation Engineer',
+    'Full-Stack Software Engineer',
+    'Mobile App Developer',
+    'Cloud & Backend Developer',
   ],
-  headline: 'Full-stack web software and AI automation.',
+  headline: 'AI automation and full-stack software.',
   subline:
-    'Computer science student in Manila building full-stack interfaces, LLM retrieval tools, and event-driven automation workflows.',
+    'CS student at University of Makati building n8n AI workflows, web and mobile apps, and cloud backends.',
   aboutShort:
-    'Studying computer science while building full-stack web apps, mobile projects, and AI automation pipelines for freelance clients, student teams, and my undergraduate thesis.',
-  email: null,
-  resumeUrl: '#contact',
+    'BSCS student and consistent Dean\'s Lister at University of Makati, combining freelance full-stack projects, competitive programming, and AI workflow automation.',
+  email: 'justinecasiano30@gmail.com',
+  resumeUrl: '/Justine_Casiano_CV.pdf',
   socials: [
-    { id: 'github', label: 'GitHub', href: 'https://github.com/justinecasiano', handle: '@justinecasiano' },
-    { id: 'linkedin', label: 'LinkedIn', href: 'https://linkedin.com/in/justinecasiano', handle: '/in/justinecasiano' },
-    { id: 'x', label: 'X', href: 'https://x.com/justinecasiano', handle: '@justinecasiano' },
+    {
+      id: 'linkedin',
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/justine-casiano/',
+      handle: '/in/justine-casiano',
+    },
+    {
+      id: 'github',
+      label: 'GitHub',
+      href: 'https://github.com/justinecasiano',
+      handle: '@justinecasiano',
+    },
   ],
 };

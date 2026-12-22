@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ExternalLink } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Workflow } from 'lucide-react';
 import {
   PROJECT_FILTERS,
   PROJECTS,
@@ -35,7 +35,7 @@ export function ProjectsSection({ reducedMotion }: { reducedMotion: boolean }) {
         y: 22,
         opacity: 0,
         duration: 0.65,
-        stagger: 0.09,
+        stagger: 0.06,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
@@ -58,10 +58,10 @@ export function ProjectsSection({ reducedMotion }: { reducedMotion: boolean }) {
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <h2 className="font-display text-3xl font-semibold tracking-tight text-(--text-primary) sm:text-4xl">
-              Selected interfaces &amp; systems
+              Selected projects &amp; systems
             </h2>
             <p className="mt-2 max-w-xl text-sm text-(--text-secondary)">
-              Architecture samples and system prototypes spanning full-stack web apps, RAG tools, and workflow automation.
+              Production web apps, native mobile platforms, AI workflow automations, cloud architectures, and thesis builds.
             </p>
           </div>
 
@@ -102,7 +102,7 @@ export function ProjectsSection({ reducedMotion }: { reducedMotion: boolean }) {
 
         <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           <div className="divide-y divide-(--hairline) border-y border-(--hairline) lg:col-span-6">
-            {visibleProjects.map((project, idx) => {
+            {visibleProjects.map((project) => {
               const isSelected = project.id === activeProject.id;
               return (
                 <div key={project.id} className="work-row-reveal">
@@ -111,13 +111,10 @@ export function ProjectsSection({ reducedMotion }: { reducedMotion: boolean }) {
                     data-active={isSelected}
                     onMouseEnter={() => setActiveId(project.id)}
                     onClick={() => setActiveId(project.id)}
-                    className={cn(
-                      'aero-row-highlight group flex w-full flex-col gap-2.5 px-4 text-left cursor-pointer sm:px-5',
-                      idx === 1 ? 'py-7' : 'py-5'
-                    )}
+                    className="aero-row-highlight group flex w-full flex-col gap-2 px-4 py-4 text-left cursor-pointer sm:px-5"
                   >
                     <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="font-display text-xl font-semibold text-(--text-primary) sm:text-2xl">
+                      <h3 className="font-display text-lg font-semibold text-(--text-primary) sm:text-xl">
                         {project.title}
                       </h3>
                       <span className="shrink-0 font-mono text-xs text-(--aero-ink-2)">
@@ -129,13 +126,18 @@ export function ProjectsSection({ reducedMotion }: { reducedMotion: boolean }) {
                       {project.tagline}
                     </p>
 
-                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-(--text-muted)">
-                      {project.stack.map((tech) => (
+                    <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-(--text-muted)">
+                      {project.stack.slice(0, 5).map((tech) => (
                         <span key={tech.name} className="inline-flex items-center gap-1.5">
                           <TechIcon id={tech.icon} className="h-3.5 w-3.5" />
                           <span>{tech.name}</span>
                         </span>
                       ))}
+                      {project.stack.length > 5 && (
+                        <span className="font-mono text-[11px] text-(--text-muted)">
+                          +{project.stack.length - 5}
+                        </span>
+                      )}
                     </div>
                   </button>
                 </div>
@@ -184,7 +186,7 @@ export function ProjectsSection({ reducedMotion }: { reducedMotion: boolean }) {
                 </p>
               </div>
 
-              <div className="relative z-10 mt-5 flex flex-wrap items-center gap-3 border-t border-(--hairline) pt-4">
+              <div className="relative z-10 mt-5 flex flex-wrap items-center gap-2.5 border-t border-(--hairline) pt-4">
                 {activeProject.liveUrl && (
                   <a
                     href={activeProject.liveUrl}
@@ -192,22 +194,45 @@ export function ProjectsSection({ reducedMotion }: { reducedMotion: boolean }) {
                     rel="noreferrer"
                     className="aero-btn-primary inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold"
                   >
-                    <span>Open demo</span>
+                    <span>Open live site</span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 )}
-                <a
-                  href={activeProject.repoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="aero-glass aero-interactive inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-(--text-primary)"
-                >
-                  <TechIcon id="github" className="h-3.5 w-3.5" />
-                  <span>View repository</span>
-                </a>
-                <span className="text-xs text-(--text-muted)">
-                  {activeProject.kind}
-                </span>
+
+                {activeProject.workflowAnchor && (
+                  <a
+                    href={activeProject.workflowAnchor}
+                    className="aero-btn-primary inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold"
+                  >
+                    <Workflow className="h-3.5 w-3.5" />
+                    <span>Inspect interactive nodes</span>
+                  </a>
+                )}
+
+                {activeProject.repoUrl && (
+                  <a
+                    href={activeProject.repoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="aero-glass aero-interactive inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-(--text-primary)"
+                  >
+                    <TechIcon id="github" className="h-3.5 w-3.5" />
+                    <span>View repository</span>
+                  </a>
+                )}
+
+                {activeProject.relatedRepos?.map((rel) => (
+                  <a
+                    key={rel.url}
+                    href={rel.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="aero-glass aero-interactive inline-flex min-h-10 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-semibold text-(--text-secondary) hover:text-(--text-primary)"
+                  >
+                    <span>{rel.label}</span>
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                ))}
               </div>
             </motion.div>
           </div>

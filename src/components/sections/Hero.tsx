@@ -73,8 +73,8 @@ export function Hero({
         <div className="lg:col-span-6">
           <div ref={parallaxRef}>
             <h1 className="hero-fade font-display text-[clamp(2.25rem,4.1vw,3.85rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-(--text-primary)">
-              Full-stack web software and{' '}
-              <span className="aero-gradient-text">AI automation.</span>
+              AI automation and{' '}
+              <span className="aero-gradient-text">full-stack software.</span>
             </h1>
           </div>
 
@@ -82,7 +82,14 @@ export function Hero({
             {PROFILE.subline}
           </p>
 
-          <div className="hero-fade mt-8 flex flex-wrap items-center gap-6">
+          {/* Mobile/tablet 2D Code Tile placed between subtext and CTA buttons */}
+          {!show3D && (
+            <div className="hero-fade my-5 lg:hidden">
+              <StaticCodeTile variant="hero" className="min-h-0 py-3 sm:h-auto" />
+            </div>
+          )}
+
+          <div className="hero-fade mt-6 flex flex-wrap items-center gap-6 lg:mt-8">
             <MagneticButton
               variant="aero"
               reducedMotion={reducedMotion}
@@ -105,14 +112,14 @@ export function Hero({
                 className="h-1.5 w-1.5 rounded-full"
                 style={{ backgroundColor: 'var(--aero-3)' }}
               />
-              Open for Full-Stack, AI &amp; Automation roles · {PROFILE.location}
+              Open for AI Automation &amp; Full-Stack Software roles · {PROFILE.location}
             </span>
           </div>
         </div>
 
-        {/* 2D Frutiger Aero Code Tile on viewports < 1024px or when 3D & Motion is off */}
+        {/* Desktop 2D Frutiger Aero Code Tile when 3D & Motion is off */}
         {!show3D && (
-          <div className="hero-fade lg:col-span-6">
+          <div className="hero-fade hidden lg:col-span-6 lg:block">
             <StaticCodeTile variant="hero" />
           </div>
         )}

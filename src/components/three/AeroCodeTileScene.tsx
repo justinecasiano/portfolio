@@ -164,11 +164,11 @@ const CONTACT_SNIPPETS: CodeSnippet[] = [
       {
         tokens: [
           { text: "  roles=", kind: "plain" },
-          { text: '["Full-Stack", "AI"]', kind: "str" },
+          { text: '["AI Automation", "Full-Stack"]', kind: "str" },
           { text: ")", kind: "plain" },
         ],
       },
-      { tokens: [{ text: "→ Connected · Manila, PH", kind: "out" }] },
+      { tokens: [{ text: "→ Connected · Taguig, PH", kind: "out" }] },
     ],
   },
 ];

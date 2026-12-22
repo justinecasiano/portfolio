@@ -11,8 +11,10 @@ import { cn } from "@/lib/utils";
 
 const ROW1 = STACK_ITEMS.filter((s) => s.row === 1);
 const ROW2 = STACK_ITEMS.filter((s) => s.row === 2);
+const ROW3 = STACK_ITEMS.filter((s) => s.row === 3);
 const ROW1_SEGMENT = [...ROW1, ...ROW1];
 const ROW2_SEGMENT = [...ROW2, ...ROW2];
+const ROW3_SEGMENT = [...ROW3, ...ROW3];
 
 export function StackMarquee({ reducedMotion }: { reducedMotion: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -154,6 +156,28 @@ export function StackMarquee({ reducedMotion }: { reducedMotion: boolean }) {
                 </div>
               ))}
             </div>
+
+            <div className="marquee-row flex w-full overflow-hidden py-1">
+              {[0, 1].map((copy) => (
+                <div
+                  key={`r3-seg-${copy}`}
+                  aria-hidden={copy === 1}
+                  className="marquee-segment-left-slow flex shrink-0 items-center gap-3.5 pr-3.5"
+                >
+                  {ROW3_SEGMENT.map((item, idx) => (
+                    <StackBadge
+                      key={`r3-${copy}-${item.id}-${idx}`}
+                      item={item}
+                      highlighted={filter === "all" || item.category === filter}
+                      filteredActive={
+                        filter !== "all" && item.category === filter
+                      }
+                      onHover={handleHover}
+                    />
+                  ))}
+                </div>
+              ))}
+            </div>
           </>
         )}
       </div>
@@ -188,7 +212,7 @@ function StackReadout({
         <>
           <TechIcon id={hoveredItem.icon} className="h-4 w-4" />
           <span className="font-semibold text-(--text-primary)">{hoveredItem.name}</span>
-          <span>—</span>
+          <span>·</span>
           <span className="text-(--text-secondary)">{hoveredItem.note}</span>
         </>
       ) : (

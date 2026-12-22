@@ -11,7 +11,7 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Stack', href: '#stack' },
+  { label: 'Tech Stack', href: '#stack' },
   { label: 'Workflows', href: '#workflows' },
   { label: 'Work', href: '#projects' },
   { label: 'Background', href: '#experience' },

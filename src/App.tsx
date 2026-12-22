@@ -23,6 +23,7 @@ import { StackMarquee } from "@/components/sections/StackMarquee";
 import { WorkflowStudio } from "@/components/sections/WorkflowStudio";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
+import { CredentialsShowcase } from "@/components/sections/CredentialsShowcase";
 import { ContactSection } from "@/components/sections/ContactSection";
 import type { ScrollStoryState } from "@/components/three/AeroCodeTileScene";
 
@@ -302,6 +303,8 @@ export function App() {
           <ProjectsSection reducedMotion={reducedMotion} />
 
           <ExperienceSection reducedMotion={reducedMotion} />
+
+          <CredentialsShowcase reducedMotion={reducedMotion} />
 
           <ContactSection
             show3D={show3D}
