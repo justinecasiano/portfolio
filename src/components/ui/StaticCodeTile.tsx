@@ -13,7 +13,7 @@ export function StaticCodeTile({ variant = 'hero', className }: StaticCodeTilePr
     <div
       aria-hidden="true"
       className={cn(
-        'relative mx-auto flex h-80 w-full max-w-130 items-center justify-center select-none sm:h-87.5',
+        'relative mx-auto flex min-h-68 w-full max-w-130 items-center justify-center py-5 select-none sm:h-87.5 sm:py-0',
         className
       )}
     >
@@ -50,9 +50,9 @@ export function StaticCodeTile({ variant = 'hero', className }: StaticCodeTilePr
           background: 'linear-gradient(135deg, var(--aero-card-a) 0%, var(--aero-card-b) 55%, var(--aero-card-c) 100%)',
           boxShadow: '0 26px 56px -14px var(--aero-glow-1), inset 0 2px 0 var(--specular-top)',
         }}
-        className="relative w-full max-w-117 overflow-hidden rounded-[1.85rem] border border-(--border-glass-strong) p-5"
+        className="relative w-full max-w-117 overflow-hidden rounded-[1.85rem] border border-(--border-glass-strong) p-3.5 sm:p-5"
       >
-        <div className="relative overflow-hidden rounded-2xl border border-(--border-glass) bg-(--bg-elevated-strong) p-5 sm:p-6">
+        <div className="relative overflow-hidden rounded-2xl border border-(--border-glass) bg-(--bg-elevated-strong) p-4 sm:p-6">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-[40%] bg-linear-to-b from-white/65 to-transparent dark:from-white/10" />
 
           {/* Header Bar */}
@@ -71,7 +71,7 @@ export function StaticCodeTile({ variant = 'hero', className }: StaticCodeTilePr
           </div>
 
           {isContact ? (
-            <div className="relative z-10 mt-4 space-y-2.5 font-mono text-[13px] leading-relaxed sm:text-[13.5px]">
+            <div className="relative z-10 mt-4 space-y-2.5 font-mono text-[12px] leading-relaxed sm:text-[13.5px]">
               <p className="text-(--text-muted)">// Ready to collaborate</p>
               <p className="text-(--text-primary)">
                 <span className="text-(--aero-ink)">await </span>
@@ -87,7 +87,7 @@ export function StaticCodeTile({ variant = 'hero', className }: StaticCodeTilePr
               </div>
             </div>
           ) : (
-            <div className="relative z-10 mt-4 space-y-2.5 font-mono text-[13px] leading-relaxed sm:text-[13.5px]">
+            <div className="relative z-10 mt-4 space-y-2.5 font-mono text-[12px] leading-relaxed sm:text-[13.5px]">
               <p className="text-(--text-muted)">// TypeScript · Python · SQL · React</p>
               <p className="text-(--text-primary)">
                 <span className="text-(--aero-ink)">const </span>

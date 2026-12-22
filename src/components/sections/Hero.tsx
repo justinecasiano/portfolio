@@ -20,10 +20,16 @@ const HERO_TYPED_PHRASES = [
 interface HeroProps {
   show3D: boolean;
   reducedMotion: boolean;
+  paused?: boolean;
   onExploreWorkflows: () => void;
 }
 
-export function Hero({ show3D, reducedMotion, onExploreWorkflows }: HeroProps) {
+export function Hero({
+  show3D,
+  reducedMotion,
+  paused = false,
+  onExploreWorkflows,
+}: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const parallaxRef = useRef<HTMLDivElement>(null);
 
@@ -86,6 +92,7 @@ export function Hero({ show3D, reducedMotion, onExploreWorkflows }: HeroProps) {
               <TypewriterWords
                 words={HERO_TYPED_PHRASES}
                 reducedMotion={reducedMotion}
+                paused={paused}
                 className="aero-gradient-text"
               />{' '}
               that run on their own.
@@ -127,9 +134,9 @@ export function Hero({ show3D, reducedMotion, onExploreWorkflows }: HeroProps) {
           </div>
         </div>
 
-        {/* Enlarged 2D Frutiger Aero Code Tile Fallback when 3D & Motion is turned off */}
+        {/* 2D Frutiger Aero Code Tile on viewports < 1024px or when 3D & Motion is off */}
         {!show3D && (
-          <div className="lg:col-span-6">
+          <div className="hero-fade lg:col-span-6">
             <StaticCodeTile variant="hero" />
           </div>
         )}

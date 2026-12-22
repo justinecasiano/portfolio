@@ -18,6 +18,7 @@ interface ContactSectionProps {
   onCopyEmail: () => void;
   copied: boolean;
   reducedMotion: boolean;
+  paused?: boolean;
 }
 
 export function ContactSection({
@@ -25,6 +26,7 @@ export function ContactSection({
   onCopyEmail,
   copied,
   reducedMotion,
+  paused = false,
 }: ContactSectionProps) {
   return (
     <section
@@ -42,6 +44,7 @@ export function ContactSection({
               <TypewriterWords
                 words={CONTACT_TYPED_PHRASES}
                 reducedMotion={reducedMotion}
+                paused={paused}
                 className="aero-gradient-text"
               />
             </span>
@@ -81,7 +84,7 @@ export function ContactSection({
           </div>
         </div>
 
-        {/* Enlarged 2D Frutiger Aero Code Tile Fallback when 3D & Motion is turned off */}
+        {/* 2D Frutiger Aero Code Tile on viewports < 1024px or when 3D & Motion is off */}
         {!show3D && (
           <div className="lg:col-span-6">
             <StaticCodeTile variant="contact" />

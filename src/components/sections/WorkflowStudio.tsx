@@ -25,6 +25,7 @@ interface WorkflowStudioProps {
   setIsSimulating: React.Dispatch<React.SetStateAction<boolean>>;
   externalRunSignal: number;
   reducedMotion: boolean;
+  paused?: boolean;
 }
 
 export function WorkflowStudio({
@@ -36,6 +37,7 @@ export function WorkflowStudio({
   setIsSimulating,
   externalRunSignal,
   reducedMotion,
+  paused = false,
 }: WorkflowStudioProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const pinTriggerRef = useRef<ScrollTrigger | null>(null);
@@ -336,6 +338,7 @@ export function WorkflowStudio({
           revealStage={revealStage}
           isSimulating={isSimulating}
           reducedMotion={reducedMotion}
+          paused={paused}
           onSelectNode={handleSelectNode}
         />
       </div>

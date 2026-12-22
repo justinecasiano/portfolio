@@ -14,7 +14,10 @@ export interface ScrollStoryState {
 export interface AeroCodeTileSceneProps {
   theme: ThemeMode;
   storyRef: React.MutableRefObject<ScrollStoryState>;
+  paused?: boolean;
 }
+
+const CANVAS_RESIZE_OPTIONS = { debounce: { scroll: 0, resize: 180 } };
 
 interface CodeSnippet {
   file: string;
@@ -381,7 +384,11 @@ const SHARD_BARS = [
   { y: -0.38, w: 0.94, x: -0.6, light: new THREE.Color("#0284c7"), dark: new THREE.Color("#38bdf8") },
 ];
 
-function FrutigerAeroShardTile({ theme, storyRef }: AeroCodeTileSceneProps) {
+function FrutigerAeroShardTile({
+  theme,
+  storyRef,
+  paused = false,
+}: AeroCodeTileSceneProps) {
   const rootRef = useRef<THREE.Group>(null);
   const codePlaneRef = useRef<THREE.Mesh>(null);
   const shardGroovesGroupRef = useRef<THREE.Group>(null);
@@ -399,7 +406,7 @@ function FrutigerAeroShardTile({ theme, storyRef }: AeroCodeTileSceneProps) {
   isDarkRef.current = theme === "dark";
 
   const pointerRef = useRef({ x: 0, y: 0 });
-  const { viewport, size, gl } = useThree();
+  const { viewport, size, gl, invalidate } = useThree();
 
   const [inContactZone, setInContactZone] = useState(false);
   const inContactRef = useRef(false);
@@ -440,11 +447,16 @@ function FrutigerAeroShardTile({ theme, storyRef }: AeroCodeTileSceneProps) {
   }, []);
 
   useEffect(() => {
+    if (paused) return;
     const id = window.setInterval(() => {
       setSnippetStep((prev) => prev + 1);
     }, 3400);
     return () => window.clearInterval(id);
-  }, []);
+  }, [paused]);
+
+  useEffect(() => {
+    if (!paused) invalidate();
+  }, [paused, invalidate]);
 
   useEffect(() => {
     const list = inContactZone ? CONTACT_SNIPPETS : HERO_SNIPPETS;
@@ -763,15 +775,20 @@ class SceneErrorBoundary extends React.Component<
 export default function AeroCodeTileScene({
   theme,
   storyRef,
+  paused = false,
 }: AeroCodeTileSceneProps) {
   return (
     <SceneErrorBoundary>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-3 h-screen w-screen"
+        className={`pointer-events-none fixed inset-0 z-3 h-screen w-screen transition-opacity duration-200 ${
+          paused ? "opacity-0" : "opacity-100"
+        }`}
       >
         <Canvas
           className="pointer-events-none h-full w-full"
+          frameloop={paused ? "never" : "always"}
+          resize={CANVAS_RESIZE_OPTIONS}
           dpr={[1, 2]}
           camera={{ position: [0, 0, 6.2], fov: 38 }}
           gl={{
@@ -780,7 +797,11 @@ export default function AeroCodeTileScene({
             powerPreference: "high-performance",
           }}
         >
-          <FrutigerAeroShardTile theme={theme} storyRef={storyRef} />
+          <FrutigerAeroShardTile
+            theme={theme}
+            storyRef={storyRef}
+            paused={paused}
+          />
         </Canvas>
       </div>
     </SceneErrorBoundary>

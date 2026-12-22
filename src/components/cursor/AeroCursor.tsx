@@ -2,7 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 
 // Custom Glossy Aurora Prism Aero Pointer (zero-lag translucent sapphire-orchid-mint glass arrow)
-export function AeroCursor({ reducedMotion }: { reducedMotion: boolean }) {
+export function AeroCursor({
+  reducedMotion,
+  paused = false,
+}: {
+  reducedMotion: boolean;
+  paused?: boolean;
+}) {
   const pointerRef = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -11,7 +17,7 @@ export function AeroCursor({ reducedMotion }: { reducedMotion: boolean }) {
   const [pressed, setPressed] = useState(false);
 
   useEffect(() => {
-    if (reducedMotion || typeof window === 'undefined') {
+    if (reducedMotion || paused || typeof window === 'undefined') {
       setEnabled(false);
       document.documentElement.classList.remove('aero-pointer-active');
       return;
@@ -28,7 +34,7 @@ export function AeroCursor({ reducedMotion }: { reducedMotion: boolean }) {
       finePointer.removeEventListener('change', sync);
       document.documentElement.classList.remove('aero-pointer-active');
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, paused]);
 
   useEffect(() => {
     if (!enabled) return;

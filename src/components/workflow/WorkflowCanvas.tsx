@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useEffect, useRef } from "react";
 import { CheckCircle2, Clock } from "lucide-react";
 import type { WorkflowBlueprint, WorkflowNodeData } from "@/data/workflows";
 import { TechIcon } from "@/components/icons/TechIcon";
@@ -11,6 +11,7 @@ interface WorkflowCanvasProps {
   revealStage: number;
   isSimulating: boolean;
   reducedMotion: boolean;
+  paused?: boolean;
   onSelectNode: (index: number) => void;
 }
 
@@ -57,8 +58,21 @@ export const WorkflowCanvas = memo(function WorkflowCanvas({
   revealStage,
   isSimulating,
   reducedMotion,
+  paused = false,
   onSelectNode,
 }: WorkflowCanvasProps) {
+  const svgRef = useRef<SVGSVGElement>(null);
+
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    if (paused) {
+      svg.pauseAnimations?.();
+    } else if (!reducedMotion) {
+      svg.unpauseAnimations?.();
+    }
+  }, [paused, reducedMotion]);
+
   const nodeMap = new Map(
     workflow.nodes.map((n, idx) => [n.id, { node: n, idx }]),
   );
@@ -89,6 +103,7 @@ export const WorkflowCanvas = memo(function WorkflowCanvas({
 
         <div className="relative z-10 h-97.5 w-full xl:h-107.5">
           <svg
+            ref={svgRef}
             viewBox="0 0 1200 430"
             preserveAspectRatio="none"
             className="pointer-events-none absolute inset-0 h-full w-full"

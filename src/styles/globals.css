@@ -211,6 +211,17 @@ html[data-reduced-motion="true"] *::after {
   transition-duration: 0.01ms !important;
 }
 
+html[data-resizing="true"] {
+  scroll-behavior: auto;
+}
+
+html[data-resizing="true"] *,
+html[data-resizing="true"] *::before,
+html[data-resizing="true"] *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+
 html.aero-pointer-active,
 html.aero-pointer-active * {
   cursor: none !important;

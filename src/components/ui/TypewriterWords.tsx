@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 interface TypewriterWordsProps {
   words: string[];
   reducedMotion: boolean;
+  paused?: boolean;
   className?: string;
   caretClassName?: string;
   typeSpeedMs?: number;
@@ -14,6 +15,7 @@ interface TypewriterWordsProps {
 export function TypewriterWords({
   words,
   reducedMotion,
+  paused = false,
   className,
   caretClassName,
   typeSpeedMs = 64,
@@ -42,7 +44,7 @@ export function TypewriterWords({
   }, []);
 
   useEffect(() => {
-    if (reducedMotion || !inView || words.length <= 1) return;
+    if (reducedMotion || paused || !inView || words.length <= 1) return;
 
     const currentWord = words[wordIdx % words.length];
     let delay = typeSpeedMs;
@@ -85,6 +87,7 @@ export function TypewriterWords({
     wordIdx,
     words,
     reducedMotion,
+    paused,
     inView,
     typeSpeedMs,
     deleteSpeedMs,

@@ -6,12 +6,14 @@ import {
   useRef,
   useState,
 } from "react";
+import { MotionConfig } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Toaster, toast } from "sonner";
 import { PROFILE } from "@/data/profile";
 import { useReducedMotionPref } from "@/hooks/useReducedMotion";
 import { useTheme } from "@/hooks/useTheme";
+import { useWindowResizing } from "@/hooks/useWindowResizing";
 import { AmbientAeroMesh } from "@/components/layout/AmbientAeroMesh";
 import { Navbar } from "@/components/layout/Navbar";
 import { FooterTelemetry } from "@/components/layout/FooterTelemetry";
@@ -26,9 +28,16 @@ import type { ScrollStoryState } from "@/components/three/AeroCodeTileScene";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const DESKTOP_3D_MEDIA_QUERY = "(min-width: 1024px)";
+
 const AeroCodeTileScene = lazy(
   () => import("@/components/three/AeroCodeTileScene"),
 );
+
+function matchesDesktop3D(): boolean {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia(DESKTOP_3D_MEDIA_QUERY).matches;
+}
 
 function hasWebGLSupport(): boolean {
   if (typeof window === "undefined") return false;
@@ -53,21 +62,56 @@ export function App() {
 
   const { reducedMotion, toggleReducedMotion } = useReducedMotionPref();
   const { theme, toggleTheme } = useTheme(reducedMotion);
+  const isResizing = useWindowResizing(240);
+  const wasResizingRef = useRef(false);
+
+  // Pause GSAP timelines while resizing and refresh ScrollTrigger once settled
+  useEffect(() => {
+    if (isResizing) {
+      wasResizingRef.current = true;
+      gsap.globalTimeline.pause();
+      return;
+    }
+
+    if (wasResizingRef.current) {
+      wasResizingRef.current = false;
+      if (!reducedMotion) {
+        gsap.globalTimeline.resume();
+        const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
+        return () => cancelAnimationFrame(rafId);
+      }
+    }
+  }, [isResizing, reducedMotion]);
 
   const [copied, setCopied] = useState(false);
   const [activeWorkflowIdx, setActiveWorkflowIdx] = useState(0);
   const [activeStepIndex, setActiveStepIndex] = useState(0);
   const [isSimulating, setIsSimulating] = useState(false);
   const [externalRunSignal, setExternalRunSignal] = useState(0);
-  const [webglReady, setWebglReady] = useState(false);
+  const [isDesktop, setIsDesktop] = useState<boolean>(matchesDesktop3D);
+  const [webglReady, setWebglReady] = useState<boolean>(() =>
+    matchesDesktop3D() && !reducedMotion ? hasWebGLSupport() : false,
+  );
 
   useEffect(() => {
-    setWebglReady(hasWebGLSupport());
+    const mq = window.matchMedia(DESKTOP_3D_MEDIA_QUERY);
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
   }, []);
+
+  useEffect(() => {
+    if (isDesktop && !reducedMotion && !webglReady) {
+      setWebglReady(hasWebGLSupport());
+    }
+  }, [isDesktop, reducedMotion, webglReady]);
+
+  const show3D = isDesktop && webglReady && !reducedMotion;
 
   // Section-accurate ScrollTriggers feeding Shard 3D Code Tile with zero React re-renders
   useEffect(() => {
-    if (reducedMotion) return;
+    if (!show3D) return;
 
     const triggers: ScrollTrigger[] = [];
 
@@ -157,9 +201,7 @@ export function App() {
       cancelAnimationFrame(rafId);
       triggers.forEach((tr) => tr.kill());
     };
-  }, [reducedMotion]);
-
-  const show3D = webglReady && !reducedMotion;
+  }, [show3D]);
 
   // Preserve exact visual scroll position under the footer when toggling 3D & Motion
   // (compensates cleanly for the pinned WorkflowStudio spacer being added or removed!)
@@ -208,68 +250,77 @@ export function App() {
   }, [reducedMotion]);
 
   return (
-    <div className="relative min-h-screen overflow-x-clip">
-      <AmbientAeroMesh reducedMotion={reducedMotion} />
+    <MotionConfig reducedMotion={reducedMotion || isResizing ? "always" : "user"}>
+      <div className="relative min-h-screen overflow-x-clip">
+        <AmbientAeroMesh reducedMotion={reducedMotion} />
 
-      {/* Locked-in Shard Mode 3D Aurora Prism Code Tile */}
-      {show3D && (
-        <Suspense fallback={null}>
-          <AeroCodeTileScene theme={theme} storyRef={storyRef} />
-        </Suspense>
-      )}
+        {/* Locked-in Shard Mode 3D Aurora Prism Code Tile */}
+        {show3D && (
+          <Suspense fallback={null}>
+            <AeroCodeTileScene
+              theme={theme}
+              storyRef={storyRef}
+              paused={isResizing}
+            />
+          </Suspense>
+        )}
 
-      <AeroCursor reducedMotion={reducedMotion} />
+        <AeroCursor reducedMotion={reducedMotion} paused={isResizing} />
 
-      <Navbar theme={theme} onToggleTheme={toggleTheme} />
+        <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
-      <main className="relative z-10">
-        <Hero
-          show3D={show3D}
+        <main className="relative z-10">
+          <Hero
+            show3D={show3D}
+            reducedMotion={reducedMotion}
+            paused={isResizing}
+            onExploreWorkflows={handleExploreWorkflows}
+          />
+
+          <StackMarquee reducedMotion={reducedMotion} />
+
+          <WorkflowStudio
+            activeWorkflowIdx={activeWorkflowIdx}
+            setActiveWorkflowIdx={setActiveWorkflowIdx}
+            activeStepIndex={activeStepIndex}
+            setActiveStepIndex={setActiveStepIndex}
+            isSimulating={isSimulating}
+            setIsSimulating={setIsSimulating}
+            externalRunSignal={externalRunSignal}
+            reducedMotion={reducedMotion}
+            paused={isResizing}
+          />
+
+          <ProjectsSection reducedMotion={reducedMotion} />
+
+          <ExperienceSection reducedMotion={reducedMotion} />
+
+          <ContactSection
+            show3D={show3D}
+            onCopyEmail={handleCopyEmail}
+            copied={copied}
+            reducedMotion={reducedMotion}
+            paused={isResizing}
+          />
+        </main>
+
+        <FooterTelemetry
           reducedMotion={reducedMotion}
-          onExploreWorkflows={handleExploreWorkflows}
+          onToggleReducedMotion={handleToggleReducedMotion}
         />
 
-        <StackMarquee reducedMotion={reducedMotion} />
-
-        <WorkflowStudio
-          activeWorkflowIdx={activeWorkflowIdx}
-          setActiveWorkflowIdx={setActiveWorkflowIdx}
-          activeStepIndex={activeStepIndex}
-          setActiveStepIndex={setActiveStepIndex}
-          isSimulating={isSimulating}
-          setIsSimulating={setIsSimulating}
-          externalRunSignal={externalRunSignal}
-          reducedMotion={reducedMotion}
+        <Toaster
+          position="bottom-right"
+          theme={theme}
+          toastOptions={{
+            style: {
+              borderRadius: "16px",
+              backdropFilter: "blur(16px)",
+            },
+          }}
         />
-
-        <ProjectsSection reducedMotion={reducedMotion} />
-
-        <ExperienceSection reducedMotion={reducedMotion} />
-
-        <ContactSection
-          show3D={show3D}
-          onCopyEmail={handleCopyEmail}
-          copied={copied}
-          reducedMotion={reducedMotion}
-        />
-      </main>
-
-      <FooterTelemetry
-        reducedMotion={reducedMotion}
-        onToggleReducedMotion={handleToggleReducedMotion}
-      />
-
-      <Toaster
-        position="bottom-right"
-        theme={theme}
-        toastOptions={{
-          style: {
-            borderRadius: "16px",
-            backdropFilter: "blur(16px)",
-          },
-        }}
-      />
-    </div>
+      </div>
+    </MotionConfig>
   );
 }
 
