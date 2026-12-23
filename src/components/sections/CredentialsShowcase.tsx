@@ -1,213 +1,173 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
-import { AnimatePresence, motion, type PanInfo } from 'framer-motion';
 import {
-  Award,
-  ChevronLeft,
-  ChevronRight,
-  GraduationCap,
-  Medal,
-  Pause,
-  Play,
-  Sparkles,
-  Trophy,
-} from 'lucide-react';
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react';
+import { motion, type PanInfo } from 'framer-motion';
+import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
 import { AWARDS, EDUCATION } from '@/data/experience';
 import { TechIcon, type TechIconId } from '@/components/icons/TechIcon';
 import { cn } from '@/lib/utils';
 
-type SlideAccent = 'sapphire-mint' | 'champion-gold' | 'orchid-crystal' | 'mint-azure';
+type PanelVariant = 'umak' | 'java' | 'csharp' | 'hsu';
 
 interface CredentialSlide {
   id: string;
-  kind: 'Education' | 'Recognition';
-  dockTitle: string;
-  dockMeta: string;
-  badge: string;
-  crestCaption: string;
+  variant: PanelVariant;
+  category: string;
+  location: string;
   period: string;
   title: string;
   subtitle: string;
-  location: string;
   detail: string;
-  chips: string[];
-  accent: SlideAccent;
-  icon: 'graduation' | 'trophy' | 'medal' | 'award';
+  footerLabel: string;
+  visualKicker: string;
+  visualHeadline: string;
+  visualSub: string;
   techIcon?: TechIconId;
+  panelWashLight: string;
+  panelWashDark: string;
 }
 
 const SLIDES: CredentialSlide[] = [
   {
-    id: 'cred-umak',
-    kind: 'Education',
-    dockTitle: 'University of Makati',
-    dockMeta: "Dean's Lister · BSCS",
-    badge: EDUCATION[0].honor,
-    crestCaption: "DEAN'S LIST",
+    id: 'slide-umak',
+    variant: 'umak',
+    category: 'Education',
+    location: EDUCATION[0].location,
     period: EDUCATION[0].period,
     title: EDUCATION[0].school,
     subtitle: EDUCATION[0].program,
-    location: EDUCATION[0].location,
     detail: EDUCATION[0].detail,
-    chips: ['BSCS Application Dev', "Consistent Dean's Lister", 'Expected 2027'],
-    accent: 'sapphire-mint',
-    icon: 'graduation',
+    footerLabel: EDUCATION[0].honor,
+    visualKicker: 'BS Computer Science',
+    visualHeadline: "Dean's Lister",
+    visualSub: 'Consistent academic standing · 2023 - 2027',
+    panelWashLight:
+      'radial-gradient(120% 110% at 15% 15%, rgba(59,130,246,0.16) 0%, rgba(168,85,247,0.08) 48%, rgba(45,212,191,0.12) 100%)',
+    panelWashDark:
+      'radial-gradient(120% 110% at 15% 15%, rgba(96,165,250,0.24) 0%, rgba(192,132,252,0.14) 48%, rgba(94,234,212,0.16) 100%)',
   },
   {
-    id: 'cred-java',
-    kind: 'Recognition',
-    dockTitle: 'Java Champion',
-    dockMeta: '1st Place · 2024',
-    badge: AWARDS[0].rank,
-    crestCaption: '1ST PLACE',
+    id: 'slide-java',
+    variant: 'java',
+    category: 'Competition',
+    location: 'University of Makati',
     period: AWARDS[0].period,
     title: AWARDS[0].event,
     subtitle: AWARDS[0].category,
-    location: 'University of Makati',
     detail: AWARDS[0].summary,
-    chips: ['Java', '1st Place Champion', 'Timed Pair-Programming'],
-    accent: 'champion-gold',
-    icon: 'trophy',
+    footerLabel: 'Timed pair-programming competition',
+    visualKicker: 'Java Programming',
+    visualHeadline: '1st Place',
+    visualSub: 'Champion · Oct - Nov 2024',
     techIcon: AWARDS[0].techIcon,
+    panelWashLight:
+      'radial-gradient(120% 110% at 15% 15%, rgba(245,158,11,0.17) 0%, rgba(251,191,36,0.08) 48%, rgba(168,85,247,0.1) 100%)',
+    panelWashDark:
+      'radial-gradient(120% 110% at 15% 15%, rgba(251,191,36,0.22) 0%, rgba(245,158,11,0.12) 48%, rgba(192,132,252,0.14) 100%)',
   },
   {
-    id: 'cred-csharp',
-    kind: 'Recognition',
-    dockTitle: 'C# 2nd Runner-Up',
-    dockMeta: 'Podium · 2025',
-    badge: AWARDS[1].rank,
-    crestCaption: 'TOP 3 PODIUM',
+    id: 'slide-csharp',
+    variant: 'csharp',
+    category: 'Competition',
+    location: 'University of Makati',
     period: AWARDS[1].period,
     title: AWARDS[1].event,
     subtitle: AWARDS[1].category,
-    location: 'University of Makati',
     detail: AWARDS[1].summary,
-    chips: ['C#', '2nd Runner-Up', 'Timed Pair-Programming'],
-    accent: 'orchid-crystal',
-    icon: 'medal',
+    footerLabel: 'Timed pair-programming competition',
+    visualKicker: 'C# Programming',
+    visualHeadline: '2nd Runner-Up',
+    visualSub: 'Podium finish · Oct 2025',
     techIcon: AWARDS[1].techIcon,
+    panelWashLight:
+      'radial-gradient(120% 110% at 15% 15%, rgba(168,85,247,0.16) 0%, rgba(59,130,246,0.1) 52%, rgba(45,212,191,0.1) 100%)',
+    panelWashDark:
+      'radial-gradient(120% 110% at 15% 15%, rgba(192,132,252,0.24) 0%, rgba(96,165,250,0.16) 52%, rgba(94,234,212,0.12) 100%)',
   },
   {
-    id: 'cred-hsu',
-    kind: 'Education',
-    dockTitle: 'Higher School ng UMak',
-    dockMeta: 'High Honors · SHS',
-    badge: EDUCATION[1].honor,
-    crestCaption: 'HIGH HONORS',
+    id: 'slide-hsu',
+    variant: 'hsu',
+    category: 'Education',
+    location: EDUCATION[1].location,
     period: EDUCATION[1].period,
     title: EDUCATION[1].school,
     subtitle: EDUCATION[1].program,
-    location: EDUCATION[1].location,
     detail: EDUCATION[1].detail,
-    chips: ['Computer Programming', 'High Honors', '2021 - 2023'],
-    accent: 'mint-azure',
-    icon: 'award',
+    footerLabel: EDUCATION[1].honor,
+    visualKicker: 'Senior High School',
+    visualHeadline: 'High Honors',
+    visualSub: 'Computer Programming Track · 2021 - 2023',
+    panelWashLight:
+      'radial-gradient(120% 110% at 15% 15%, rgba(45,212,191,0.16) 0%, rgba(56,189,248,0.1) 52%, rgba(168,85,247,0.08) 100%)',
+    panelWashDark:
+      'radial-gradient(120% 110% at 15% 15%, rgba(94,234,212,0.22) 0%, rgba(96,165,250,0.14) 52%, rgba(192,132,252,0.12) 100%)',
   },
 ];
 
-const ACCENT_STYLES: Record<
-  SlideAccent,
-  {
-    topBar: string;
-    orbGradient: string;
-    halo: string;
-    ringBorder: string;
-    iconColor: string;
-    badgeClass: string;
-  }
-> = {
-  'sapphire-mint': {
-    topBar: 'linear-gradient(90deg, var(--aero-1) 0%, var(--aero-2) 52%, var(--aero-3) 100%)',
-    orbGradient:
-      'radial-gradient(125% 125% at 30% 22%, rgba(255,255,255,0.95) 0%, rgba(191,219,254,0.88) 38%, rgba(167,243,208,0.82) 76%, rgba(196,181,253,0.9) 100%)',
-    halo: 'radial-gradient(circle at 50% 50%, rgba(59,130,246,0.28), rgba(45,212,191,0.18) 46%, transparent 72%)',
-    ringBorder: 'border-(--aero-1)/35',
-    iconColor: 'text-[#1d4ed8] dark:text-[#1e1b4b]',
-    badgeClass: 'aero-badge-impact',
-  },
-  'champion-gold': {
-    topBar: 'linear-gradient(90deg, #f59e0b 0%, #fbbf24 42%, var(--aero-2) 100%)',
-    orbGradient:
-      'radial-gradient(125% 125% at 30% 22%, rgba(255,255,255,0.96) 0%, rgba(254,243,199,0.94) 36%, rgba(252,211,77,0.86) 72%, rgba(216,180,254,0.88) 100%)',
-    halo: 'radial-gradient(circle at 50% 50%, rgba(245,158,11,0.28), rgba(168,85,247,0.18) 48%, transparent 72%)',
-    ringBorder: 'border-amber-400/45',
-    iconColor: 'text-[#92400e] dark:text-[#78350f]',
-    badgeClass:
-      'border border-amber-500/45 bg-amber-500/14 text-amber-800 dark:border-amber-400/45 dark:bg-amber-400/15 dark:text-amber-300',
-  },
-  'orchid-crystal': {
-    topBar: 'linear-gradient(90deg, var(--aero-2) 0%, var(--aero-1) 55%, var(--aero-3) 100%)',
-    orbGradient:
-      'radial-gradient(125% 125% at 30% 22%, rgba(255,255,255,0.96) 0%, rgba(233,213,255,0.9) 40%, rgba(191,219,254,0.86) 76%, rgba(167,243,208,0.84) 100%)',
-    halo: 'radial-gradient(circle at 50% 50%, rgba(168,85,247,0.28), rgba(59,130,246,0.18) 46%, transparent 72%)',
-    ringBorder: 'border-(--aero-2)/40',
-    iconColor: 'text-[#6d28d9] dark:text-[#3b0764]',
-    badgeClass:
-      'border border-(--border-glass-strong) bg-(--aero-soft) text-(--aero-ink)',
-  },
-  'mint-azure': {
-    topBar: 'linear-gradient(90deg, var(--aero-3) 0%, var(--aero-1) 60%, var(--aero-2) 100%)',
-    orbGradient:
-      'radial-gradient(125% 125% at 30% 22%, rgba(255,255,255,0.96) 0%, rgba(204,251,241,0.92) 40%, rgba(186,230,253,0.86) 76%, rgba(221,214,254,0.84) 100%)',
-    halo: 'radial-gradient(circle at 50% 50%, rgba(45,212,191,0.28), rgba(59,130,246,0.18) 46%, transparent 72%)',
-    ringBorder: 'border-(--aero-3)/45',
-    iconColor: 'text-[#0f766e] dark:text-[#134e4a]',
-    badgeClass: 'aero-badge-impact',
-  },
-};
-
-const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
-const AUTO_ADVANCE_MS = 4000;
-
-function SlideIcon({
-  icon,
-  className,
-}: {
-  icon: CredentialSlide['icon'];
-  className?: string;
-}) {
-  if (icon === 'graduation') return <GraduationCap className={className} />;
-  if (icon === 'trophy') return <Trophy className={className} />;
-  if (icon === 'medal') return <Medal className={className} />;
-  return <Award className={className} />;
-}
+const AUTO_ADVANCE_MS = 4500;
+const DESKTOP_GAP_PX = 28;
+const MOBILE_GAP_PX = 20;
 
 export function CredentialsShowcase({ reducedMotion }: { reducedMotion: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+
   const [activeIndex, setActiveIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
-  const [isCardHovered, setIsCardHovered] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const [autoPlay, setAutoPlay] = useState(true);
   const [inView, setInView] = useState(true);
+  const [metrics, setMetrics] = useState({
+    viewportWidth: 1280,
+    cardWidth: 820,
+    gap: DESKTOP_GAP_PX,
+    isMobile: false,
+  });
 
   const total = SLIDES.length;
-  const current = SLIDES[activeIndex];
-  const prevIdx = (activeIndex - 1 + total) % total;
-  const nextIdx = (activeIndex + 1) % total;
-  const prevSlideData = SLIDES[prevIdx];
-  const nextSlideData = SLIDES[nextIdx];
-  const accent = ACCENT_STYLES[current.accent];
-  const isTimerPaused = !autoPlay || isCardHovered || !inView;
+  const isTimerPaused = !autoPlay || isHovered || !inView;
+
+  // Measure full-bleed carousel stage so the active slide stays cleanly centered without hard clipping
+  useLayoutEffect(() => {
+    const el = viewportRef.current;
+    if (!el) return;
+
+    const update = () => {
+      const vw = el.clientWidth;
+      if (!vw) return;
+      const mobile = vw < 768;
+      const gap = mobile ? MOBILE_GAP_PX : DESKTOP_GAP_PX;
+      // On mobile: clean single full card matching page px-5 margins. On desktop: crisp ~820px exhibit centered with soft-feathered side slides.
+      const cardWidth = mobile
+        ? Math.max(260, vw - 40)
+        : Math.min(820, Math.round(vw * 0.72));
+      setMetrics({
+        viewportWidth: vw,
+        cardWidth,
+        gap,
+        isMobile: mobile,
+      });
+    };
+
+    update();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const stepBy = useCallback(
     (delta: number) => {
-      setDirection(delta >= 0 ? 1 : -1);
       setActiveIndex((prev) => (prev + delta + total) % total);
     },
     [total]
   );
 
-  const goTo = useCallback(
-    (targetIdx: number) => {
-      if (targetIdx === activeIndex) return;
-      const forwardDist = (targetIdx - activeIndex + total) % total;
-      const backwardDist = (activeIndex - targetIdx + total) % total;
-      setDirection(forwardDist <= backwardDist ? 1 : -1);
-      setActiveIndex(targetIdx);
-    },
-    [activeIndex, total]
-  );
-
-  // Only advance while the section is visible on screen
+  // Pause auto-advance when scrolled out of view
   useEffect(() => {
     const el = sectionRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
@@ -222,7 +182,6 @@ export function CredentialsShowcase({ reducedMotion }: { reducedMotion: boolean 
   const remainingMsRef = useRef(AUTO_ADVANCE_MS);
   const lastSlideRef = useRef(activeIndex);
 
-  // Automatically advance every 4s, staying perfectly synced with the CSS progress bar across pauses
   useEffect(() => {
     if (lastSlideRef.current !== activeIndex) {
       lastSlideRef.current = activeIndex;
@@ -244,13 +203,21 @@ export function CredentialsShowcase({ reducedMotion }: { reducedMotion: boolean 
     };
   }, [activeIndex, isTimerPaused, stepBy]);
 
+  // Always center the active slide cleanly inside the full-bleed stage
+  const { viewportWidth, cardWidth, gap, isMobile } = metrics;
+  const stride = cardWidth + gap;
+  const baseCenterX = (viewportWidth - cardWidth) / 2;
+  const trackX = baseCenterX - activeIndex * stride;
+  const maxDragX = baseCenterX;
+  const minDragX = baseCenterX - (total - 1) * stride;
+
   const handleDragEnd = (
     _event: MouseEvent | TouchEvent | PointerEvent,
     info: PanInfo
   ) => {
-    if (info.offset.x < -55 || info.velocity.x < -380) {
+    if (info.offset.x < -50 || info.velocity.x < -340) {
       stepBy(1);
-    } else if (info.offset.x > 55 || info.velocity.x > 380) {
+    } else if (info.offset.x > 50 || info.velocity.x > 340) {
       stepBy(-1);
     }
   };
@@ -265,18 +232,6 @@ export function CredentialsShowcase({ reducedMotion }: { reducedMotion: boolean 
     }
   };
 
-  const cardVariants = {
-    enter: (dir: number) =>
-      reducedMotion
-        ? { opacity: 0 }
-        : { opacity: 0, x: dir * 64, scale: 0.94 },
-    center: { opacity: 1, x: 0, scale: 1 },
-    exit: (dir: number) =>
-      reducedMotion
-        ? { opacity: 0 }
-        : { opacity: 0, x: dir * -64, scale: 0.94 },
-  };
-
   return (
     <section
       id="credentials"
@@ -288,360 +243,263 @@ export function CredentialsShowcase({ reducedMotion }: { reducedMotion: boolean 
       className="relative z-10 border-t border-(--hairline) py-20 outline-none sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        {/* Header Row */}
-        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        {/* Clean Header Row */}
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <h2 className="font-display text-3xl font-semibold tracking-tight text-(--text-primary) sm:text-4xl">
               Education &amp; recognition
             </h2>
-            <p className="mt-2 max-w-lg text-sm text-(--text-secondary)">
-              Academic honors and competitive programming awards.
+            <p className="mt-2 max-w-lg text-sm leading-relaxed text-(--text-secondary)">
+              Academic standing and timed programming competition placements.
             </p>
           </div>
 
-          {/* Glossy Aero Controls Pill */}
-          <div className="aero-glass inline-flex items-center gap-1 self-start rounded-full p-1.5 sm:self-auto">
-            <button
-              type="button"
-              onClick={() => setAutoPlay((v) => !v)}
-              aria-label={autoPlay ? 'Pause auto-advance' : 'Resume auto-advance'}
-              title={autoPlay ? 'Pause auto-advance' : 'Resume auto-advance'}
-              className="flex h-9 w-9 items-center justify-center rounded-full text-(--text-muted) transition-colors hover:bg-(--aero-soft) hover:text-(--text-primary) cursor-pointer"
-            >
-              {autoPlay ? (
-                <Pause className="h-3.5 w-3.5" />
-              ) : (
-                <Play className="h-3.5 w-3.5" />
-              )}
-            </button>
+          <div className="flex items-center gap-2 self-start sm:self-auto">
             <button
               type="button"
               onClick={() => stepBy(-1)}
               aria-label="Previous slide"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-(--text-secondary) transition-colors hover:bg-(--aero-soft) hover:text-(--text-primary) cursor-pointer"
+              className="aero-glass flex h-10 w-10 items-center justify-center rounded-full text-(--text-secondary) transition-[transform,border-color,color] duration-150 ease-out hover:border-(--aero-1) hover:text-(--text-primary) active:scale-[0.97] cursor-pointer"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <ArrowLeft className="h-4 w-4" />
             </button>
-            <span className="min-w-[46px] text-center font-mono text-xs font-semibold tabular-nums text-(--text-primary)">
-              0{activeIndex + 1} / 0{total}
-            </span>
             <button
               type="button"
               onClick={() => stepBy(1)}
               aria-label="Next slide"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-(--text-secondary) transition-colors hover:bg-(--aero-soft) hover:text-(--text-primary) cursor-pointer"
+              className="aero-glass flex h-10 w-10 items-center justify-center rounded-full text-(--text-secondary) transition-[transform,border-color,color] duration-150 ease-out hover:border-(--aero-1) hover:text-(--text-primary) active:scale-[0.97] cursor-pointer"
             >
-              <ChevronRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" />
             </button>
           </div>
-        </div>
-
-        {/* 3D-Inspired Perspective Stage with Peeking Side Cards */}
-        <div className="relative mt-10">
-          {/* Dynamic Aurora Stage Halo */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-8 -inset-y-6 rounded-full opacity-45 transition-opacity duration-300 dark:opacity-90"
-            style={{ background: accent.halo }}
-          />
-
-          <div className="relative flex items-center justify-center">
-            {/* Left Peeking Frosted Card (Desktop) */}
-            <button
-              type="button"
-              onClick={() => stepBy(-1)}
-              aria-label={`Previous: ${prevSlideData.title}`}
-              className="aero-glass aero-carousel-peek hidden lg:flex lg:w-[270px] shrink-0 flex-col justify-between rounded-3xl p-5 text-left opacity-65 -mr-14 z-10 scale-[0.9] -rotate-2 cursor-pointer"
-            >
-              <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-(--border-glass) bg-(--bg-elevated-strong)/75 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-(--aero-ink)">
-                  <SlideIcon icon={prevSlideData.icon} className="h-3 w-3" />
-                  {prevSlideData.badge}
-                </span>
-                <h3 className="mt-3 font-display text-base font-semibold text-(--text-primary) line-clamp-1">
-                  {prevSlideData.title}
-                </h3>
-                <p className="mt-0.5 text-xs text-(--text-secondary) line-clamp-2">
-                  {prevSlideData.subtitle}
-                </p>
-              </div>
-              <p className="mt-4 font-mono text-[11px] text-(--text-muted)">
-                {prevSlideData.period}
-              </p>
-            </button>
-
-            {/* Center Spotlight Carousel Stage */}
-            <div
-              className="relative z-20 w-full max-w-3xl"
-              onMouseEnter={() => setIsCardHovered(true)}
-              onMouseLeave={() => setIsCardHovered(false)}
-            >
-              <div className="relative min-h-[380px] sm:min-h-[328px]">
-                <AnimatePresence mode="popLayout" custom={direction} initial={false}>
-                  <motion.article
-                    key={current.id}
-                    custom={direction}
-                    variants={cardVariants}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    transition={{
-                      duration: reducedMotion ? 0.14 : 0.28,
-                      ease: EASE_OUT,
-                    }}
-                    drag={reducedMotion ? false : 'x'}
-                    dragConstraints={{ left: 0, right: 0 }}
-                    dragElastic={0.16}
-                    onDragEnd={handleDragEnd}
-                    className="aero-glass aero-gloss-cap w-full overflow-hidden rounded-[2rem] shadow-(--shadow-hover) cursor-grab active:cursor-grabbing"
-                  >
-                    {/* Top Prism Accent Rail */}
-                    <div
-                      aria-hidden="true"
-                      className="h-1.5 w-full"
-                      style={{ background: accent.topBar }}
-                    />
-
-                    {/* Subtle Floating Aero Glass Droplets Inside Card */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -right-12 -top-10 h-56 w-56 rounded-full opacity-50 blur-2xl"
-                      style={{ background: accent.halo }}
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -bottom-14 left-1/3 h-40 w-40 rounded-full opacity-35 blur-2xl"
-                      style={{
-                        background:
-                          'radial-gradient(circle, var(--mesh-lime), transparent 70%)',
-                      }}
-                    />
-
-                    <div className="relative z-10 grid grid-cols-1 gap-7 p-6 sm:grid-cols-12 sm:items-center sm:p-9">
-                      {/* Left Content Column */}
-                      <div className="sm:col-span-7 lg:col-span-8">
-                        <div className="flex flex-wrap items-center gap-2.5">
-                          <span
-                            className={cn(
-                              'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold',
-                              accent.badgeClass
-                            )}
-                          >
-                            <SlideIcon icon={current.icon} className="h-3.5 w-3.5" />
-                            {current.badge}
-                          </span>
-                          <span className="font-mono text-xs font-medium tabular-nums text-(--text-muted)">
-                            {current.period}
-                          </span>
-                        </div>
-
-                        <p className="mt-5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-(--text-muted)">
-                          {current.kind} · {current.location}
-                        </p>
-
-                        <h3 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-(--text-primary) sm:text-[32px] sm:leading-[1.15]">
-                          {current.title}
-                        </h3>
-
-                        <p className="mt-1.5 text-sm font-semibold text-(--aero-ink) sm:text-[15px]">
-                          {current.subtitle}
-                        </p>
-
-                        <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-(--text-secondary)">
-                          {current.detail}
-                        </p>
-
-                        {/* Credential Micro-Chips */}
-                        <div className="mt-5 flex flex-wrap gap-2">
-                          {current.chips.map((chip) => (
-                            <span
-                              key={chip}
-                              className="rounded-full border border-(--border-glass) bg-(--bg-elevated-strong)/75 px-3 py-1 font-mono text-[11px] font-medium text-(--text-secondary)"
-                            >
-                              {chip}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Right Visual Glossy Crest Medallion */}
-                      <div className="flex flex-col items-center justify-center sm:col-span-5 lg:col-span-4">
-                        <div className="relative flex h-44 w-44 items-center justify-center">
-                          {/* Outer Concentric Glass Halo Ring */}
-                          <div
-                            aria-hidden="true"
-                            className={cn(
-                              'absolute inset-0 rounded-full border bg-(--bg-elevated)/30',
-                              accent.ringBorder
-                            )}
-                          />
-                          {/* Inner Dashed Orbit Ring */}
-                          <div
-                            aria-hidden="true"
-                            className="absolute inset-3.5 rounded-full border border-dashed border-(--border-glass-strong)/70"
-                          />
-
-                          {/* Decorative Tiny Glass Droplets */}
-                          <span
-                            aria-hidden="true"
-                            className="aero-bubble pointer-events-none absolute left-2 top-6 h-4 w-4 opacity-85"
-                          />
-                          <span
-                            aria-hidden="true"
-                            className="aero-bubble pointer-events-none absolute bottom-7 right-1.5 h-3.5 w-3.5 opacity-80"
-                          />
-
-                          {/* Floating Mini Tech/Sparkle Orb on Top-Right */}
-                          <div
-                            aria-hidden="true"
-                            className="aero-bubble pointer-events-none absolute right-1.5 top-2 z-20 flex h-11 w-11 items-center justify-center"
-                          >
-                            {current.techIcon ? (
-                              <TechIcon
-                                id={current.techIcon}
-                                className="relative z-10 h-5.5 w-5.5"
-                              />
-                            ) : (
-                              <Sparkles className="relative z-10 h-4.5 w-4.5 text-(--aero-ink)" />
-                            )}
-                          </div>
-
-                          {/* Central 3D Frutiger Aero Jewel Orb */}
-                          <div
-                            className="aero-crest-orb relative z-10 flex h-28 w-28 items-center justify-center"
-                            style={{ background: accent.orbGradient }}
-                          >
-                            <SlideIcon
-                              icon={current.icon}
-                              className={cn('relative z-10 h-11 w-11', accent.iconColor)}
-                            />
-                          </div>
-
-                          {/* Glossy Ribbon Tag at Bottom of Crest */}
-                          <span className="aero-glass absolute -bottom-1.5 z-20 rounded-full px-3.5 py-1 font-mono text-[10px] font-bold tracking-[0.14em] text-(--text-primary)">
-                            {current.crestCaption}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </motion.article>
-                </AnimatePresence>
-              </div>
-            </div>
-
-            {/* Right Peeking Frosted Card (Desktop) */}
-            <button
-              type="button"
-              onClick={() => stepBy(1)}
-              aria-label={`Next: ${nextSlideData.title}`}
-              className="aero-glass aero-carousel-peek hidden lg:flex lg:w-[270px] shrink-0 flex-col justify-between rounded-3xl p-5 text-left opacity-65 -ml-14 z-10 scale-[0.9] rotate-2 cursor-pointer"
-            >
-              <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-(--border-glass) bg-(--bg-elevated-strong)/75 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-(--aero-ink)">
-                  <SlideIcon icon={nextSlideData.icon} className="h-3 w-3" />
-                  {nextSlideData.badge}
-                </span>
-                <h3 className="mt-3 font-display text-base font-semibold text-(--text-primary) line-clamp-1">
-                  {nextSlideData.title}
-                </h3>
-                <p className="mt-0.5 text-xs text-(--text-secondary) line-clamp-2">
-                  {nextSlideData.subtitle}
-                </p>
-              </div>
-              <p className="mt-4 font-mono text-[11px] text-(--text-muted)">
-                {nextSlideData.period}
-              </p>
-            </button>
-          </div>
-        </div>
-
-        {/* Bottom Interactive Slide Dock */}
-        <div
-          role="tablist"
-          aria-label="Select credential slide"
-          className="mx-auto mt-8 grid max-w-4xl grid-cols-2 gap-2.5 sm:grid-cols-4"
-        >
-          {SLIDES.map((slide, idx) => {
-            const active = idx === activeIndex;
-            return (
-              <button
-                key={slide.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => goTo(idx)}
-                className={cn(
-                  'relative overflow-hidden rounded-2xl border px-3.5 py-3 text-left transition-[border-color,background-color,color] duration-200 cursor-pointer',
-                  active
-                    ? 'border-(--aero-1) text-(--text-primary)'
-                    : 'border-(--border-glass) bg-(--bg-elevated)/65 text-(--text-secondary) hover:border-(--border-hover) hover:text-(--text-primary)'
-                )}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="credentials-dock-active"
-                    transition={
-                      reducedMotion
-                        ? { duration: 0.12 }
-                        : { type: 'spring', duration: 0.36, bounce: 0.14 }
-                    }
-                    className="pointer-events-none absolute inset-0 rounded-2xl bg-(--bg-elevated-strong)"
-                    style={{
-                      boxShadow:
-                        '0 8px 22px -10px var(--aero-glow-1), inset 0 1px 0 var(--specular-top)',
-                    }}
-                  />
-                )}
-
-                <div className="relative z-10 flex items-center gap-2">
-                  <span
-                    className={cn(
-                      'flex h-7 w-7 shrink-0 items-center justify-center rounded-full border',
-                      active
-                        ? 'border-(--aero-1)/50 bg-(--aero-soft) text-(--aero-ink)'
-                        : 'border-(--border-glass) bg-(--bg-elevated) text-(--text-muted)'
-                    )}
-                  >
-                    <SlideIcon icon={slide.icon} className="h-3.5 w-3.5" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="truncate font-display text-xs font-semibold text-(--text-primary)">
-                      {slide.dockTitle}
-                    </p>
-                    <p className="truncate font-mono text-[10px] text-(--aero-ink)">
-                      {slide.dockMeta}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Active Bottom Prism Auto-Advance Progress Track */}
-                {active && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-3 bottom-0 h-0.5 overflow-hidden rounded-full bg-(--border-glass)"
-                  >
-                    <span
-                      key={`${slide.id}-${activeIndex}`}
-                      data-paused={isTimerPaused ? 'true' : 'false'}
-                      style={
-                        {
-                          '--carousel-duration': `${AUTO_ADVANCE_MS}ms`,
-                        } as CSSProperties
-                      }
-                      className={cn(
-                        'aero-bar-gradient block h-full w-full rounded-full',
-                        autoPlay && !reducedMotion
-                          ? 'aero-carousel-progress-bar'
-                          : 'scale-x-100'
-                      )}
-                    />
-                  </span>
-                )}
-              </button>
-            );
-          })}
         </div>
       </div>
+
+      {/* Full-Bleed Horizontal Carousel Track with Soft Edge Feathering (Zero Hard Clipping) */}
+      <div
+        ref={viewportRef}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        style={
+          isMobile
+            ? undefined
+            : {
+                maskImage:
+                  'linear-gradient(90deg, transparent 0%, black 11%, black 89%, transparent 100%)',
+                WebkitMaskImage:
+                  'linear-gradient(90deg, transparent 0%, black 11%, black 89%, transparent 100%)',
+              }
+        }
+        className="relative mt-8 w-full overflow-x-clip py-6"
+      >
+        <motion.div
+          animate={{ x: trackX }}
+          transition={
+            reducedMotion
+              ? { duration: 0.16, ease: [0.23, 1, 0.32, 1] }
+              : { type: 'spring', stiffness: 280, damping: 32, mass: 0.9 }
+          }
+          drag={reducedMotion ? false : 'x'}
+          dragConstraints={{ left: minDragX, right: maxDragX }}
+          dragElastic={0.12}
+          onDragEnd={handleDragEnd}
+          style={{ gap: `${gap}px` }}
+          className="flex cursor-grab items-stretch active:cursor-grabbing"
+        >
+            {SLIDES.map((slide, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <article
+                  key={slide.id}
+                  data-active={isActive ? 'true' : 'false'}
+                  onClick={!isActive ? () => setActiveIndex(idx) : undefined}
+                  style={{ width: `${cardWidth}px` }}
+                  className={cn(
+                    'aero-carousel-card aero-gloss-cap shrink-0 overflow-hidden rounded-[1.75rem]',
+                    !isActive && 'cursor-pointer'
+                  )}
+                >
+                  <div className="relative z-10 grid h-full min-h-[296px] grid-cols-1 md:grid-cols-12">
+                    {/* Left Frosted Glass Visual Exhibit Panel */}
+                    <div className="relative flex flex-col justify-between overflow-hidden border-b border-(--hairline) p-6 md:col-span-5 md:border-r md:border-b-0 sm:p-7">
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 dark:hidden"
+                        style={{ background: slide.panelWashLight }}
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 hidden dark:block"
+                        style={{ background: slide.panelWashDark }}
+                      />
+
+                      {/* Subtle optical prism arc line inside the glass panel */}
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 260 220"
+                        fill="none"
+                        className="pointer-events-none absolute -bottom-8 -right-8 h-48 w-48 opacity-35 dark:opacity-25"
+                      >
+                        <circle
+                          cx="190"
+                          cy="170"
+                          r="128"
+                          stroke="currentColor"
+                          strokeWidth="1"
+                          className="text-(--aero-1)"
+                        />
+                        <circle
+                          cx="190"
+                          cy="170"
+                          r="86"
+                          stroke="currentColor"
+                          strokeWidth="1"
+                          className="text-(--aero-2)"
+                        />
+                      </svg>
+
+                      <div className="relative z-10 flex items-center justify-between gap-2">
+                        <span className="font-mono text-xs font-medium text-(--text-secondary)">
+                          {slide.visualKicker}
+                        </span>
+                        <span className="font-mono text-[11px] tabular-nums text-(--text-muted)">
+                          0{idx + 1} / 0{total}
+                        </span>
+                      </div>
+
+                      <div className="relative z-10 my-6 flex items-center gap-4 md:my-0">
+                        {slide.techIcon && (
+                          <div className="aero-bubble flex h-14 w-14 shrink-0 items-center justify-center">
+                            <TechIcon
+                              id={slide.techIcon}
+                              className="relative z-10 h-7 w-7"
+                            />
+                          </div>
+                        )}
+                        <div>
+                          <p
+                            className={cn(
+                              'font-display text-3xl font-semibold tracking-tight sm:text-[34px] sm:leading-[1.08]',
+                              slide.variant === 'java'
+                                ? 'text-amber-700 dark:text-amber-300'
+                                : 'aero-gradient-text'
+                            )}
+                          >
+                            {slide.visualHeadline}
+                          </p>
+                          <p className="mt-1.5 text-xs text-(--text-secondary)">
+                            {slide.visualSub}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="relative z-10 hidden md:block">
+                        <span className="font-mono text-[11px] tabular-nums text-(--text-muted)">
+                          {slide.period}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Right Clean Editorial Details Panel */}
+                    <div className="flex flex-col justify-between p-6 sm:p-8 md:col-span-7">
+                      <div>
+                        <p className="text-xs font-medium text-(--text-muted)">
+                          {slide.category} · {slide.location}
+                        </p>
+
+                        <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight text-(--text-primary) sm:text-[28px] sm:leading-[1.15]">
+                          {slide.title}
+                        </h3>
+
+                        <p className="mt-1.5 text-sm font-medium text-(--aero-ink) sm:text-[15px]">
+                          {slide.subtitle}
+                        </p>
+
+                        <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-(--text-secondary)">
+                          {slide.detail}
+                        </p>
+                      </div>
+
+                      <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-(--hairline) pt-4 text-xs">
+                        <span className="font-medium text-(--text-primary)">
+                          {slide.footerLabel}
+                        </span>
+                        <span className="font-mono text-[11px] tabular-nums text-(--text-muted) md:hidden">
+                          {slide.period}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </motion.div>
+        </div>
+
+        {/* Centered Apple-Style Scrubber Capsule + Play/Pause Control */}
+        <div className="mx-auto mt-2 flex max-w-6xl items-center justify-center gap-2.5 px-5 sm:px-8">
+          <div
+            role="tablist"
+            aria-label="Choose credential slide"
+            className="aero-glass inline-flex items-center gap-2 rounded-full px-4 py-2.5"
+          >
+            {SLIDES.map((slide, idx) => {
+              const active = idx === activeIndex;
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  aria-label={`View ${slide.title} - ${slide.visualHeadline}`}
+                  onClick={() => setActiveIndex(idx)}
+                  className="group flex h-6 items-center px-0.5 cursor-pointer"
+                >
+                  <span
+                    className={cn(
+                      'relative block h-2 overflow-hidden rounded-full transition-[width,background-color] duration-200 ease-out',
+                      active
+                        ? 'w-11 bg-(--border-glass)'
+                        : 'w-2 bg-(--border-glass-strong) group-hover:bg-(--aero-1)'
+                    )}
+                  >
+                    {active && (
+                      <span
+                        key={`${slide.id}-${activeIndex}`}
+                        data-paused={isTimerPaused ? 'true' : 'false'}
+                        style={
+                          {
+                            '--carousel-duration': `${AUTO_ADVANCE_MS}ms`,
+                          } as CSSProperties
+                        }
+                        className={cn(
+                          'aero-bar-gradient block h-full w-full rounded-full',
+                          autoPlay && !reducedMotion
+                            ? 'aero-carousel-progress-bar'
+                            : 'scale-x-100'
+                        )}
+                      />
+                    )}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setAutoPlay((v) => !v)}
+            aria-label={autoPlay ? 'Pause auto-advance' : 'Resume auto-advance'}
+            title={autoPlay ? 'Pause auto-advance' : 'Resume auto-advance'}
+            className="aero-glass flex h-9 w-9 items-center justify-center rounded-full text-(--text-secondary) transition-[transform,border-color,color] duration-150 ease-out hover:border-(--aero-1) hover:text-(--text-primary) active:scale-[0.97] cursor-pointer"
+          >
+            {autoPlay ? (
+              <Pause className="h-3.5 w-3.5" />
+            ) : (
+              <Play className="h-3.5 w-3.5" />
+            )}
+          </button>
+        </div>
     </section>
   );
 }

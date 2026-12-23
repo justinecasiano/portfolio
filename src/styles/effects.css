@@ -502,64 +502,40 @@
 }
 
 /* ==========================================================================
-   Frutiger Aero Luxury Crest Medallion & Perspective Carousel Accents
+   Horizontal Editorial Carousel (Education & Recognition)
    ========================================================================== */
-.aero-crest-orb {
+.aero-carousel-card {
   position: relative;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: var(--bg-elevated-strong);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid var(--border-glass-strong);
   box-shadow:
-    0 20px 44px -14px var(--aero-glow-1),
-    0 8px 20px -8px var(--aero-glow-2),
-    inset 0 2px 4px rgba(255, 255, 255, 0.92),
-    inset 0 -10px 18px -6px rgba(109, 40, 217, 0.22);
-}
-
-.dark .aero-crest-orb {
-  border-color: rgba(216, 180, 254, 0.38);
-  box-shadow:
-    0 22px 48px -12px rgba(0, 0, 0, 0.72),
-    0 8px 26px -6px var(--aero-glow-1),
-    inset 0 2px 3px rgba(255, 255, 255, 0.28),
-    inset 0 -10px 18px -6px rgba(192, 132, 252, 0.26);
-}
-
-.aero-crest-orb::before {
-  content: "";
-  position: absolute;
-  top: 7%;
-  left: 16%;
-  width: 68%;
-  height: 38%;
-  border-radius: 9999px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.82) 0%,
-    rgba(255, 255, 255, 0.08) 100%
-  );
-  pointer-events: none;
-}
-
-.dark .aero-crest-orb::before {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.28) 0%,
-    rgba(255, 255, 255, 0.02) 100%
-  );
-}
-
-.aero-carousel-peek {
+    0 18px 40px -22px rgba(20, 15, 45, 0.18),
+    0 4px 14px -8px var(--aero-glow-1),
+    inset 0 1.5px 0 var(--specular-top);
   transition:
-    transform 0.24s cubic-bezier(0.23, 1, 0.32, 1),
-    opacity 0.22s ease-out,
-    border-color 0.2s ease-out;
+    opacity 240ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 260ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 180ms ease-out;
+}
+
+.dark .aero-carousel-card {
+  box-shadow:
+    0 22px 48px -20px rgba(0, 0, 0, 0.72),
+    0 4px 16px -8px var(--aero-glow-1),
+    inset 0 1px 0 var(--specular-top);
+}
+
+.aero-carousel-card[data-active="false"] {
+  opacity: 0.56;
+  transform: scale(0.97);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .aero-carousel-peek:hover {
-    opacity: 0.94;
+  .aero-carousel-card[data-active="false"]:hover {
+    opacity: 0.82;
     border-color: var(--aero-1);
-    transform: translateY(-4px);
   }
 }
 
@@ -574,7 +550,7 @@
 
 .aero-carousel-progress-bar {
   transform-origin: left center;
-  animation: aero-carousel-progress var(--carousel-duration, 4000ms) linear forwards;
+  animation: aero-carousel-progress var(--carousel-duration, 4500ms) linear forwards;
 }
 
 .aero-carousel-progress-bar[data-paused="true"] {
