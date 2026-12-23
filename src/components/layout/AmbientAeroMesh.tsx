@@ -48,14 +48,14 @@ export function AmbientAeroMesh({ reducedMotion }: { reducedMotion: boolean }) {
         {!reducedMotion && (
           <>
             <div
-              className="aero-mesh-float absolute left-[-16%] top-[14%] h-[66vh] w-[48vw] will-change-transform"
+              className="aero-mesh-float absolute left-[-16%] top-[14%] h-[66vh] w-[48vw] opacity-55 will-change-transform dark:opacity-100"
               style={{
                 background:
                   'radial-gradient(closest-side at 50% 50%, var(--mesh-sky) 0%, transparent 100%)',
               }}
             />
             <div
-              className="aero-mesh-float absolute right-[-16%] bottom-[8%] h-[66vh] w-[48vw] will-change-transform"
+              className="aero-mesh-float absolute right-[-16%] bottom-[8%] h-[66vh] w-[48vw] opacity-55 will-change-transform dark:opacity-100"
               style={{
                 animationDirection: 'reverse',
                 background:

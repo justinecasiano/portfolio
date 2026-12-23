@@ -72,9 +72,11 @@ export function Hero({
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <div ref={parallaxRef}>
-            <h1 className="hero-fade font-display text-[clamp(2.25rem,4.1vw,3.85rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-(--text-primary)">
+            <h1 className="hero-fade font-display text-[clamp(2rem,4.1vw,3.85rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-(--text-primary)">
               AI automation and{' '}
-              <span className="aero-gradient-text">full-stack software.</span>
+              <span className="aero-gradient-text">
+                <span className="whitespace-nowrap">full-stack</span> software.
+              </span>
             </h1>
           </div>
 

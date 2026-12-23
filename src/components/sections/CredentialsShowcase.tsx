@@ -341,7 +341,7 @@ export function CredentialsShowcase({ reducedMotion }: { reducedMotion: boolean 
           {/* Dynamic Aurora Stage Halo */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-8 -inset-y-6 rounded-full opacity-90 transition-opacity duration-300"
+            className="pointer-events-none absolute -inset-x-8 -inset-y-6 rounded-full opacity-45 transition-opacity duration-300 dark:opacity-90"
             style={{ background: accent.halo }}
           />
 
